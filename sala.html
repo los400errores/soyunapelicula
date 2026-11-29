@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Sala — LOS 400 ERRORES</title>
+<meta name="robots" content="noindex"/>
+<meta name="description" content="Sala de LOS 400 ERRORES. Entra con tu llave."/>
+<link rel="icon" type="image/x-icon" href="/favicon.ico"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5SHN6D3S');</script>
+<!-- End Google Tag Manager -->
+<!-- Meta Pixel Code -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', '642892116116586'); fbq('track', 'PageView');</script>
+<!-- End Meta Pixel Code -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+<style>
+:root { --negro:#000; --amarillo:#FFEC00; --frambuesa:#C93F63; --verde:#00FF41; --azul:#2B2DFF; --cyan:#00C8FF; --blanco:#F5F0E8; --rojo:#FF0033;
+  --display:'Bebas Neue',sans-serif; --mono:'Share Tech Mono',monospace; }
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--negro); color:var(--blanco); font-family:var(--mono); min-height:100svh; display:flex; flex-direction:column; }
+a { color:inherit; }
+.sala { flex:1; display:flex; flex-direction:column; align-items:center; padding:clamp(1.4rem,4vw,2.6rem) 16px clamp(2.4rem,6vw,4rem); }
+.presenta { font-size:clamp(.7rem,1.3vw,.95rem); letter-spacing:.32em; text-transform:uppercase; text-decoration:none; opacity:.8; }
+.presenta b { font-weight:400; color:var(--amarillo); }
+.puerta { width:100%; max-width:560px; text-align:center; margin:auto 0; padding:2rem 0; }
+.puerta h1 { font-family:var(--display); font-weight:400; font-size:clamp(3.6rem,13vw,7rem); line-height:.86; text-transform:uppercase; margin:.6rem 0 1.2rem; }
+.puerta h1 span { display:block; color:var(--amarillo); }
+.puerta p { font-size:.85rem; line-height:1.7; opacity:.75; }
+.llave-form { display:flex; gap:.6rem; justify-content:center; flex-wrap:wrap; margin-top:1.8rem; }
+.llave-form input { font-family:var(--display); font-size:2rem; letter-spacing:.2em; text-align:center; text-transform:uppercase; width:min(100%,15rem);
+  background:#0d0d0d; color:var(--blanco); border:2px solid #333; padding:.45rem .8rem; outline:none; }
+.llave-form input:focus { border-color:var(--amarillo); }
+.btn { font-family:var(--display); font-size:1.4rem; letter-spacing:.08em; background:var(--amarillo); color:#000; border:none; padding:.65rem 1.8rem; cursor:pointer; box-shadow:5px 5px 0 var(--frambuesa); text-decoration:none; display:inline-block; }
+.btn:hover { box-shadow:7px 7px 0 var(--verde); }
+.btn:disabled { opacity:.5; cursor:wait; }
+.msg { min-height:1.4em; margin-top:1.2rem; font-size:.82rem; letter-spacing:.06em; color:var(--rojo); line-height:1.6; }
+.perdi { margin-top:2.6rem; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; opacity:.55; background:none; border:none; color:inherit; cursor:pointer; border-bottom:1px solid currentColor; font-family:var(--mono); }
+.perdi:hover { opacity:1; }
+.recuperar { display:flex; gap:.5rem; justify-content:center; flex-wrap:wrap; margin-top:1rem; }
+.recuperar input { font-family:var(--mono); font-size:.9rem; background:#0d0d0d; color:var(--blanco); border:1px solid #333; padding:.6rem .8rem; width:min(100%,17rem); outline:none; }
+.recuperar button { font-family:var(--mono); font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; background:none; color:var(--blanco); border:1px solid #555; padding:.6rem 1rem; cursor:pointer; }
+.pantalla { width:100%; max-width:min(1200px, calc(80svh * 16 / 9)); margin-top:1.2rem; }
+.pantalla .marco { position:relative; aspect-ratio:16/9; background:#050505; }
+.pantalla iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.ficha { display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-top:.9rem; font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; }
+.ficha .entrada { color:var(--amarillo); }
+.ficha .reloj { color:var(--verde); }
+.consejo { margin-top:1.6rem; text-align:center; font-size:.78rem; letter-spacing:.08em; opacity:.6; }
+footer { padding:1.4rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; font-size:.66rem; letter-spacing:.24em; text-transform:uppercase; }
+footer span { font-family:var(--display); font-size:1.05rem; letter-spacing:.08em; opacity:.45; }
+footer a { text-decoration:none; opacity:.7; }
+[hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5SHN6D3S" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<main class="sala">
+  <a class="presenta" href="./"><b>LOS 400 ERRORES</b> · Sala</a>
+
+  <section class="puerta" id="puerta">
+    <h1>Bienvenido<span>a la sala.</span></h1>
+    <p>Escribe la llave que te llegó al correo.</p>
+    <form class="llave-form" id="llaveForm" autocomplete="off">
+      <input id="llave" maxlength="7" placeholder="ABC-123" aria-label="Tu llave" spellcheck="false">
+      <button class="btn" id="entrar" type="submit">▶ Entrar</button>
+    </form>
+    <p class="msg" id="msg" aria-live="polite"></p>
+    <div id="comprar" hidden style="margin-top:1.2rem"><a class="btn" href="./#entradas">▶ Comprar otra entrada</a></div>
+    <button class="perdi" id="perdi" type="button">¿Perdiste tu llave?</button>
+    <form class="recuperar" id="recForm" hidden>
+      <input id="recCorreo" type="email" placeholder="El correo con que pagaste" aria-label="Correo">
+      <button type="submit">Reenviarme la llave</button>
+    </form>
+    <p class="msg" id="recMsg" aria-live="polite" style="color:var(--verde)"></p>
+  </section>
+
+  <section class="pantalla" id="pantalla" hidden>
+    <div class="marco" id="marco"></div>
+    <div class="ficha"><span class="entrada" id="entrada"></span><span class="reloj" id="reloj"></span></div>
+    <p class="consejo">Pantalla grande. Volumen alto. Luz apagada.</p>
+  </section>
+</main>
+
+<footer><span>LOS 400 ERRORES — NTA FILMS</span><a href="mailto:soyunapelicula@los400errores.com?subject=Ayuda%20con%20mi%20entrada">¿Problemas para entrar? Escríbeme</a></footer>
+
+<script>
+// ══════════════════════════════════════════════
+// SALA: la película solo carga con una llave válida (la valida la planilla)
+// ══════════════════════════════════════════════
+var ARCHIVO_URL = 'https://script.google.com/macros/s/AKfycbyYgiub6Q5bv6QoyGjpGOGgGLQTY_MJxzS-4z8_0dZe0aIw94nh6rszFkssqUeecYC5/exec';
+window.dataLayer = window.dataLayer || [];
+function track(ev, p){ window.dataLayer.push(Object.assign({event:ev}, p||{})); }
+var $ = function(id){ return document.getElementById(id); };
+
+function idNavegador(){
+  var k = 'l400_nav';
+  try { var v = localStorage.getItem(k); if (v) return v; v = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem(k, v); return v; }
+  catch(_) { return 'tmp' + Math.random().toString(36).slice(2); }
+}
+var ERRORES = {
+  llave: 'Esa llave no abre la sala. Revísala en tu correo.',
+  navegadores: 'Esta llave ya se usó en 3 navegadores. Ábrela en uno de esos, o escríbeme.',
+  vencida: 'Tu entrada ya terminó. Gracias por mirarme.',
+  anulada: 'Esta llave fue anulada. Escríbeme si crees que es un error.',
+  espera: 'Hay mucha gente entrando. Intenta en un minuto.'
+};
+function formatear(ms){
+  var s = Math.max(0, Math.floor(ms/1000)), h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60;
+  return (h ? h + ' h ' : '') + (m < 10 && h ? '0' : '') + m + ' min ' + (x < 10 ? '0' : '') + x + ' s';
+}
+function abrir(llave){
+  $('entrar').disabled = true; $('msg').style.color = 'var(--amarillo)'; $('msg').textContent = 'Abriendo la sala…'; $('comprar').hidden = true;
+  fetch(ARCHIVO_URL, { method:'POST', body:new URLSearchParams({ accion:'sala', llave:llave, disp:idNavegador() }) })
+    .then(function(r){ return r.json(); })
+    .then(function(r){
+      $('entrar').disabled = false;
+      if (!r.ok) {
+        $('msg').style.color = 'var(--rojo)'; $('msg').textContent = ERRORES[r.error] || ERRORES.llave;
+        if (r.error === 'vencida') $('comprar').hidden = false;
+        track('sala_error', {error: r.error}); return;
+      }
+      try { localStorage.setItem('l400_llave', llave); } catch(_) {}
+      $('puerta').hidden = true; $('pantalla').hidden = false;
+      $('marco').innerHTML = '<iframe src="https://player.vimeo.com/video/' + r.video + '?h=' + r.h + '&title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="LOS 400 ERRORES"></iframe>';
+      $('entrada').textContent = r.entrada;
+      if (r.vence) {
+        var tick = function(){
+          var falta = r.vence - Date.now();
+          if (falta <= 0) { $('reloj').textContent = 'Tu entrada terminó'; clearInterval(t); return; }
+          $('reloj').textContent = 'Te quedan ' + formatear(falta);
+        };
+        var t = setInterval(tick, 1000); tick();
+      } else { $('reloj').textContent = 'Para siempre'; }
+      track('sala_abierta', {tipo: r.tipo});
+    })
+    .catch(function(){ $('entrar').disabled = false; $('msg').style.color = 'var(--rojo)'; $('msg').textContent = 'No pude conectarme. Revisa tu internet e intenta de nuevo.'; });
+}
+$('llaveForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var v = $('llave').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (v.length !== 6) { $('msg').style.color = 'var(--rojo)'; $('msg').textContent = 'La llave tiene 6 caracteres, como ABC-123.'; return; }
+  abrir(v.slice(0,3) + '-' + v.slice(3));
+});
+$('llave').addEventListener('input', function(){
+  var v = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0,6);
+  this.value = v.length > 3 ? v.slice(0,3) + '-' + v.slice(3) : v;
+});
+$('perdi').addEventListener('click', function(){ $('recForm').hidden = false; $('recCorreo').focus(); });
+$('recForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var c = $('recCorreo').value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c)) { $('recMsg').style.color = 'var(--rojo)'; $('recMsg').textContent = 'Revisa el correo.'; return; }
+  $('recMsg').style.color = 'var(--verde)'; $('recMsg').textContent = 'Buscando…';
+  fetch(ARCHIVO_URL, { method:'POST', body:new URLSearchParams({ accion:'recuperar', correo:c }) }).catch(function(){})
+    .then(function(){ $('recMsg').textContent = 'Si ese correo compró una entrada, la llave va en camino. Revisa también spam.'; track('sala_recuperar', {}); });
+});
+(function(){
+  var q = new URLSearchParams(location.search).get('llave'), guardada = null;
+  try { guardada = localStorage.getItem('l400_llave'); } catch(_) {}
+  var llave = (q || guardada || '').toUpperCase();
+  if (/^[A-Z0-9]{3}-?[A-Z0-9]{3}$/.test(llave)) {
+    llave = llave.replace('-', ''); llave = llave.slice(0,3) + '-' + llave.slice(3);
+    $('llave').value = llave; abrir(llave);
+  }
+})();
+</script>
+</body>
+</html>
