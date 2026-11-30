@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Música — LOS 400 ERRORES</title>
-<meta name="description" content="Videoclips y discografía de Los 400 Errores. La música también es la película."/>
+<meta name="description" content="La música es la película convertida en personaje. EPs y videoclips de Los 400 Errores."/>
 <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2"/>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2"/>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2"/>
@@ -19,7 +19,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', '642892116116586'); fbq('track', 'PageView');</script>
 <!-- End Meta Pixel Code -->
 <meta property="og:title" content="Música — LOS 400 ERRORES"/>
-<meta property="og:description" content="Videoclips y discografía de Los 400 Errores. La música también es la película."/>
+<meta property="og:description" content="La música es la película convertida en personaje. EPs y videoclips de Los 400 Errores."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://www.los400errores.com/musica"/>
 <meta property="og:image" content="https://www.los400errores.com/og.jpg"/>
@@ -27,7 +27,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Jost:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"/>
 <style>
 :root {
   --negro:#000000; --amarillo:#FFEC00; --frambuesa:#C93F63; --verde:#00FF41;
@@ -112,23 +112,45 @@ footer { padding:1.8rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; di
 }
 
 
-.musica { padding:clamp(3.5rem,9vw,6rem) 0 clamp(3rem,7vw,5rem); }
+.musica { padding:clamp(3.2rem,8vw,5.5rem) 0 clamp(3rem,7vw,5rem); }
 .musica .eyebrow { color:var(--verde); }
 .musica h1 { font-family:var(--display); font-weight:400; font-size:clamp(4rem,14vw,10rem); line-height:.84; text-transform:uppercase; margin:1rem 0 1.6rem; }
-.musica .lead { font-size:clamp(.85rem,1.5vw,1rem); line-height:1.8; max-width:52ch; opacity:.85; }
-.clips { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem 2rem; margin-top:clamp(3rem,7vw,4.5rem); }
+.texto { font-family:'Jost',sans-serif; font-size:clamp(1rem,1.6vw,1.22rem); line-height:1.6; max-width:62ch; }
+.texto p + p { margin-top:.7rem; }
+.texto .am { color:var(--amarillo); }
+.eps { display:grid; grid-template-columns:1fr 1fr; gap:3rem clamp(2rem,4vw,3.5rem); margin-top:clamp(2.8rem,6vw,4rem); }
+.ep-b { display:grid; grid-template-columns:minmax(0,46%) 1fr; grid-template-rows:auto 1fr; gap:0 clamp(1rem,2.2vw,1.8rem); align-items:start; }
+.ep-b img { width:100%; height:auto; aspect-ratio:1; object-fit:cover; display:block; grid-row:1 / span 2; }
+.ep-b .pistas-w { grid-column:2; }
+.ep-b h2 { font-family:var(--display); font-weight:400; font-size:clamp(2rem,3.6vw,3.2rem); line-height:.92; letter-spacing:.01em; }
+.ep-meta { font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; color:#9a9a9a; margin:.5rem 0 .9rem; line-height:1.5; }
+.pistas { list-style:none; font-size:.78rem; line-height:1.3; }
+.pistas li { display:grid; grid-template-columns:1.9rem 1fr; padding:.32rem 0; border-bottom:1px solid #262626; }
+.pistas li:last-child { border-bottom:none; }
+.pistas .n { color:#9a9a9a; }
+.pistas a { display:block; text-decoration:none; color:var(--blanco); }
+.pistas a .u { display:block; color:var(--amarillo); }
+.pistas a:hover .u { text-decoration:underline; }
+.pistas .pend { display:block; color:#9a9a9a; }
+.clips { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem 2rem; margin-top:clamp(2.4rem,5vw,3.5rem); }
 .clip h3 { font-family:var(--display); font-weight:400; font-size:clamp(1.6rem,3vw,2.3rem); letter-spacing:.04em; margin-top:1rem; line-height:1; }
 .clip p { font-size:.64rem; letter-spacing:.22em; text-transform:uppercase; opacity:.55; margin-top:.45rem; }
-.disco { margin-top:clamp(4rem,9vw,6rem); border-top:1px solid #1f1f1f; }
-.disco li { list-style:none; display:grid; grid-template-columns:5rem 1fr auto; gap:1.5rem; align-items:baseline; padding:1.3rem 0; border-bottom:1px solid #1f1f1f; }
-.disco .anio { font-size:.75rem; letter-spacing:.2em; opacity:.55; }
-.disco .ep { font-family:var(--display); font-size:clamp(1.6rem,3.5vw,2.6rem); letter-spacing:.03em; line-height:1; }
-.disco .prod { font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; opacity:.6; text-align:right; }
 .canal { display:inline-block; margin-top:2.2rem; font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--verde); text-decoration:none; border-bottom:1px solid currentColor; padding-bottom:.15rem; }
-@media(max-width:760px){
-  .clips { grid-template-columns:1fr; }
-  .disco li { grid-template-columns:1fr; gap:.3rem; }
-  .disco .prod { text-align:left; }
+/* reproductor de pistas, sin salir de la página */
+.vis { position:fixed; inset:0; z-index:200; background:rgba(0,0,0,.92); display:flex; align-items:center; justify-content:center; padding:4vw; }
+.vis[hidden] { display:none; }
+.vis-caja { width:min(1100px,100%); }
+.vis-marco { position:relative; aspect-ratio:16/9; background:#050505; }
+.vis-marco iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.vis-pie { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-top:.8rem; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; }
+.vis-pie button { background:none; border:1px solid #444; color:var(--blanco); font:inherit; letter-spacing:.18em; padding:.5rem .9rem; cursor:pointer; }
+.vis-pie button:hover { border-color:var(--amarillo); color:var(--amarillo); }
+@media(max-width:900px){ .eps { grid-template-columns:1fr; } }
+@media(max-width:760px){ .clips { grid-template-columns:1fr; } }
+@media(max-width:520px){
+  .ep-b { grid-template-columns:38% 1fr; }
+  .ep-b img { grid-row:auto; }
+  .ep-b .pistas-w { grid-column:1 / -1; margin-top:1rem; }
 }
 
 </style>
@@ -142,27 +164,66 @@ footer { padding:1.8rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; di
   <div class="wrap">
     <p class="eyebrow">Los 400 Errores · Música</p>
     <h1>Escúchame.</h1>
-    <p class="lead">Mi música también es la película. Siete videoclips viven dentro de mí: trap con preguntas, performance y error. Los escribe, los canta y los actúa Samuel, el mismo que me dirige.</p>
+    <div class="texto">
+      <p class="am abre">La música es la película convertida en personaje.</p>
+      <p><i>Los 400 Errores</i> escupe rimas, sonidos, escenas, fotogramas y píxeles. La película es un cuerpo incompleto, cuyas partes están en el filme, en las plataformas musicales, en sus redes sociales, en cada rastro que deja en internet y en sus discos duros.</p>
+    </div>
 
     <div class="clips">
       <article class="clip">
-        <div class="video-shell"><div class="yt" data-id="sZELhfEzSQg" data-title="Estoy viva"></div></div>
-        <h3>Estoy viva</h3><p>Siénteme</p>
+        <div class="video-shell"><div class="yt" data-id="8N3phFoLlhA" data-title="Voy"></div></div>
+        <h3>Voy</h3><p>Me paro al frente · 2021</p>
       </article>
       <article class="clip">
         <div class="video-shell"><div class="yt" data-id="DELIRIO_III" data-title="Delirio III"></div></div>
-        <h3>Delirio III</h3><p>Soy una película · Fotogramas · Píxeles · Ondas</p>
+        <h3>Delirio III</h3><p>Soy la película · Delirios · 2025</p>
       </article>
     </div>
 
-    <ul class="disco" aria-label="Discografía">
-      <li><span class="anio">2025</span><span class="ep">DELIRIOS · EP</span><span class="prod">Prod. Cristóbal Aedo &amp; mr.bax</span></li>
-      <li><span class="anio">2021</span><span class="ep">ME PARO AL FRENTE · EP</span><span class="prod">Prod. Jorge Lobos</span></li>
-    </ul>
+
+    <div class="eps">
+      <article class="ep-b">
+        <img src="portada-me-paro-al-frente.jpg" alt="Carátula del EP Me paro al frente" loading="lazy" width="720" height="720">
+        <div>
+          <h2>ME PARO AL FRENTE</h2>
+          <p class="ep-meta">EP · 2021 · Producido por Jorge Lobos</p>
+        </div>
+        <div class="pistas-w">
+          <ul class="pistas">
+          <li><span class="n">01</span><a href="https://youtu.be/8N3phFoLlhA" target="_blank" rel="noopener" data-yt="8N3phFoLlhA" data-title="VOY">VOY<span class="u">youtu.be/8N3phFoLlhA</span></a></li>
+          <li><span class="n">02</span><a href="https://youtu.be/-uzO9DypDb8" target="_blank" rel="noopener" data-yt="-uzO9DypDb8" data-title="ME PARO AL FRENTE">ME PARO AL FRENTE<span class="u">youtu.be/-uzO9DypDb8</span></a></li>
+          <li><span class="n">03</span><a href="https://youtu.be/5Vsu-THP504" target="_blank" rel="noopener" data-yt="5Vsu-THP504" data-title="eRROR">eRROR<span class="u">youtu.be/5Vsu-THP504</span></a></li>
+          <li><span class="n">04</span><a href="https://youtu.be/wq9XBkGypUg" target="_blank" rel="noopener" data-yt="wq9XBkGypUg" data-title="OTRA DERROTA">OTRA DERROTA<span class="u">youtu.be/wq9XBkGypUg</span></a></li>
+          <li><span class="n">05</span><a href="https://youtu.be/to-V8Hx0vbk" target="_blank" rel="noopener" data-yt="to-V8Hx0vbk" data-title="ME CAGO DE LA RISA">ME CAGO DE LA RISA<span class="u">youtu.be/to-V8Hx0vbk</span></a></li>
+          </ul>
+        </div>
+      </article>
+      <article class="ep-b">
+        <img src="portada-delirios.jpg" alt="Carátula del EP Delirios" loading="lazy" width="720" height="720">
+        <div>
+          <h2>DELIRIOS</h2>
+          <p class="ep-meta">EP · 2025 · Producido por Cristóbal Aedo. Beats por mr.bax</p>
+        </div>
+        <div class="pistas-w">
+          <ul class="pistas">
+          <li><span class="n">01</span><a href="https://youtu.be/xORu7FSeq5k" target="_blank" rel="noopener" data-yt="xORu7FSeq5k" data-title="DELIRIO I">DELIRIO I<span class="u">youtu.be/xORu7FSeq5k</span></a></li>
+          <li><span class="n">02</span><a href="https://youtu.be/f7fGUwSMdM0" target="_blank" rel="noopener" data-yt="f7fGUwSMdM0" data-title="DELIRIO II">DELIRIO II<span class="u">youtu.be/f7fGUwSMdM0</span></a></li>
+          <li><span class="n">03</span><span>DELIRIO III / SOY LA PELÍCULA<span class="pend">[link pendiente]</span></span></li>
+          </ul>
+        </div>
+      </article>
+    </div>
 
     <a class="canal" href="https://www.youtube.com/@los400errores" target="_blank" rel="noopener" data-tab="youtube-externo">Todos los videos en YouTube ↗</a>
   </div>
 </main>
+
+<div class="vis" id="vis" hidden role="dialog" aria-modal="true" aria-label="Reproductor">
+  <div class="vis-caja">
+    <div class="vis-marco" id="visMarco"></div>
+    <div class="vis-pie"><span id="visTit"></span><button type="button" id="visCerrar">Cerrar ✕</button></div>
+  </div>
+</div>
 
 <section class="cierre">
   <div class="wrap">
@@ -218,6 +279,24 @@ document.querySelectorAll('.yt').forEach(function(el){
     track('video_play', {video_title: el.dataset.title||id, video_id: id});
   }, {once:true});
 });
+
+// pistas de los EP: se ven aquí mismo, sin salir de la página
+(function(){
+  var vis=document.getElementById('vis'), marco=document.getElementById('visMarco'), tit=document.getElementById('visTit');
+  function cerrar(){ marco.innerHTML=''; vis.hidden=true; document.body.style.overflow=''; }
+  document.querySelectorAll('.pistas a[data-yt]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      var id=a.dataset.yt;
+      marco.innerHTML='<iframe src="https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0&color=white&modestbranding=1" title="'+a.dataset.title+'" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+      tit.textContent=a.dataset.title; vis.hidden=false; document.body.style.overflow='hidden';
+      track('video_play',{video_title:a.dataset.title, video_id:id, origen:'pista_ep'});
+    });
+  });
+  document.getElementById('visCerrar').addEventListener('click',cerrar);
+  vis.addEventListener('click',function(e){ if(e.target===vis) cerrar(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !vis.hidden) cerrar(); });
+})();
 </script>
 
 <script src="entradas.js"></script>
