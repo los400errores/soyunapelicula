@@ -65,18 +65,29 @@ footer { padding:1.8rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; di
 .foot-links a { font-size:.66rem; letter-spacing:.28em; text-transform:uppercase; text-decoration:none; opacity:.7; }
 .foot-links a:hover { opacity:1; color:var(--cyan); }
 /* ══════════════════════════════ COLECCIÓN (galería del archivo) */
-.cv-grid { display:grid; width:100%; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:1.2rem; max-width:1200px; margin:0 auto; }
-.cv-item { position:relative; display:block; aspect-ratio:9/16; background:#111; overflow:hidden; text-decoration:none; }
+/* Cada película respeta su forma: verticales 9:16, horizontales 16:9.
+   /coleccion: filas justificadas (como un muro de fotogramas). Landing: una tira que se desliza. */
+.cv-grid { display:flex; flex-wrap:wrap; gap:1rem; width:100%; max-width:1200px; margin:0 auto; --alto:340px; }
+.cv-item { position:relative; display:block; overflow:hidden; background:#111; text-decoration:none; container-type:inline-size;
+  flex-grow:calc(var(--ar) * 100); flex-basis:calc(var(--ar) * var(--alto)); aspect-ratio:var(--ar); }
+.cv-fin { flex-grow:1000; flex-basis:0; }
+.cv-grid.una-fila { flex-wrap:nowrap; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; padding-bottom:.4rem; --alto:clamp(260px,34vw,430px); }
+.cv-grid.una-fila .cv-item { flex:0 0 auto; height:var(--alto); width:auto; scroll-snap-align:start; }
+@media(max-width:620px){ .cv-grid { --alto:230px; gap:.6rem; } .cv-grid.una-fila { --alto:62vw; } }
 .cv-thumb { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .4s; }
-.cv-thumb.recorte { inset:auto; left:50%; top:50%; width:237.6%; height:auto; max-width:none; object-fit:fill; transform:translate(-50%,-50%); }
-.cv-item.play iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.cv-thumb.recorte { inset:auto; left:50%; top:50%; width:242%; height:auto; min-height:100%; max-width:none; object-fit:cover; transform:translate(-50%,-50%); }
 a.cv-item:hover .cv-thumb:not(.recorte) { transform:scale(1.05); }
-.cv-png { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:2; pointer-events:none; }
-.cv-pie { position:absolute; left:0; right:0; bottom:0; z-index:3; background:linear-gradient(transparent,rgba(0,0,0,.8)); padding:1.4rem .7rem .55rem; pointer-events:none; }
+.cv-item.play iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.cv-capa { position:absolute; inset:0; z-index:2; pointer-events:none; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  font-family:'Bebas Neue',sans-serif; text-transform:uppercase; text-align:center; padding-bottom:12%; }
+.cv-capa span { display:block; white-space:nowrap; }
+.cv-capa .az { color:#2B2DFF; } .cv-capa .rj { color:#FF0033; }
+.cv-v .cv-capa span { font-size:21cqw; line-height:.86; }
+.cv-h .cv-capa span { font-size:12.5cqw; line-height:.8; }
+.cv-h .cv-capa .rj { letter-spacing:.36em; margin-right:-.36em; margin-top:.1em; }
+.cv-pie { position:absolute; left:0; right:0; bottom:0; z-index:3; background:linear-gradient(transparent,rgba(0,0,0,.82)); padding:1.4rem .7rem .55rem; pointer-events:none; }
 .cv-num { display:block; font-family:var(--mono); font-size:.58rem; letter-spacing:.18em; text-transform:uppercase; color:var(--amarillo); margin-bottom:.25rem; }
 .cv-pie p { font-family:'Bebas Neue',sans-serif; font-size:.95rem; letter-spacing:.07em; color:#fff; line-height:1; }
-.cv-grid.una-fila { grid-template-rows:auto; grid-auto-rows:0; row-gap:0; overflow:hidden; }
-@media(max-width:520px){ .cv-grid.una-fila { grid-template-columns:repeat(2,1fr); gap:.7rem; } }
 .cv-mas { display:block; width:max-content; margin:1.4rem auto 0; font-family:var(--mono); font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:#000; text-decoration:none; border-bottom:1px solid currentColor; padding-bottom:.15rem; }
 .cv-mas:hover { color:var(--azul); }
 .cv-mas[hidden] { display:none; }
@@ -279,50 +290,63 @@ function pintarColeccion(lista){
   // si la planilla aún no tiene videos cargados, deja las tarjetas que ya están
   if(!lista.some(function(r){ return r.id; }) && grid.querySelector('a.cv-item')) return;
   if(total) total.textContent = lista.length;
-  var VISIBLES = 40, orden = lista.slice().sort(function(a,b){ return a.n - b.n; });
-  var mas=document.getElementById('cvMas');
-  function tarjeta(r){
-    var conVideo = !!r.id;
-    var el = document.createElement(conVideo ? 'a' : 'div');
-    el.className='cv-item';
-    if(conVideo){
-      var q=new URLSearchParams();
-      if(r.p==='vm'){ q.set('vm',r.id); if(r.h) q.set('h',r.h); } else { q.set('yt',r.id); q.set('f',r.f); }
-      q.set('d',r.d); q.set('n',r.n); if(r.m) q.set('m','1');
-      el.href=urlPelicula(q);
-      var img=document.createElement('img'); img.className='cv-thumb'; img.alt=''; img.loading='lazy';
-      if(r.p==='vm'){ img.src='https://vumbnail.com/'+r.id+'.jpg'; }
-      else if(r.f==='v'){
-        // Shorts: fotograma vertical completo; si no existe, recorta el horizontal al centro
-        img.src='https://i.ytimg.com/vi/'+r.id+'/oar2.jpg';
-        img.onerror=function(){ img.onerror=null; img.classList.add('recorte'); img.src='https://i.ytimg.com/vi/'+r.id+'/hqdefault.jpg'; };
-      } else { img.src='https://i.ytimg.com/vi/'+r.id+'/hqdefault.jpg'; }
-      el.appendChild(img);
-      el.addEventListener('click', function(ev){
-        track('coleccion_abrir',{numero:r.n});
-        // Colección original de YouTube (ya trae sus gráficas): se reproduce aquí mismo
-        if(r.m && r.p!=='vm'){
-          ev.preventDefault(); if(el.classList.contains('play')) return;
-          el.classList.add('play');
-          el.innerHTML='<iframe src="https://www.youtube.com/embed/'+r.id+'?autoplay=1&rel=0&playsinline=1&modestbranding=1" allow="autoplay; fullscreen" allowfullscreen title="Película N° '+r.n+'"></iframe>';
-          track('coleccion_play',{numero:r.n});
-        }
-      });
-    }
-    var png=document.createElement('img'); png.className='cv-png'; png.src='/cualquier-video-es-una-pelicula.png'; png.alt=''; png.onerror=function(){ png.remove(); }; el.appendChild(png);
-    var pie=document.createElement('div'); pie.className='cv-pie';
-    var num=document.createElement('span'); num.className='cv-num'; num.textContent = conVideo ? 'Película N° '+r.n : 'Próximamente';
-    var dir=document.createElement('p'); dir.textContent='Dirigido por '+r.d;
-    pie.appendChild(num); pie.appendChild(dir); el.appendChild(pie);
-    return el;
-  }
+  var tira = grid.classList.contains('una-fila');   // landing: una tira; /coleccion: muro completo
+  var orden = tira
+    ? lista.slice().sort(function(a,b){ return (!!b.id - !!a.id) || (b.n - a.n); }).slice(0,12)
+    : lista.slice().sort(function(a,b){ return a.n - b.n; });
+  var VISIBLES = 40, mas=document.getElementById('cvMas');
   function pintar(){
     grid.innerHTML='';
-    orden.slice(0, VISIBLES).forEach(function(r){ grid.appendChild(tarjeta(r)); });
-    if(mas) mas.hidden = orden.length <= VISIBLES;
+    (tira ? orden : orden.slice(0,VISIBLES)).forEach(function(r){ grid.appendChild(tarjetaPelicula(r)); });
+    if(!tira){ var fin=document.createElement('span'); fin.className='cv-fin'; grid.appendChild(fin); }
+    if(mas && !tira) mas.hidden = orden.length <= VISIBLES;
   }
-  if(mas) mas.onclick=function(){ VISIBLES += 40; pintar(); track('coleccion_ver_mas',{}); };
+  if(mas && !tira) mas.onclick=function(){ VISIBLES += 40; pintar(); track('coleccion_ver_mas',{}); };
   pintar();
+}
+// Tarjeta de una película: respeta su orientación (vertical 9:16 u horizontal 16:9)
+function tarjetaPelicula(r){
+  var conVideo = !!r.id, h = r.f === 'h', ar = h ? 16/9 : 9/16;
+  var el = document.createElement(conVideo ? 'a' : 'div');
+  el.className = 'cv-item ' + (h ? 'cv-h' : 'cv-v');
+  el.style.setProperty('--ar', ar.toFixed(4));
+  if(conVideo){
+    var q=new URLSearchParams();
+    if(r.p==='vm'){ q.set('vm',r.id); if(r.h) q.set('h',r.h); } else { q.set('yt',r.id); q.set('f',r.f); }
+    q.set('d',r.d); q.set('n',r.n); if(r.m) q.set('m','1');
+    el.href=urlPelicula(q);
+    var img=document.createElement('img'); img.className='cv-thumb'; img.alt=''; img.loading='lazy';
+    if(r.p==='vm'){ img.src='https://vumbnail.com/'+r.id+'.jpg'; }
+    else if(!h){
+      // Shorts: fotograma vertical completo; si no existe, recorta el horizontal al centro
+      img.src='https://i.ytimg.com/vi/'+r.id+'/oar2.jpg';
+      img.onerror=function(){ img.onerror=null; img.classList.add('recorte'); img.src='https://i.ytimg.com/vi/'+r.id+'/hqdefault.jpg'; };
+    } else {
+      img.src='https://i.ytimg.com/vi/'+r.id+'/hq720.jpg';
+      img.onerror=function(){ img.onerror=null; img.src='https://i.ytimg.com/vi/'+r.id+'/mqdefault.jpg'; };
+    }
+    el.appendChild(img);
+    el.addEventListener('click', function(ev){
+      track('coleccion_abrir',{numero:r.n});
+      // Colección original de YouTube (ya trae sus gráficas): se reproduce aquí mismo
+      if(r.m && r.p!=='vm'){
+        ev.preventDefault(); if(el.classList.contains('play')) return;
+        el.classList.add('play');
+        el.innerHTML='<iframe src="https://www.youtube.com/embed/'+r.id+'?autoplay=1&rel=0&playsinline=1&modestbranding=1" allow="autoplay; fullscreen" allowfullscreen title="Película N° '+r.n+'"></iframe>';
+        track('coleccion_play',{numero:r.n});
+      }
+    });
+  }
+  var capa=document.createElement('div'); capa.className='cv-capa'; capa.setAttribute('aria-hidden','true');
+  capa.innerHTML = h
+    ? '<span class="az">Cualquier video</span><span class="az">es una</span><span class="rj">película</span>'
+    : '<span class="az">Cualquier</span><span class="az">video</span><span class="az">es una</span><span class="rj">película</span>';
+  el.appendChild(capa);
+  var pie=document.createElement('div'); pie.className='cv-pie';
+  var num=document.createElement('span'); num.className='cv-num'; num.textContent = conVideo ? 'Película N° '+r.n : 'Próximamente';
+  var dir=document.createElement('p'); dir.textContent='Dirigido por '+r.d;
+  pie.appendChild(num); pie.appendChild(dir); el.appendChild(pie);
+  return el;
 }
 archivoCargar(false);
 

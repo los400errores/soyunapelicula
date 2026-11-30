@@ -131,6 +131,8 @@ a { color:inherit; }
 .garantia strong { color:var(--frambuesa); font-weight:400; }
 .declara { display:inline-block; margin-top:2.4rem; font-family:var(--display); font-size:1.25rem; letter-spacing:.08em; color:#fff; background:var(--azul); padding:.65rem 1.8rem; text-decoration:none; }
 .declara:hover { background:var(--rojo); }
+.coleccion { display:block; width:max-content; margin:1.4rem auto 0; font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:#000; text-decoration:none; border-bottom:1px solid currentColor; padding-bottom:.15rem; }
+.coleccion:hover { color:var(--azul); }
 
 .aviso { max-width:560px; text-align:center; margin:auto; padding:3rem 0; }
 .aviso h1 { font-family:var(--display); font-weight:400; font-size:clamp(2.4rem,8vw,4rem); line-height:.95; text-transform:uppercase; color:var(--azul); }
@@ -205,7 +207,7 @@ footer { padding:1.8rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; di
     </div>
     <button class="otra-vez" id="otraVez" type="button">↺ Ver de nuevo</button>
   </div>
-  <p class="firma">Este video es <span id="firmaN">una película</span>. <strong>Lo declaro yo.</strong><span class="quien">— LOS 400 ERRORES</span></p>
+  <p class="firma">Este video es <span id="firmaN">una película</span>.<span class="quien">— LOS 400 ERRORES</span></p>
   </div>
 
   <div class="aviso" id="aviso" hidden>
@@ -225,9 +227,10 @@ footer { padding:1.8rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; di
   </div>
 
   <h2><span class="az">Yo también fui un video cualquiera.</span><span class="rj">13 años después, soy una película.</span></h2>
-  <a class="btn-compra" data-cta="pelicula" href="https://go.hotmart.com/E108008409K" target="_blank" rel="noopener">▶ Mírame completa · 5 USD</a>
+  <a class="btn-compra" data-cta="pelicula" href="#entradas">▶ Mírame completa · desde $2.990</a>
   <p class="garantia">Si encuentras una película igual, <strong>te devolvemos tu dinero.</strong></p>
   <a class="declara" href="./#declara" data-cta-declara="pelicula">▶ Declara tu película</a>
+  <a class="coleccion" href="coleccion">Ver la Colección completa →</a>
 </section>
 
 <a class="reportar" id="reportar" href="mailto:soyunapelicula@los400errores.com?subject=Reportar%20pel%C3%ADcula">¿Esta película no debería estar aquí? Avísame.</a>
@@ -241,6 +244,7 @@ footer { padding:1.8rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; di
 </footer>
 <nav class="tabs pie" aria-label="Secciones de Los 400 Errores">
   <a class="tab" href="./" style="--c:#FFEC00" data-tab="pelicula"><span class="dot"></span><span class="l">La película</span><span class="s">Película</span></a>
+  <a class="tab" href="coleccion" style="--c:#FF0033" data-tab="coleccion"><span class="dot"></span><span class="l">Colección</span><span class="s">Colección</span></a>
   <a class="tab" href="cine" style="--c:#00C8FF" data-tab="cine"><span class="dot"></span><span class="l">¿Qué es el cine?</span><span class="s">¿Cine?</span></a>
   <a class="tab" href="musica" style="--c:#00FF41" data-tab="musica"><span class="dot"></span><span class="l">Música</span><span class="s">Música</span></a>
   <a class="tab" href="prensa" style="--c:#C93F63" data-tab="prensa"><span class="dot"></span><span class="l">Press kit</span><span class="s">Prensa</span></a>
@@ -257,7 +261,15 @@ footer { padding:1.8rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; di
 window.dataLayer = window.dataLayer || [];
 function track(ev, p){ window.dataLayer.push(Object.assign({event:ev}, p||{})); }
 
-var APERTURA = 3, CIERRE = 5;
+// segundos de la apertura y de los créditos, según lo que dura el video
+function segundosGrafica(d){
+  if (!d) return 3;
+  if (d < 10) return 2;
+  if (d <= 30) return 3;
+  if (d <= 60) return 4;
+  return 5;
+}
+var ARCHIVO_URL = 'https://script.google.com/macros/s/AKfycbyYgiub6Q5bv6QoyGjpGOGgGLQTY_MJxzS-4z8_0dZe0aIw94nh6rszFkssqUeecYC5/exec';
 var q = new URLSearchParams(location.search);
 var yt = (q.get('yt')||'').trim(), vm = (q.get('vm')||'').trim(), hash = (q.get('h')||'').trim();
 var nombre = (q.get('d')||'').trim().replace(/\s+/g,' ').slice(0,40);
@@ -291,8 +303,9 @@ var terminada = false, vista = {};
 function tiempo(t, d){
   if (terminada) return;
   if (montada) { ap.classList.remove('on'); ci.classList.remove('on'); return; }
-  var ini = t < APERTURA;
-  var cie = d > 0 && t >= Math.max(APERTURA, d - CIERRE);
+  var s = segundosGrafica(d);
+  var ini = t < s;
+  var cie = d > 0 && t >= Math.max(s, d - s);
   ap.classList.toggle('on', ini);
   ci.classList.toggle('on', cie && !ini);
   if (d > 0) [25,50,75].forEach(function(p){ if (!vista[p] && t/d*100 >= p){ vista[p]=1; track('pelicula_progreso',{porcentaje:p}); } });
@@ -307,6 +320,14 @@ otra.addEventListener('click', function(){
   reiniciar(); track('pelicula_repetir', {});
 });
 
+// suma una vista en el archivo (una vez por navegador y película)
+function sumarVista(){
+  if (!numero || !/^https:\/\/script\.google\.com\//.test(ARCHIVO_URL)) return;
+  var clave = 'l400_vista_' + numero;
+  try { if (localStorage.getItem(clave)) return; localStorage.setItem(clave, '1'); } catch(_) {}
+  fetch(ARCHIVO_URL, { method:'POST', body:new URLSearchParams({ accion:'vista', n:numero }) }).catch(function(){});
+}
+
 function cargarScript(src, cb){ var s=document.createElement('script'); s.src=src; s.onload=cb; s.onerror=function(){ aviso('No pude cargar el video','Revisa tu conexión e inténtalo de nuevo.'); }; document.head.appendChild(s); }
 
 function montarYouTube(){
@@ -319,7 +340,7 @@ function montarYouTube(){
         onStateChange: function(e){
           clearInterval(timer);
           if (e.data === YT.PlayerState.PLAYING){
-            if (!vista.play){ vista.play=1; track('pelicula_play',{plataforma:'youtube'}); }
+            if (!vista.play){ vista.play=1; track('pelicula_play',{plataforma:'youtube'}); sumarVista(); }
             timer = setInterval(function(){ tiempo(p.getCurrentTime(), p.getDuration()); }, 120);
           }
           if (e.data === YT.PlayerState.ENDED) terminar();
@@ -343,7 +364,7 @@ function montarVimeo(){
         forma = wh[1] > wh[0] ? 'v' : 'h'; pantalla.className = 'pantalla ' + forma; $('marco').className = 'marco ' + forma; pintarNombre();
       });
     }).catch(function(){ aviso('Este video no se puede mostrar aquí','Puede que sea privado o que su autor no permita insertarlo en otras páginas.'); });
-    p.on('play', function(){ if (!vista.play){ vista.play=1; track('pelicula_play',{plataforma:'vimeo'}); } });
+    p.on('play', function(){ if (!vista.play){ vista.play=1; track('pelicula_play',{plataforma:'vimeo'}); sumarVista(); } });
     p.on('timeupdate', function(d){ tiempo(d.seconds, d.duration); });
     p.on('ended', terminar);
     p.on('error', function(){ aviso('Este video no se puede mostrar aquí','Puede que sea privado o que su autor no permita insertarlo en otras páginas.'); });
@@ -390,5 +411,6 @@ document.addEventListener('click', function(e){
   });
 })();
 </script>
+<script src="entradas.js"></script>
 </body>
 </html>
