@@ -630,9 +630,11 @@ footer {
 .cv-grid { display:grid; width:100%; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:1.2rem; max-width:1200px; margin:0 auto; }
 .cv-mas[hidden] { display:none; }
 .cv-botones { display:flex; flex-wrap:wrap; gap:.7rem; justify-content:center; }
-.cv-item { position:relative; display:block; aspect-ratio:3/4; background:#111; overflow:hidden; text-decoration:none; }
+.cv-item { position:relative; display:block; aspect-ratio:9/16; background:#111; overflow:hidden; text-decoration:none; }
 .cv-thumb { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .4s; }
-a.cv-item:hover .cv-thumb { transform:scale(1.05); }
+.cv-thumb.recorte { inset:auto; left:50%; top:50%; width:237.6%; height:auto; max-width:none; object-fit:fill; transform:translate(-50%,-50%); }
+.cv-item.play iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+a.cv-item:hover .cv-thumb:not(.recorte) { transform:scale(1.05); }
 .cv-png { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:2; pointer-events:none; }
 .cv-pie { position:absolute; left:0; right:0; bottom:0; z-index:3; background:linear-gradient(transparent,rgba(0,0,0,.8)); padding:1.4rem .7rem .55rem; pointer-events:none; }
 .cv-num { display:block; font-family:var(--mono); font-size:.58rem; letter-spacing:.18em; text-transform:uppercase; color:var(--amarillo); margin-bottom:.25rem; }
@@ -1420,16 +1422,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <p style="font-family:var(--mono); font-size:.68rem; letter-spacing:.2em; opacity:.4; text-align:center; margin-bottom:1.5rem; text-transform:uppercase;">COLECCIÓN 2026</p>
   <!-- Las tarjetas se arman solas desde la planilla del archivo; estas 10 son el respaldo si la planilla no responde -->
   <div class="cv-grid una-fila" id="cvGrid">
-    <a class="cv-item" href="pelicula?yt=J1MHizOAiPE&amp;f=v&amp;d=Camilo%20Zavala&amp;n=1&amp;m=1"><img class="cv-thumb" src="https://i.ytimg.com/vi/J1MHizOAiPE/hqdefault.jpg" alt="" loading="lazy"><img class="cv-png" src="/cualquier-video-es-una-pelicula.png" alt="" onerror="this.remove()"><div class="cv-pie"><span class="cv-num">Película N° 1</span><p>Dirigido por Camilo Zavala</p></div></a>
-    <a class="cv-item" href="pelicula?yt=5n8wKZ6cdDE&amp;f=v&amp;d=Ignacio%20Vassallo&amp;n=2&amp;m=1"><img class="cv-thumb" src="https://i.ytimg.com/vi/5n8wKZ6cdDE/hqdefault.jpg" alt="" loading="lazy"><img class="cv-png" src="/cualquier-video-es-una-pelicula.png" alt="" onerror="this.remove()"><div class="cv-pie"><span class="cv-num">Película N° 2</span><p>Dirigido por Ignacio Vassallo</p></div></a>
-    <a class="cv-item" href="pelicula?yt=LVSY5XQkHqA&amp;f=v&amp;d=Oliver%20Jack%20Thompson&amp;n=3&amp;m=1"><img class="cv-thumb" src="https://i.ytimg.com/vi/LVSY5XQkHqA/hqdefault.jpg" alt="" loading="lazy"><img class="cv-png" src="/cualquier-video-es-una-pelicula.png" alt="" onerror="this.remove()"><div class="cv-pie"><span class="cv-num">Película N° 3</span><p>Dirigido por Oliver Jack Thompson</p></div></a>
-    <a class="cv-item" href="pelicula?yt=R6D56BgccZw&amp;f=v&amp;d=Luis%20Fernando%20Gait%C3%A1n&amp;n=4&amp;m=1"><img class="cv-thumb" src="https://i.ytimg.com/vi/R6D56BgccZw/hqdefault.jpg" alt="" loading="lazy"><img class="cv-png" src="/cualquier-video-es-una-pelicula.png" alt="" onerror="this.remove()"><div class="cv-pie"><span class="cv-num">Película N° 4</span><p>Dirigido por Luis Fernando Gaitán</p></div></a>
-    <a class="cv-item" href="pelicula?yt=MOgBSA8qE9g&amp;f=v&amp;d=Camilo%20Alarc%C3%B3n&amp;n=5&amp;m=1"><img class="cv-thumb" src="https://i.ytimg.com/vi/MOgBSA8qE9g/hqdefault.jpg" alt="" loading="lazy"><img class="cv-png" src="/cualquier-video-es-una-pelicula.png" alt="" onerror="this.remove()"><div class="cv-pie"><span class="cv-num">Película N° 5</span><p>Dirigido por Camilo Alarcón</p></div></a>
-    <a class="cv-item" href="pelicula?yt=jx2AKf1-wRQ&amp;f=v&amp;d=Mar%C3%ADa%20Ignacia%20Pentz&amp;n=6&amp;m=1"><img class="cv-thumb" src="https://i.ytimg.com/vi/jx2AKf1-wRQ/hqdefault.jpg" alt="" loading="lazy"><img class="cv-png" src="/cualquier-video-es-una-pelicula.png" alt="" onerror="this.remove()"><div class="cv-pie"><span class="cv-num">Película N° 6</span><p>Dirigido por María Ignacia Pentz</p></div></a>
-    <a class="cv-item" href="pelicula?yt=ibLZtFa80UQ&amp;f=v&amp;d=Paola%20Vald%C3%A9s&amp;n=7&amp;m=1"><img class="cv-thumb" src="https://i.ytimg.com/vi/ibLZtFa80UQ/hqdefault.jpg" alt="" loading="lazy"><img class="cv-png" src="/cualquier-video-es-una-pelicula.png" alt="" onerror="this.remove()"><div class="cv-pie"><span class="cv-num">Película N° 7</span><p>Dirigido por Paola Valdés</p></div></a>
-    <a class="cv-item" href="pelicula?yt=VM4dmOANSXI&amp;f=v&amp;d=Marcelo%20Vargas&amp;n=8&amp;m=1"><img class="cv-thumb" src="https://i.ytimg.com/vi/VM4dmOANSXI/hqdefault.jpg" alt="" loading="lazy"><img class="cv-png" src="/cualquier-video-es-una-pelicula.png" alt="" onerror="this.remove()"><div class="cv-pie"><span class="cv-num">Película N° 8</span><p>Dirigido por Marcelo Vargas</p></div></a>
-    <a class="cv-item" href="pelicula?yt=HsjgIxNXF_I&amp;f=v&amp;d=Coconejo&amp;n=9&amp;m=1"><img class="cv-thumb" src="https://i.ytimg.com/vi/HsjgIxNXF_I/hqdefault.jpg" alt="" loading="lazy"><img class="cv-png" src="/cualquier-video-es-una-pelicula.png" alt="" onerror="this.remove()"><div class="cv-pie"><span class="cv-num">Película N° 9</span><p>Dirigido por Coconejo</p></div></a>
-    <a class="cv-item" href="pelicula?yt=1EsdDZFRXeA&amp;f=v&amp;d=Francisco%20Valladares&amp;n=10&amp;m=1"><img class="cv-thumb" src="https://i.ytimg.com/vi/1EsdDZFRXeA/hqdefault.jpg" alt="" loading="lazy"><img class="cv-png" src="/cualquier-video-es-una-pelicula.png" alt="" onerror="this.remove()"><div class="cv-pie"><span class="cv-num">Película N° 10</span><p>Dirigido por Francisco Valladares</p></div></a>
+    <a class="cv-item" href="pelicula?yt=J1MHizOAiPE&amp;f=v&amp;d=Camilo%20Zavala&amp;n=1&amp;m=1"><img class="cv-thumb" src="https://i.ytimg.com/vi/J1MHizOAiPE/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.classList.add('recorte');this.src='https://i.ytimg.com/vi/J1MHizOAiPE/hqdefault.jpg'"><img class="cv-png" src="/cualquier-video-es-una-pelicula.png" alt="" onerror="this.remove()"><div class="cv-pie"><span class="cv-num">Película N° 1</span><p>Dirigido por Camilo Zavala</p></div></a>
+    <a class="cv-item" href="pelicula?yt=5n8wKZ6cdDE&amp;f=v&amp;d=Ignacio%20Vassallo&amp;n=2&amp;m=1"><img class="cv-thumb" src="https://i.ytimg.com/vi/5n8wKZ6cdDE/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.classList.add('recorte');this.src='https://i.ytimg.com/vi/5n8wKZ6cdDE/hqdefault.jpg'"><img class="cv-png" src="/cualquier-video-es-una-pelicula.png" alt="" onerror="this.remove()"><div class="cv-pie"><span class="cv-num">Película N° 2</span><p>Dirigido por Ignacio Vassallo</p></div></a>
+    <a class="cv-item" href="pelicula?yt=LVSY5XQkHqA&amp;f=v&amp;d=Oliver%20Jack%20Thompson&amp;n=3&amp;m=1"><img class="cv-thumb" src="https://i.ytimg.com/vi/LVSY5XQkHqA/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.classList.add('recorte');this.src='https://i.ytimg.com/vi/LVSY5XQkHqA/hqdefault.jpg'"><img class="cv-png" src="/cualquier-video-es-una-pelicula.png" alt="" onerror="this.remove()"><div class="cv-pie"><span class="cv-num">Película N° 3</span><p>Dirigido por Oliver Jack Thompson</p></div></a>
+    <a class="cv-item" href="pelicula?yt=R6D56BgccZw&amp;f=v&amp;d=Luis%20Fernando%20Gait%C3%A1n&amp;n=4&amp;m=1"><img class="cv-thumb" src="https://i.ytimg.com/vi/R6D56BgccZw/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.classList.add('recorte');this.src='https://i.ytimg.com/vi/R6D56BgccZw/hqdefault.jpg'"><img class="cv-png" src="/cualquier-video-es-una-pelicula.png" alt="" onerror="this.remove()"><div class="cv-pie"><span class="cv-num">Película N° 4</span><p>Dirigido por Luis Fernando Gaitán</p></div></a>
+    <a class="cv-item" href="pelicula?yt=MOgBSA8qE9g&amp;f=v&amp;d=Camilo%20Alarc%C3%B3n&amp;n=5&amp;m=1"><img class="cv-thumb" src="https://i.ytimg.com/vi/MOgBSA8qE9g/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.classList.add('recorte');this.src='https://i.ytimg.com/vi/MOgBSA8qE9g/hqdefault.jpg'"><img class="cv-png" src="/cualquier-video-es-una-pelicula.png" alt="" onerror="this.remove()"><div class="cv-pie"><span class="cv-num">Película N° 5</span><p>Dirigido por Camilo Alarcón</p></div></a>
+    <a class="cv-item" href="pelicula?yt=jx2AKf1-wRQ&amp;f=v&amp;d=Mar%C3%ADa%20Ignacia%20Pentz&amp;n=6&amp;m=1"><img class="cv-thumb" src="https://i.ytimg.com/vi/jx2AKf1-wRQ/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.classList.add('recorte');this.src='https://i.ytimg.com/vi/jx2AKf1-wRQ/hqdefault.jpg'"><img class="cv-png" src="/cualquier-video-es-una-pelicula.png" alt="" onerror="this.remove()"><div class="cv-pie"><span class="cv-num">Película N° 6</span><p>Dirigido por María Ignacia Pentz</p></div></a>
+    <a class="cv-item" href="pelicula?yt=ibLZtFa80UQ&amp;f=v&amp;d=Paola%20Vald%C3%A9s&amp;n=7&amp;m=1"><img class="cv-thumb" src="https://i.ytimg.com/vi/ibLZtFa80UQ/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.classList.add('recorte');this.src='https://i.ytimg.com/vi/ibLZtFa80UQ/hqdefault.jpg'"><img class="cv-png" src="/cualquier-video-es-una-pelicula.png" alt="" onerror="this.remove()"><div class="cv-pie"><span class="cv-num">Película N° 7</span><p>Dirigido por Paola Valdés</p></div></a>
+    <a class="cv-item" href="pelicula?yt=VM4dmOANSXI&amp;f=v&amp;d=Marcelo%20Vargas&amp;n=8&amp;m=1"><img class="cv-thumb" src="https://i.ytimg.com/vi/VM4dmOANSXI/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.classList.add('recorte');this.src='https://i.ytimg.com/vi/VM4dmOANSXI/hqdefault.jpg'"><img class="cv-png" src="/cualquier-video-es-una-pelicula.png" alt="" onerror="this.remove()"><div class="cv-pie"><span class="cv-num">Película N° 8</span><p>Dirigido por Marcelo Vargas</p></div></a>
+    <a class="cv-item" href="pelicula?yt=HsjgIxNXF_I&amp;f=v&amp;d=Coconejo&amp;n=9&amp;m=1"><img class="cv-thumb" src="https://i.ytimg.com/vi/HsjgIxNXF_I/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.classList.add('recorte');this.src='https://i.ytimg.com/vi/HsjgIxNXF_I/hqdefault.jpg'"><img class="cv-png" src="/cualquier-video-es-una-pelicula.png" alt="" onerror="this.remove()"><div class="cv-pie"><span class="cv-num">Película N° 9</span><p>Dirigido por Coconejo</p></div></a>
+    <a class="cv-item" href="pelicula?yt=1EsdDZFRXeA&amp;f=v&amp;d=Francisco%20Valladares&amp;n=10&amp;m=1"><img class="cv-thumb" src="https://i.ytimg.com/vi/1EsdDZFRXeA/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.classList.add('recorte');this.src='https://i.ytimg.com/vi/1EsdDZFRXeA/hqdefault.jpg'"><img class="cv-png" src="/cualquier-video-es-una-pelicula.png" alt="" onerror="this.remove()"><div class="cv-pie"><span class="cv-num">Película N° 10</span><p>Dirigido por Francisco Valladares</p></div></a>
   </div>
   <a class="cv-mas" id="cvMas" href="coleccion" target="_blank" rel="noopener" data-tab="coleccion-landing">Ver la Colección completa →</a>
 </section>
@@ -1791,10 +1793,24 @@ function pintarColeccion(lista){
       if(r.p==='vm'){ q.set('vm',r.id); if(r.h) q.set('h',r.h); } else { q.set('yt',r.id); q.set('f',r.f); }
       q.set('d',r.d); q.set('n',r.n); if(r.m) q.set('m','1');
       el.href=urlPelicula(q);
-      el.addEventListener('click', function(){ track('coleccion_abrir',{numero:r.n}); });
       var img=document.createElement('img'); img.className='cv-thumb'; img.alt=''; img.loading='lazy';
-      img.src = r.p==='vm' ? 'https://vumbnail.com/'+r.id+'.jpg' : 'https://i.ytimg.com/vi/'+r.id+'/hqdefault.jpg';
+      if(r.p==='vm'){ img.src='https://vumbnail.com/'+r.id+'.jpg'; }
+      else if(r.f==='v'){
+        // Shorts: fotograma vertical completo; si no existe, recorta el horizontal al centro
+        img.src='https://i.ytimg.com/vi/'+r.id+'/oar2.jpg';
+        img.onerror=function(){ img.onerror=null; img.classList.add('recorte'); img.src='https://i.ytimg.com/vi/'+r.id+'/hqdefault.jpg'; };
+      } else { img.src='https://i.ytimg.com/vi/'+r.id+'/hqdefault.jpg'; }
       el.appendChild(img);
+      el.addEventListener('click', function(ev){
+        track('coleccion_abrir',{numero:r.n});
+        // Colección original de YouTube (ya trae sus gráficas): se reproduce aquí mismo
+        if(r.m && r.p!=='vm'){
+          ev.preventDefault(); if(el.classList.contains('play')) return;
+          el.classList.add('play');
+          el.innerHTML='<iframe src="https://www.youtube.com/embed/'+r.id+'?autoplay=1&rel=0&playsinline=1&modestbranding=1" allow="autoplay; fullscreen" allowfullscreen title="Película N° '+r.n+'"></iframe>';
+          track('coleccion_play',{numero:r.n});
+        }
+      });
     }
     var png=document.createElement('img'); png.className='cv-png'; png.src='/cualquier-video-es-una-pelicula.png'; png.alt=''; png.onerror=function(){ png.remove(); }; el.appendChild(png);
     var pie=document.createElement('div'); pie.className='cv-pie';

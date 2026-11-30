@@ -66,9 +66,11 @@ footer { padding:1.8rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; di
 .foot-links a:hover { opacity:1; color:var(--cyan); }
 /* ══════════════════════════════ COLECCIÓN (galería del archivo) */
 .cv-grid { display:grid; width:100%; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:1.2rem; max-width:1200px; margin:0 auto; }
-.cv-item { position:relative; display:block; aspect-ratio:3/4; background:#111; overflow:hidden; text-decoration:none; }
+.cv-item { position:relative; display:block; aspect-ratio:9/16; background:#111; overflow:hidden; text-decoration:none; }
 .cv-thumb { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .4s; }
-a.cv-item:hover .cv-thumb { transform:scale(1.05); }
+.cv-thumb.recorte { inset:auto; left:50%; top:50%; width:237.6%; height:auto; max-width:none; object-fit:fill; transform:translate(-50%,-50%); }
+.cv-item.play iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+a.cv-item:hover .cv-thumb:not(.recorte) { transform:scale(1.05); }
 .cv-png { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:2; pointer-events:none; }
 .cv-pie { position:absolute; left:0; right:0; bottom:0; z-index:3; background:linear-gradient(transparent,rgba(0,0,0,.8)); padding:1.4rem .7rem .55rem; pointer-events:none; }
 .cv-num { display:block; font-family:var(--mono); font-size:.58rem; letter-spacing:.18em; text-transform:uppercase; color:var(--amarillo); margin-bottom:.25rem; }
@@ -288,10 +290,24 @@ function pintarColeccion(lista){
       if(r.p==='vm'){ q.set('vm',r.id); if(r.h) q.set('h',r.h); } else { q.set('yt',r.id); q.set('f',r.f); }
       q.set('d',r.d); q.set('n',r.n); if(r.m) q.set('m','1');
       el.href=urlPelicula(q);
-      el.addEventListener('click', function(){ track('coleccion_abrir',{numero:r.n}); });
       var img=document.createElement('img'); img.className='cv-thumb'; img.alt=''; img.loading='lazy';
-      img.src = r.p==='vm' ? 'https://vumbnail.com/'+r.id+'.jpg' : 'https://i.ytimg.com/vi/'+r.id+'/hqdefault.jpg';
+      if(r.p==='vm'){ img.src='https://vumbnail.com/'+r.id+'.jpg'; }
+      else if(r.f==='v'){
+        // Shorts: fotograma vertical completo; si no existe, recorta el horizontal al centro
+        img.src='https://i.ytimg.com/vi/'+r.id+'/oar2.jpg';
+        img.onerror=function(){ img.onerror=null; img.classList.add('recorte'); img.src='https://i.ytimg.com/vi/'+r.id+'/hqdefault.jpg'; };
+      } else { img.src='https://i.ytimg.com/vi/'+r.id+'/hqdefault.jpg'; }
       el.appendChild(img);
+      el.addEventListener('click', function(ev){
+        track('coleccion_abrir',{numero:r.n});
+        // Colección original de YouTube (ya trae sus gráficas): se reproduce aquí mismo
+        if(r.m && r.p!=='vm'){
+          ev.preventDefault(); if(el.classList.contains('play')) return;
+          el.classList.add('play');
+          el.innerHTML='<iframe src="https://www.youtube.com/embed/'+r.id+'?autoplay=1&rel=0&playsinline=1&modestbranding=1" allow="autoplay; fullscreen" allowfullscreen title="Película N° '+r.n+'"></iframe>';
+          track('coleccion_play',{numero:r.n});
+        }
+      });
     }
     var png=document.createElement('img'); png.className='cv-png'; png.src='/cualquier-video-es-una-pelicula.png'; png.alt=''; png.onerror=function(){ png.remove(); }; el.appendChild(png);
     var pie=document.createElement('div'); pie.className='cv-pie';
