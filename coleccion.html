@@ -218,7 +218,7 @@ a.cv-item:hover .cv-thumb { transform:scale(1.05); }
 
 <section class="puente">
   <h2><span class="az">Yo también fui un video cualquiera.</span><span class="rj">13 años después, soy una película.</span></h2>
-  <a class="btn-compra" data-cta="coleccion" href="https://go.hotmart.com/E108008409K" target="_blank" rel="noopener">▶ Mírame completa · 5 USD</a>
+  <a class="btn-compra" data-cta="coleccion" href="#entradas">▶ Mírame completa · desde $2.990</a>
   <p class="garantia">Si encuentras una película igual, <strong>te devolvemos tu dinero.</strong></p>
 </section>
 
@@ -274,6 +274,8 @@ function archivoCargar(fresco){
 function pintarColeccion(lista){
   var grid=document.getElementById('cvGrid'), total=document.getElementById('cvTotal');
   if(!grid || !lista.length) return;
+  // si la planilla aún no tiene videos cargados, deja las tarjetas que ya están
+  if(!lista.some(function(r){ return r.id; }) && grid.querySelector('a.cv-item')) return;
   if(total) total.textContent = lista.length;
   var VISIBLES = 40, orden = lista.slice().sort(function(a,b){ return a.n - b.n; });
   var mas=document.getElementById('cvMas');
@@ -291,7 +293,7 @@ function pintarColeccion(lista){
       img.src = r.p==='vm' ? 'https://vumbnail.com/'+r.id+'.jpg' : 'https://i.ytimg.com/vi/'+r.id+'/hqdefault.jpg';
       el.appendChild(img);
     }
-    var png=document.createElement('img'); png.className='cv-png'; png.src='/cualquier-video-es-una-pelicula.png'; png.alt=''; el.appendChild(png);
+    var png=document.createElement('img'); png.className='cv-png'; png.src='/cualquier-video-es-una-pelicula.png'; png.alt=''; png.onerror=function(){ png.remove(); }; el.appendChild(png);
     var pie=document.createElement('div'); pie.className='cv-pie';
     var num=document.createElement('span'); num.className='cv-num'; num.textContent = conVideo ? 'Película N° '+r.n : 'Próximamente';
     var dir=document.createElement('p'); dir.textContent='Dirigido por '+r.d;
@@ -378,5 +380,6 @@ archivoCargar(false);
 
 
 </script>
+<script src="entradas.js"></script>
 </body>
 </html>
