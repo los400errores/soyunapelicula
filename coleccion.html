@@ -74,6 +74,8 @@ footer { padding:1.8rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; di
 .cv-grid.una-fila { flex-wrap:nowrap; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; padding-bottom:.4rem; --alto:clamp(260px,34vw,430px); }
 .cv-grid.una-fila .cv-item { flex:0 0 auto; height:var(--alto); width:auto; scroll-snap-align:start; }
 @media(max-width:620px){ .cv-grid { --alto:230px; gap:.6rem; } .cv-grid.una-fila { --alto:62vw; } }
+/* Colección: verticales en 3:4 y horizontales en 4:3; se recortan los bordes que sobran */
+.cv-grid .cv-item.cv-v { --ar:.75 !important; } .cv-grid .cv-item.cv-h { --ar:1.3333 !important; }
 .cv-thumb { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .4s; }
 .cv-thumb.recorte { inset:auto; left:50%; top:50%; width:242%; height:auto; min-height:100%; max-width:none; object-fit:cover; transform:translate(-50%,-50%); }
 a.cv-item:hover .cv-thumb:not(.recorte) { transform:scale(1.05); }
@@ -103,6 +105,7 @@ a.cv-item:hover .cv-thumb:not(.recorte) { transform:scale(1.05); }
 .dc-head { font-family:'Bebas Neue',sans-serif; font-weight:400; font-size:clamp(3rem,7vw,5.6rem); line-height:.88; text-transform:uppercase; color:var(--azul); margin:.9rem 0 1.4rem; }
 .dc-head span { display:block; } .dc-head .dc-rojo { color:var(--rojo); }
 .dc-sub { font-family:var(--mono); font-size:.88rem; line-height:1.75; opacity:.75; max-width:48ch; }
+.dc-declaro { font-family:'Bebas Neue',sans-serif; font-size:clamp(1.6rem,3vw,2.2rem); letter-spacing:.06em; line-height:1; color:var(--rojo); margin-top:1.1rem; }
 .dc-form { display:flex; flex-direction:column; gap:.55rem; margin-top:2rem; }
 .dc-label { font-family:var(--mono); font-size:.66rem; letter-spacing:.22em; text-transform:uppercase; opacity:.55; margin-top:.6rem; }
 .dc-input { font-family:var(--mono); font-size:1rem; color:#000; background:#f5f4f0; border:1px solid rgba(0,0,0,.18); border-left:3px solid var(--azul); padding:.85rem 1rem; outline:none; width:100%; }
@@ -175,7 +178,7 @@ a.cv-item:hover .cv-thumb:not(.recorte) { transform:scale(1.05); }
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=642892116116586&ev=PageView&noscript=1"/></noscript>
 
 <header class="col-head">
-  <a class="col-presenta" href="./"><b>LOS 400 ERRORES</b> · Colección 2026</a>
+  <a class="col-presenta" href="./"><b>LOS 400 ERRORES</b> · Colección 2026 – 2027</a>
   <h1><span class="az">Cualquier video</span><span class="az">es una</span><span class="rj">película.</span></h1>
   <p class="col-total"><b id="cvTotal">10</b> personas grabaron algo. Yo lo declaro cine.</p>
 </header>
@@ -191,7 +194,8 @@ a.cv-item:hover .cv-thumb:not(.recorte) { transform:scale(1.05); }
    <div class="dc-intro">
     <p class="dc-eyebrow">Tu turno</p>
     <h2 class="dc-head"><span>¿Tu video es</span><span class="dc-rojo">una película?</span></h2>
-    <p class="dc-sub">Pega el link de un video tuyo de YouTube o Vimeo. Yo lo declaro cine: le pongo apertura y créditos, y queda en mi web con tu nombre.</p>
+    <p class="dc-sub">Pega el link de un video tuyo de YouTube o Vimeo.</p>
+    <p class="dc-declaro">Yo lo declaro cine.</p>
    </div>
    <div class="dc-accion">
 
