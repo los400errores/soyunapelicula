@@ -51,8 +51,8 @@ a { color:inherit; }
 .garantia { margin-top:1.1rem; font-family:var(--mono); font-size:.72rem; letter-spacing:.12em; color:var(--amarillo); }
 .volver { display:inline-block; margin-top:2.2rem; font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; opacity:.6; text-decoration:none; }
 .volver:hover { opacity:1; }
-.cierre { background:var(--negro); color:var(--blanco); padding:clamp(4rem,10vw,7rem) 0; border-top:1px solid #1a1a1a; }
-.cierre h2 { font-family:var(--display); font-weight:400; font-size:clamp(3rem,9vw,6.5rem); line-height:.9; text-transform:uppercase; margin:1rem 0 2.2rem; }
+.cierre { background:var(--negro); color:var(--blanco); padding:clamp(2.2rem,4.5vw,3.2rem) 0 clamp(4rem,10vw,7rem); }
+.cierre h2 { font-family:var(--display); font-weight:400; font-size:clamp(2.4rem,6vw,5.4rem); line-height:.9; text-transform:uppercase; margin:.8rem 0 2rem; }
 /* video liviano */
 .video-shell { width:100%; aspect-ratio:16/9; background:#050505; border:1px solid #1a1a1a; position:relative; overflow:hidden; }
 .yt { position:relative; width:100%; height:100%; cursor:pointer; background:#050505 center/cover no-repeat; }
@@ -112,7 +112,7 @@ footer { padding:1.8rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; di
 }
 
 
-.musica { padding:clamp(3.2rem,8vw,5.5rem) 0 clamp(3rem,7vw,5rem); }
+.musica { padding:clamp(3.2rem,8vw,5.5rem) 0 0; }
 .musica .eyebrow { color:var(--verde); }
 .musica h1 { font-family:var(--display); font-weight:400; font-size:clamp(4rem,14vw,10rem); line-height:.84; text-transform:uppercase; margin:1rem 0 1.6rem; }
 .texto { font-family:'Jost',sans-serif; font-size:clamp(1rem,1.6vw,1.22rem); line-height:1.6; max-width:62ch; }
@@ -228,7 +228,7 @@ footer { padding:1.8rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; di
 <section class="cierre">
   <div class="wrap">
     <p class="eyebrow" style="color:var(--amarillo)">Estas canciones son fragmentos</p>
-    <h2>La película<br>son 77 minutos.</h2>
+    <h2>La película son 77 minutos.</h2>
     <a class="btn-compra" data-cta="musica" href="#entradas">▶ Mírame completa · desde $2.990</a>
     <p class="garantia">Si encuentras una película igual, te devolvemos tu dinero.</p>
     <a class="volver" href="./">← Volver a la película</a>
