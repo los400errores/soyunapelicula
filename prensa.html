@@ -126,9 +126,21 @@ footer { padding:1.8rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; di
 .ficha dt { opacity:.55; text-transform:uppercase; font-size:.66rem; letter-spacing:.2em; padding-top:.15rem; }
 .datos { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:#1f1f1f; border:1px solid #1f1f1f; }
 .datos div { background:var(--negro); padding:1.4rem 1rem; }
-.datos b { display:block; font-family:var(--display); font-weight:400; font-size:clamp(2.6rem,6vw,4.2rem); line-height:1; color:var(--amarillo); }
+.datos b { display:block; font-family:var(--display); font-weight:400; font-size:clamp(1.8rem,3.6vw,3rem); line-height:1; color:var(--amarillo); }
 .datos span { font-size:.64rem; letter-spacing:.22em; text-transform:uppercase; opacity:.7; }
 .ideas p { font-family:var(--display) !important; font-size:clamp(1.8rem,4vw,3rem) !important; line-height:1 !important; margin-bottom:.6rem !important; }
+.pk-meta { font-family:var(--mono); font-size:.72rem; letter-spacing:.26em; text-transform:uppercase; opacity:.7; margin-top:1rem; }
+.pk-pdf { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); align-items:end; gap:1.5rem 2.5rem; margin-top:clamp(2.2rem,5vw,3.2rem); text-decoration:none; color:var(--blanco); }
+.pk-pdf img { width:100%; height:auto; display:block; border:1px solid #262626; transition:transform .25s; }
+.pk-pdf:hover img { transform:translate(-4px,-4px); box-shadow:8px 8px 0 var(--frambuesa); }
+.pk-pdf-txt b { display:inline-block; font-family:var(--display); font-weight:400; font-size:clamp(1.5rem,3vw,2.2rem); letter-spacing:.05em; background:var(--amarillo); color:var(--negro); padding:.6rem 1.2rem; box-shadow:6px 6px 0 var(--frambuesa); }
+.pk-pdf-txt span { display:block; font-family:var(--mono); font-size:.68rem; letter-spacing:.2em; text-transform:uppercase; opacity:.65; margin-top:1rem; }
+.ficha.elenco dt { opacity:1; color:var(--blanco); }
+.pk-pdf-txt b { white-space:nowrap; }
+.ficha.linea dt { color:var(--verde); opacity:1; font-family:var(--mono); }
+.ficha dd em, .bloque p em { font-style:italic; }
+.datos .ancho { grid-column:span 2; }
+@media(max-width:760px){ .pk-pdf { grid-template-columns:1fr; } }
 .contacto a { color:var(--amarillo); }
 .firma { font-family:var(--mono) !important; font-size:.78rem !important; letter-spacing:.14em; opacity:.7; }
 @media(max-width:760px){
@@ -148,43 +160,33 @@ footer { padding:1.8rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; di
     <p class="eyebrow">Press kit · 2026</p>
     <h1>LOS 400<br>ERRORES</h1>
     <p class="tagline">Una película que fracasa.</p>
+    <p class="pk-meta">77 min · Chile · 2026 · NTA Films</p>
+
+    <a class="pk-pdf" href="los400errores-presskit.pdf" target="_blank" rel="noopener" data-tab="presskit-pdf">
+      <img src="presskit-portada.jpg" alt="Portada del press kit de Los 400 Errores" width="1200" height="675" loading="lazy">
+      <span class="pk-pdf-txt"><b>▶ Descargar press kit</b><span>PDF · 11 páginas · 5,5 MB</span></span>
+    </a>
+
+    <section class="bloque">
+      <h2>Titular</h2>
+      <div>
+        <p class="logline">Una película que fracasó al tercer día de rodaje y once años después se estrena reivindicando otra forma de hacer cine.</p>
+      </div>
+    </section>
 
     <section class="bloque">
       <h2>Logline</h2>
       <div>
-        <p class="logline">¿De qué se trata la película? De un joven que intenta, intenta, intenta, intenta, intenta, intenta, intenta…</p>
+        <p class="logline">¿De qué se trata la película? De un joven que intenta, intenta, intenta…</p>
       </div>
     </section>
 
     <section class="bloque">
-      <h2>Sinopsis</h2>
+      <h2>De qué se trata</h2>
       <div>
-        <p>Una película escrita como thriller, <strong>"Franco, El Mudo y el maletín"</strong>, se derrumba al tercer día de rodaje. Durante trece años su director la sigue filmando, montando y mostrando, hasta que la película toma la palabra y habla en primera persona: <strong>"Yo soy la película."</strong></p>
-        <p>Entre declaraciones, píxeles, videoclips, entrevistas a su elenco y la ficción original, Los 400 Errores avanza y retrocede en el tiempo hasta abrir el maletín. No es una ficción, ni un thriller, ni un documental. Ninguna de las películas que intentó ser.</p>
-      </div>
-    </section>
-
-    <section class="bloque">
-      <h2>Ficha técnica</h2>
-      <dl class="ficha">
-        <dt>Título</dt><dd>Los 400 Errores</dd>
-        <dt>Duración</dt><dd>77 minutos</dd>
-        <dt>País · Año</dt><dd>Chile · 2026</dd>
-        <dt>Idioma</dt><dd>Español</dd>
-        <dt>Dirección y guion</dt><dd>Samuel Astorga Artigas</dd>
-        <dt>Protagonista</dt><dd>Samuel Astorga Artigas</dd>
-        <dt>Música</dt><dd>Los 400 Errores</dd>
-        <dt>Producción</dt><dd>NTA Films</dd>
-      </dl>
-    </section>
-
-    <section class="bloque">
-      <h2>En cifras</h2>
-      <div class="datos">
-        <div><b>400</b><span>Errores</span></div>
-        <div><b>13</b><span>Años</span></div>
-        <div><b>77</b><span>Minutos</span></div>
-        <div><b>1</b><span>Maletín</span></div>
+        <p>Samuel, un joven director, comienza el rodaje de <em>Franco, El Mudo y el maletín</em>, su primer largometraje. Él lo protagoniza, pero no sabe actuar. Sus amigos son su equipo, pero son aficionados. Tiene semanas por filmar, pero apenas 300 mil pesos. Franco le roba el maletín a El Mudo y arranca; el fracaso le roba el sueño al director y la película se escapa. Al tercer día, la ficción colapsa. Ya no hay vuelta atrás.</p>
+        <p>Sin embargo, la obra está naciendo: solo hay que perseguirla y atraparla. Durante once años, el director sigue trabajando sobre sus errores. Entrevista a los actores que participaron de su fracaso, se filma a sí mismo mientras rehace escenas, juega con la cámara, piensa el cine, experimenta en internet y llega a la música y al videoclip. Injertos de un mutante. La película existe, pero llena de heridas.</p>
+        <p>Franco persigue un maletín. Su director, una película. La película, existir. <strong>¿Qué hay dentro de una película que fracasa?</strong></p>
       </div>
     </section>
 
@@ -194,18 +196,18 @@ footer { padding:1.8rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; di
     </section>
 
     <section class="bloque">
-      <h2>Nota del director</h2>
+      <h2>El director habla</h2>
       <div>
-        <p>Escribí un guión original: <strong>"Franco, El Mudo y el maletín"</strong>. Al tercer día de rodaje entendí que no iba a ser capaz de filmarlo como había imaginado.</p>
-        <p>Éramos un equipo de aficionados. No había dinero. La producción era deficiente. Mi actuación era mala. Mi dirección errática. Pero nunca abandoné la película.</p>
-        <p>Durante trece años seguí filmando, montando, reescribiendo, probando, mostrándola y fracasando. La volví a editar una y otra vez, hasta encontrar la película que realmente estaba intentando hacer.</p>
-        <p>"Bienvenidos al infinito": un lugar donde se pueden imaginar películas diferentes.</p>
+        <p>Escribí un guion original. Al tercer día de rodaje entendí que no iba a ser capaz de filmarlo como había imaginado.</p>
+        <p>Éramos un equipo de aficionados. No había dinero. Mi actuación era mala. Mi dirección, errática. Pero nunca abandoné la película.</p>
+        <p>Durante once años seguí filmando, reescribiendo, probando, mostrándola y fracasando. La edité una y otra vez, hasta encontrar la película que realmente estaba intentando hacer.</p>
+        <p>Los 400 Errores no es una ficción, ni un thriller, ni un documental. ¿Será mala? ¿Será buena? Solo puedo asegurar que en ninguna parte hay una película como esta.</p>
         <p class="firma">— Samuel Astorga Artigas</p>
       </div>
     </section>
 
     <section class="bloque ideas">
-      <h2>Ideas fuerza</h2>
+      <h2>La película habla</h2>
       <div>
         <p>Yo soy la película.</p>
         <p style="color:var(--cyan)">El cine es líquido.</p>
@@ -213,11 +215,104 @@ footer { padding:1.8rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; di
       </div>
     </section>
 
+    <section class="bloque">
+      <h2>Cómo se hizo</h2>
+      <dl class="ficha linea">
+        <dt>2013</dt><dd>Se empieza a escribir <em>Franco, El Mudo y el maletín</em>.</dd>
+        <dt>2015</dt><dd>Fracasa al tercer día. Las cámaras siguen prendidas.</dd>
+        <dt>2016–2017</dt><dd>Entrevistas, documental, mockumentary, transficción. Nada resulta. Solo: transpirar.</dd>
+        <dt>2018–2019</dt><dd>Textos impresos, Instagram y primeras rimas.</dd>
+        <dt>2020–2021</dt><dd>Canciones, videoclips y el EP <em>Me paro al frente</em>.</dd>
+        <dt>2023</dt><dd>Último día de rodaje.</dd>
+        <dt>2024–2025</dt><dd>El EP <em>Delirios</em>. La película dice: yo soy la película.</dd>
+        <dt>2026</dt><dd>Fin del montaje. Estreno digital en Chile, en diciembre.</dd>
+        <dt>2027</dt><dd>Por vernos…</dd>
+      </dl>
+    </section>
+
+    <section class="bloque">
+      <h2>En cifras</h2>
+      <div class="datos">
+        <div><b>13</b><span>Años · 2013–2026</span></div>
+        <div><b>$300 mil</b><span>Presupuesto del rodaje</span></div>
+        <div><b>77:06</b><span>Minutos</span></div>
+        <div><b>245 GB</b><span>6 partes en ProRes</span></div>
+        <div class="ancho"><b>574.974.028.800</b><span>Píxeles</span></div>
+        <div class="ancho"><b>444.096.000</b><span>Muestras de sonido</span></div>
+        <div class="ancho"><b>277.283</b><span>Fotogramas</span></div>
+        <div class="ancho"><b>149 h 39 min</b><span>De render</span></div>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2>Ficha técnica</h2>
+      <dl class="ficha">
+        <dt>Título</dt><dd>Los 400 Errores</dd>
+        <dt>País · Año</dt><dd>Chile · 2026</dd>
+        <dt>Duración</dt><dd>77 minutos</dd>
+        <dt>Género</dt><dd>Ficción, documental, videoclip</dd>
+        <dt>Formato</dt><dd>1080p · color · estéreo</dd>
+        <dt>Idioma</dt><dd>Español, con subtítulos en español</dd>
+        <dt>Guion · Dirección · Montaje</dt><dd>Samuel Astorga Artigas</dd>
+        <dt>Música</dt><dd>Los 400 Errores</dd>
+        <dt>Producción</dt><dd>NTA Films</dd>
+        <dt>Rodaje</dt><dd>2015–2023 · presupuesto inicial: 300 mil pesos</dd>
+        <dt>Estreno digital</dt><dd>Diciembre de 2026 · exclusivo en Chile</dd>
+        <dt>Ver en</dt><dd><a href="./" style="color:var(--amarillo)">los400errores.com</a> · desde $2.990</dd>
+      </dl>
+    </section>
+
+    <section class="bloque">
+      <h2>Elenco</h2>
+      <dl class="ficha elenco">
+        <dt>Samuel Astorga</dt><dd>Franco · 2015–2026</dd>
+        <dt>Óscar Knust</dt><dd>El Mudo · ficción original 2015</dd>
+        <dt>Matías Pérez Weber</dt><dd>Koch · ficción original 2015</dd>
+        <dt>Ignacio Vassallo</dt><dd>Vecino, amigo y antagonista · ficción 2015 · documental</dd>
+        <dt>Natalia Neumann</dt><dd>Psicóloga · asistente de dirección · ficción 2015 · documental</dd>
+        <dt>Sebastián Sepúlveda · Camilo Leiva</dt><dd>Los mimos · ficción 2015 · documental (Sebastián)</dd>
+        <dt>Diego Ortiz · Darío Ortiz</dt><dd>Los chorizos · ficción 2015 · documental</dd>
+        <dt>Maximiliano Rubio · Daniel Campusano</dt><dd>Los mormones · cámara (Daniel) · ficción 2015 · documental (Maximiliano)</dd>
+        <dt>Sofía Astorga · Florencia Astorga</dt><dd>Mujer X · persona específica · documental</dd>
+        <dt>Camilo Zavala</dt><dd>Hombre con gafas · ficción 2015 · documental</dd>
+        <dt>Giovanni Cecchetto</dt><dd>Amigo del director</dd>
+        <dt>Adrián Gárate</dt><dd>Asistente de producción · ficción original 2015</dd>
+        <dt>Fernando Gaitán</dt><dd>Cámara en videoclips · asistente de montaje · 2021–2022</dd>
+        <dt>Jorge Lobos</dt><dd>Producción musical · EP <em>Me paro al frente</em> · 2021</dd>
+        <dt>Cristóbal Aedo</dt><dd>Producción musical · EP <em>Delirios</em> · 2025</dd>
+      </dl>
+    </section>
+
+    <section class="bloque">
+      <h2>Equipo</h2>
+      <div>
+        <p>Guion, dirección, producción, dirección de fotografía, cámara, montaje, color, diseño sonoro, música, dirección de arte, efectos visuales, gráfica, distribución y prensa:</p>
+        <p class="logline">Samuel Astorga Artigas.</p>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2>La música</h2>
+      <div>
+        <p>La música es la película convertida en personaje. Dos EP, <em>Me paro al frente</em> (2021) y <em>Delirios</em> (2025–2026), y ocho videoclips, dentro y fuera de la película.</p>
+        <p><a href="musica" style="color:var(--verde)" data-tab="musica">Escuchar →</a></p>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2>Samuel Astorga Artigas</h2>
+      <div>
+        <p>Cineasta y músico chileno. <em>Los 400 Errores</em>, 2013–2027. Realizador del proyecto <em>Quiénes Somos</em>, 2016–2027. Productor y filmmaker en NTA Films, 2018–2027.</p>
+        <p>NTA Films desarrolla contenido creativo desde 2018: cine, documental, música y campañas de redes sociales.</p>
+      </div>
+    </section>
+
     <section class="bloque contacto">
       <h2>Contacto y material</h2>
       <div>
-        <p>Stills, afiche y enlace de visionado para prensa, a pedido.</p>
-        <p><a href="mailto:soyunapelicula@los400errores.com?subject=Prensa%20%C2%B7%20Los%20400%20Errores" data-tab="prensa-mail">soyunapelicula@los400errores.com</a></p>
+        <p>Fotos, tráiler y enlace de visionado para prensa, a pedido.</p>
+        <p><a href="mailto:samuel@notenemosarquero.com?subject=Prensa%20%C2%B7%20Los%20400%20Errores" data-tab="prensa-mail">samuel@notenemosarquero.com</a></p>
+        <p><a href="los400errores-presskit.pdf" target="_blank" rel="noopener" data-tab="presskit-pdf">Press kit en PDF ↓</a></p>
         <p class="firma">Instagram · TikTok · YouTube: @los400errores</p>
       </div>
     </section>
