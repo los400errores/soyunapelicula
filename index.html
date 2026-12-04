@@ -391,6 +391,7 @@ section {
   letter-spacing:.02em; text-transform:uppercase; color:var(--blanco); margin:0;
 }
 .cta-garantia strong { color:var(--amarillo); font-weight:400; }
+.cta-garantia .cg-tecnica { font-family:var(--mono); font-size:.72rem !important; letter-spacing:.14em; text-transform:uppercase; opacity:.7; margin-top:.8rem; line-height:1.6 !important; }
 .cg-sello {
   position:absolute; top:-.75rem; left:1.2rem; background:var(--amarillo); color:var(--negro);
   font-family:var(--mono); font-size:.66rem; letter-spacing:.28em; text-transform:uppercase; padding:.25rem .7rem;
@@ -1050,6 +1051,20 @@ a.cv-item:hover .cv-thumb:not(.recorte) { transform:scale(1.05); }
 @media(max-width:899px){ .hero-voz { font-size:min(1rem, 3.15vw) !important; letter-spacing:.06em !important; } }
 @media(min-width:900px){ .hero-side .hero-voz { font-size:clamp(.8rem,1.35vw,1.55rem) !important; letter-spacing:.06em !important; } }
 
+
+/* ══════════════════════════════ HERO · video de fondo */
+.hero-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:35% 30%; filter:brightness(.62) contrast(1.08); }
+.hero-overlay { background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.05) 35%,rgba(0,0,0,.55) 70%,#000 100%); }
+.hero-precio { font-family:var(--mono); font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; opacity:.75; }
+#hero { position:relative; background:#000; }
+@media(max-width:899px){
+  #hero { min-height:100svh; }
+  .hero-content { min-height:100svh; justify-content:flex-end; padding-bottom:clamp(3.5rem,9vh,5rem); }
+  .hero-video { object-position:30% 35%; }
+  .hero-buy-wrap { margin-top:1.6rem; }
+}
+@media(prefers-reduced-motion:reduce){ .hero-video { display:none; } #hero { background:#000 url('hero_poster.jpg') 30% 30%/cover no-repeat; } }
+
 /* ══════════════════════════════ HUINCHA DEL MALETÍN */
 .huincha-maletin {
   position:relative; z-index:1;
@@ -1167,7 +1182,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- ══════ HERO -->
 <section id="hero">
-  <div class="hero-bg"></div>
+  <video class="hero-video" src="hero.mp4" poster="hero_poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
   <div class="hero-overlay"></div>
   <div class="hero-content">
     <div class="hero-main">
@@ -1183,9 +1198,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="hero-sub-line hero-voz"><span style="color:var(--cyan)">ESTOY VIVA.</span> <span style="color:var(--amarillo)">MÍRAME.</span> <span style="color:var(--violeta)">ESCÚCHAME.</span> <span style="color:var(--verde)">SIÉNTEME.</span></span>
     </div>
     <div class="hero-buy-wrap">
-      <a data-cta="hero" href="#entradas" class="hero-buy">
-        ▶ Desde $2.990 · Solo Chile
-      </a>
+      <a data-cta="hero" href="#entradas" class="hero-buy">&#9654;&#xFE0E; Mírame completa</a>
+      <span class="hero-precio">Desde $2.990 · Solo Chile</span>
     </div>
     </div>
   </div>
@@ -1238,7 +1252,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- ══════ CTA TRAS EL TRAILER -->
 <div class="mini-cta cta-trailer">
-  <span class="mini-cta-txt">Esto fue el trailer. <em>Yo duro 77 minutos.</em></span>
+  <span class="mini-cta-txt">Estos fueron 7.313 fotogramas. <em>Yo soy 277.283 fotogramas.</em></span>
   <a data-cta="trailer" href="#entradas" class="mini-cta-btn">▶ Mírame completa · desde $2.990</a>
 </div>
 
@@ -1618,6 +1632,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="cta-garantia">
       <span class="cg-sello">Garantía</span>
       <p>Si encuentras una película igual,<br><strong>te devolvemos tu dinero.</strong></p>
+      <p class="cg-tecnica">Y si por algo no puedes verla, también.</p>
     </div>
 
     <p class="plat-label" style="font-size:.72rem;opacity:.6;margin-top:1rem;">Estreno digital exclusivo Chile · 2026</p>

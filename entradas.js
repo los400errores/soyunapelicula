@@ -47,15 +47,15 @@
       '<h2 class="en-titulo">Elige tu entrada.</h2>' +
       '<div class="en-grid">' + ENTRADAS.map(function (e) {
         return '<div class="en-op' + (e.destacada ? ' dest' : '') + '">' +
-          (e.destacada ? '<span class="en-sello">La más elegida</span>' : '') +
+          (e.destacada ? '<span class="en-sello">La recomendada</span>' : '') +
           '<span class="en-nombre">' + e.nombre + '</span>' +
           '<span class="en-dura">' + e.dura + '</span>' +
           '<span class="en-precio">' + precio(e.precio) + '</span>' +
-          '<a class="en-btn" href="' + e.link + '" target="_blank" rel="noopener" data-entrada="' + e.tipo + '" data-valor="' + e.precio + '">▶ Pagar</a>' +
+          '<a class="en-btn" href="' + e.link + '" target="_blank" rel="noopener" data-entrada="' + e.tipo + '" data-valor="' + e.precio + '">&#9654;&#xFE0E; Pagar</a>' +
           '</div>';
       }).join('') + '</div>' +
       '<p class="en-pie">Pagas en pesos con Mercado Pago: tarjeta de débito, crédito o tu cuenta. Tu llave llega a tu correo al minuto, y con ella entras a la sala. El tiempo corre desde que abres la sala, no desde que pagas.<br>' +
-      'Si encuentras una película igual, <strong>te devolvemos tu dinero.</strong></p>' +
+      'Si encuentras una película igual, <strong>te devolvemos tu dinero.</strong> Y si por algo no puedes verla, también.</p>' +
       '</div>';
     document.body.appendChild(ov);
     ov.addEventListener('click', function (e) {
