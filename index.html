@@ -545,7 +545,7 @@ section {
 .plat-ticker-inner span.sep { color:var(--frambuesa); opacity:.6; }
 
 /* ══════════════════════════════ HUINCHA FINAL */
-#huincha-final {
+#huincha-final, #huincha-mes {
   overflow:hidden; padding:.7rem 0; border-top:2px solid #1a1a1a;
   position:relative; z-index:1;
 }
@@ -559,6 +559,10 @@ section {
 .hf-rojo { color:var(--rojo); }
 .hf-verde { color:var(--verde); }
 .hf-sep { color:var(--blanco); opacity:.15; }
+.hf-amarillo { color:var(--amarillo); }
+.hf-violeta { color:var(--violeta); }
+#huincha-mes .hf-inner { animation-duration:38s; gap:clamp(4.5rem,10.5vw,9rem); }
+#huincha-mes .hf-word { font-size:clamp(2rem,3.7vw,3.8rem); }
 
 /* ══════════════════════════════ FOOTER */
 footer {
@@ -1066,6 +1070,23 @@ a.cv-item:hover .cv-thumb:not(.recorte) { transform:scale(1.05); }
 }
 @media(prefers-reduced-motion:reduce){ .hero-video { display:none; } #hero { background:#000 url('hero_poster.jpg') 30% 30%/cover no-repeat; } }
 
+
+/* ══════════════════════════════ HERO · pregunta, intento y fracaso */
+.hero-sub p { margin:0; }
+.hero-pregunta { font-family:var(--mono); font-size:clamp(.78rem,1.1vw,1rem); letter-spacing:.16em; text-transform:uppercase; color:var(--blanco); opacity:.6; }
+.hero-intenta { font-family:var(--mono); font-size:clamp(.9rem,1.45vw,1.3rem); letter-spacing:.06em; line-height:1.5; color:var(--blanco); min-height:3em; margin-top:.35rem !important; }
+.hero-intenta .hi-cur { display:inline-block; width:.6em; height:1.05em; vertical-align:-.15em; background:var(--blanco); margin-left:.1em; animation:hiBlink .9s steps(1) infinite; }
+.hero-intenta.roto .hi-txt { animation:hiRoto .5s steps(2) 1; }
+.hero-intenta.roto .hi-cur { background:var(--rojo); animation:none; }
+.hero-intenta.fin .hi-cur { display:none; }
+.hero-intenta.fin .hi-txt { opacity:.55; }
+.hero-fracasa { font-family:var(--mono); font-size:clamp(1rem,1.85vw,2rem); letter-spacing:.14em; color:var(--frambuesa); margin-top:.9rem !important; }
+.js-hero .hero-fracasa { opacity:0; transform:translateY(.4em); transition:opacity .5s, transform .5s; }
+.js-hero .hero-fracasa.vis { opacity:1; transform:none; }
+@keyframes hiBlink { 50% { opacity:0; } }
+@keyframes hiRoto { 0% { transform:translateX(-4px); color:var(--verde); text-shadow:3px 0 var(--frambuesa); } 50% { transform:translateX(3px); color:var(--frambuesa); text-shadow:-3px 0 var(--cyan); } 100% { transform:none; } }
+@media(max-width:899px){ .hero-intenta { font-size:min(1rem,3.6vw); } .hero-fracasa { font-size:min(1.15rem,4.4vw); } }
+
 /* ══════════════════════════════ HUINCHA DEL MALETÍN */
 .huincha-maletin {
   position:relative; z-index:1;
@@ -1187,7 +1208,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="hero-overlay"></div>
   <div class="hero-content">
     <div class="hero-main">
-    <p class="hero-eyebrow">SOY UNA PELÍCULA — ESTRENO&nbsp;CHILE · 77&nbsp;MIN</p>
+    <p class="hero-eyebrow">SOY UNA PELÍCULA · 77&nbsp;MIN · SOLO EN&nbsp;CHILE</p>
     <h1 class="hero-title">
       <span class="block glitch" data-text="LOS 400">LOS 400</span>
       <span class="block">ERRORES</span>
@@ -1195,8 +1216,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div class="hero-side">
     <div class="hero-sub">
-      <span class="hero-sub-line" style="color:var(--frambuesa)">UNA PELÍCULA QUE FRACASA.</span>
-      <span class="hero-sub-line hero-voz"><span style="color:var(--cyan)">ESTOY VIVA.</span> <span style="color:var(--amarillo)">MÍRAME.</span> <span style="color:var(--violeta)">ESCÚCHAME.</span> <span style="color:var(--verde)">SIÉNTEME.</span></span>
+      <p class="hero-pregunta">¿De qué se trata la película?</p>
+      <p class="hero-intenta" id="heroIntenta"><span class="hi-txt">De un joven que intenta, intenta, intenta…</span><span class="hi-cur" aria-hidden="true"></span></p>
+      <p class="hero-fracasa" id="heroFracasa">UNA PELÍCULA QUE FRACASA.</p>
     </div>
     <div class="hero-buy-wrap">
       <a data-cta="hero" href="#entradas" class="hero-buy">&#9654;&#xFE0E; Mírame completa</a>
@@ -1228,17 +1250,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- ══════ HUINCHA SER LA PELÍCULA -->
-<div id="huincha-final" aria-hidden="true">
+<!-- ══════ HUINCHA MÍRAME · ESCÚCHAME · SIÉNTEME -->
+<div id="huincha-mes" class="huincha-voz" aria-hidden="true">
   <div class="hf-inner">
-    <span class="hf-word hf-azul">¿Ser</span><span class="hf-word hf-blanco">o</span><span class="hf-word hf-rojo">no ser?</span><span class="hf-word hf-sep">·</span>
-    <span class="hf-word hf-verde">Ser la película</span><span class="hf-word hf-sep">·</span>
-    <span class="hf-word hf-azul">¿Ser</span><span class="hf-word hf-blanco">o</span><span class="hf-word hf-rojo">no ser?</span><span class="hf-word hf-sep">·</span>
-    <span class="hf-word hf-verde">Ser la película</span><span class="hf-word hf-sep">·</span>
-    <span class="hf-word hf-azul">¿Ser</span><span class="hf-word hf-blanco">o</span><span class="hf-word hf-rojo">no ser?</span><span class="hf-word hf-sep">·</span>
-    <span class="hf-word hf-verde">Ser la película</span><span class="hf-word hf-sep">·</span>
-    <span class="hf-word hf-azul">¿Ser</span><span class="hf-word hf-blanco">o</span><span class="hf-word hf-rojo">no ser?</span><span class="hf-word hf-sep">·</span>
-    <span class="hf-word hf-verde">Ser la película</span><span class="hf-word hf-sep">·</span>
+    <span class="hf-word hf-amarillo">Mírame</span><span class="hf-word hf-violeta">Escúchame</span><span class="hf-word hf-verde">Siénteme</span>
+    <span class="hf-word hf-amarillo">Mírame</span><span class="hf-word hf-violeta">Escúchame</span><span class="hf-word hf-verde">Siénteme</span>
+    <span class="hf-word hf-amarillo">Mírame</span><span class="hf-word hf-violeta">Escúchame</span><span class="hf-word hf-verde">Siénteme</span>
+    <span class="hf-word hf-amarillo">Mírame</span><span class="hf-word hf-violeta">Escúchame</span><span class="hf-word hf-verde">Siénteme</span>
+    <span class="hf-word hf-amarillo">Mírame</span><span class="hf-word hf-violeta">Escúchame</span><span class="hf-word hf-verde">Siénteme</span>
+    <span class="hf-word hf-amarillo">Mírame</span><span class="hf-word hf-violeta">Escúchame</span><span class="hf-word hf-verde">Siénteme</span>
+    <span class="hf-word hf-amarillo">Mírame</span><span class="hf-word hf-violeta">Escúchame</span><span class="hf-word hf-verde">Siénteme</span>
+    <span class="hf-word hf-amarillo">Mírame</span><span class="hf-word hf-violeta">Escúchame</span><span class="hf-word hf-verde">Siénteme</span>
   </div>
 </div>
 
@@ -1513,6 +1535,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+<!-- ══════ HUINCHA SER LA PELÍCULA -->
+<div id="huincha-final" aria-hidden="true">
+  <div class="hf-inner">
+    <span class="hf-word hf-azul">¿Ser</span><span class="hf-word hf-blanco">o</span><span class="hf-word hf-rojo">no ser?</span><span class="hf-word hf-sep">·</span>
+    <span class="hf-word hf-verde">Ser la película</span><span class="hf-word hf-sep">·</span>
+    <span class="hf-word hf-azul">¿Ser</span><span class="hf-word hf-blanco">o</span><span class="hf-word hf-rojo">no ser?</span><span class="hf-word hf-sep">·</span>
+    <span class="hf-word hf-verde">Ser la película</span><span class="hf-word hf-sep">·</span>
+    <span class="hf-word hf-azul">¿Ser</span><span class="hf-word hf-blanco">o</span><span class="hf-word hf-rojo">no ser?</span><span class="hf-word hf-sep">·</span>
+    <span class="hf-word hf-verde">Ser la película</span><span class="hf-word hf-sep">·</span>
+    <span class="hf-word hf-azul">¿Ser</span><span class="hf-word hf-blanco">o</span><span class="hf-word hf-rojo">no ser?</span><span class="hf-word hf-sep">·</span>
+    <span class="hf-word hf-verde">Ser la película</span><span class="hf-word hf-sep">·</span>
+  </div>
+</div>
+
 <!-- ══════ INCLUYE (value stack) -->
 <section id="incluye">
   <p class="section-label y">// INCLUYE</p>
@@ -1746,6 +1782,25 @@ function glitch(){
   requestAnimationFrame(glitch);
 }
 glitch();
+
+
+// ── HERO: el joven intenta, intenta… hasta que la película fracasa
+(function(){
+  var p=document.getElementById('heroIntenta'), f=document.getElementById('heroFracasa');
+  if(!p||!f) return;
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ p.classList.add('fin'); return; }
+  document.documentElement.classList.add('js-hero');
+  var t=p.querySelector('.hi-txt'), frase='De un joven que intenta, intenta, intenta, intenta, intenta, int', i=0;
+  t.textContent='';
+  function escribir(){
+    if(i<=frase.length){ t.textContent=frase.slice(0,i); i++; setTimeout(escribir, i<16?55:42); return; }
+    setTimeout(function(){
+      p.classList.add('roto');
+      setTimeout(function(){ t.textContent=frase+'enta…'; p.classList.add('fin'); f.classList.add('vis'); }, 520);
+    }, 260);
+  }
+  setTimeout(escribir, 1400);
+})();
 
 // ── SCROLL REVEAL — habla lines
 const lines = document.querySelectorAll('.habla-line');
