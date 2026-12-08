@@ -226,6 +226,7 @@ section {
 @media(max-width:900px){
   #habla { grid-template-columns:1fr; }
   .habla-video video { height:auto; width:min(100%,360px); max-height:70vh; }
+  .habla-col { order:1; } .habla-video { order:2; }
 }
 .habla-text {
   display:flex; flex-direction:column; justify-content:center;
@@ -1087,6 +1088,25 @@ a.cv-item:hover .cv-thumb:not(.recorte) { transform:scale(1.05); }
 @keyframes hiRoto { 0% { transform:translateX(-4px); color:var(--verde); text-shadow:3px 0 var(--frambuesa); } 50% { transform:translateX(3px); color:var(--frambuesa); text-shadow:-3px 0 var(--cyan); } 100% { transform:none; } }
 @media(max-width:899px){ .hero-intenta { font-size:min(1rem,3.6vw); } .hero-fracasa { font-size:min(1.15rem,4.4vw); } }
 
+
+/* ══════════════════════════════ HERO · reparto y legibilidad (v2) */
+.hero-pregunta { font-size:clamp(.8rem,1vw,1rem); opacity:.85; letter-spacing:.14em; }
+.hero-intenta { font-size:clamp(1rem,1.5vw,1.4rem); letter-spacing:.02em; line-height:1.45; min-height:2.9em; margin-top:.5rem !important; }
+.hero-intenta.fin .hi-txt { opacity:.9; }
+.hero-fracasa { font-family:var(--display); font-size:clamp(1.9rem,2.8vw,3.1rem); letter-spacing:.04em; line-height:1; margin-top:1.1rem !important; }
+.hero-precio { opacity:.9; }
+@media(max-width:899px){
+  .eb-chile { display:none; }
+  .hero-content { justify-content:center; padding-top:clamp(4.5rem,9vh,6rem); padding-bottom:clamp(4rem,8vh,5.5rem); }
+  .hero-eyebrow { margin-bottom:1rem; }
+  .hero-sub { margin-top:2.6rem; }
+  .hero-pregunta { font-size:.82rem; }
+  .hero-intenta { font-size:min(1.12rem,4.25vw); }
+  .hero-fracasa { font-size:min(2.2rem,8.6vw); }
+  .hero-buy-wrap { margin-top:2.3rem; }
+  .hero-precio { font-size:.74rem; }
+}
+
 /* ══════════════════════════════ HUINCHA DEL MALETÍN */
 .huincha-maletin {
   position:relative; z-index:1;
@@ -1208,7 +1228,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="hero-overlay"></div>
   <div class="hero-content">
     <div class="hero-main">
-    <p class="hero-eyebrow">SOY UNA PELÍCULA · 77&nbsp;MIN · SOLO EN&nbsp;CHILE</p>
+    <p class="hero-eyebrow">SOY UNA PELÍCULA · 77&nbsp;MIN<span class="eb-chile"> · SOLO EN&nbsp;CHILE</span></p>
     <h1 class="hero-title">
       <span class="block glitch" data-text="LOS 400">LOS 400</span>
       <span class="block">ERRORES</span>
