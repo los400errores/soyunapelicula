@@ -562,7 +562,8 @@ section {
 .hf-sep { color:var(--blanco); opacity:.15; }
 .hf-amarillo { color:var(--amarillo); }
 .hf-violeta { color:var(--violeta); }
-#huincha-mes .hf-inner { animation-duration:38s; gap:clamp(4.5rem,10.5vw,9rem); }
+#huincha-mes .hf-inner { animation-duration:38s; gap:clamp(4.5rem,10.5vw,9rem); padding-left:clamp(1.5rem,6vw,5rem); animation-play-state:paused; }
+#huincha-mes.corre .hf-inner { animation-play-state:running; }
 #huincha-mes .hf-word { font-size:clamp(2rem,3.7vw,3.8rem); }
 
 /* ══════════════════════════════ FOOTER */
@@ -1107,6 +1108,24 @@ a.cv-item:hover .cv-thumb:not(.recorte) { transform:scale(1.05); }
   .hero-precio { font-size:.74rem; }
 }
 
+
+/* ══════════════════════════════ HERO · tres líneas de intento */
+.hero-intenta { min-height:4.35em; }
+@media(min-width:900px){ .hero-intenta { min-height:5.8em; } }
+@media(max-width:899px){
+  .hero-intenta { font-size:min(1.2rem,4.55vw); line-height:1.42; }
+  .hero-sub { margin-top:2.2rem; }
+  .hero-fracasa { margin-top:.9rem !important; }
+  .hero-buy-wrap { margin-top:2rem; }
+}
+
+
+/* ══════════════════════════════ TRAS EL TRÁILER: los fotogramas aparecen solo después de verlo */
+#trailerFotogramas.vis { display:inline; animation:fotoIn .7s steps(4) 1; }
+@keyframes fotoIn { 0% { opacity:0; transform:translateX(-6px); text-shadow:3px 0 var(--frambuesa); } 50% { opacity:1; transform:translateX(4px); text-shadow:-3px 0 var(--cyan); } 100% { transform:none; text-shadow:none; } }
+
+.dato-num .infinito { display:block; width:1.55em; height:.78em; margin:.08em 0 .06em; }
+
 /* ══════════════════════════════ HUINCHA DEL MALETÍN */
 .huincha-maletin {
   position:relative; z-index:1;
@@ -1237,7 +1256,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="hero-side">
     <div class="hero-sub">
       <p class="hero-pregunta">¿De qué se trata la película?</p>
-      <p class="hero-intenta" id="heroIntenta"><span class="hi-txt">De un joven que intenta, intenta, intenta…</span><span class="hi-cur" aria-hidden="true"></span></p>
+      <p class="hero-intenta" id="heroIntenta"><span class="hi-txt">De un joven que intenta, intenta, intenta, intenta, intenta, intenta, intenta, intenta…</span><span class="hi-cur" aria-hidden="true"></span></p>
       <p class="hero-fracasa" id="heroFracasa">UNA PELÍCULA QUE FRACASA.</p>
     </div>
     <div class="hero-buy-wrap">
@@ -1295,8 +1314,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- ══════ CTA TRAS EL TRAILER -->
 <div class="mini-cta cta-trailer">
-  <span class="mini-cta-txt">Estos fueron 7.313 fotogramas. <em>Yo soy 277.283 fotogramas.</em></span>
-  <a data-cta="trailer" href="#entradas" class="mini-cta-btn">▶ Mírame completa · desde $2.990</a>
+  <span class="mini-cta-txt" id="trailerFotogramas" hidden>Estos fueron 7.313 fotogramas. <em>Yo soy 277.283 fotogramas.</em></span>
+  <a data-cta="trailer" href="#entradas" class="mini-cta-btn">&#9654;&#xFE0E; Mírame completa · desde $2.990</a>
 </div>
 
 <!-- ══════ SINOPSIS / EL DIRECTOR HABLA -->
@@ -1444,7 +1463,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="dato-tile"><span class="dato-num">400</span><span class="dato-label">Errores</span></div>
         <div class="dato-tile"><span class="dato-num">13</span><span class="dato-label">Años</span></div>
         <div class="dato-tile"><span class="dato-num">77</span><span class="dato-label">Minutos</span></div>
-        <div class="dato-tile"><span class="dato-num">∞</span><span class="dato-label">Cortes</span></div>
+        <div class="dato-tile"><span class="dato-num" aria-label="Infinitos"><svg class="infinito" viewBox="0 0 100 50" aria-hidden="true"><path d="M50 25 C40 8, 12 8, 12 25 C12 42, 40 42, 50 25 C60 8, 88 8, 88 25 C88 42, 60 42, 50 25 Z" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/></svg></span><span class="dato-label">Cortes</span></div>
         <div class="dato-tile"><span class="dato-num">1</span><span class="dato-label">Maletín</span></div>
         <div class="dato-tile dato-rodaje"><span class="dato-num"><s>3 días</s><span class="nuevo">10 años</span></span><span class="dato-label">De rodaje</span></div>
       </div>
@@ -1810,16 +1829,50 @@ glitch();
   if(!p||!f) return;
   if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ p.classList.add('fin'); return; }
   document.documentElement.classList.add('js-hero');
-  var t=p.querySelector('.hi-txt'), frase='De un joven que intenta, intenta, intenta, intenta, intenta, int', i=0;
+  var t=p.querySelector('.hi-txt'), frase='De un joven que intenta, intenta, intenta, intenta, intenta, intenta, intenta, int', i=0;
   t.textContent='';
   function escribir(){
-    if(i<=frase.length){ t.textContent=frase.slice(0,i); i++; setTimeout(escribir, i<16?55:42); return; }
+    if(i<=frase.length){ t.textContent=frase.slice(0,i); i++; setTimeout(escribir, i<16?55:Math.max(20, 42-(i-16)*0.3)); return; }
     setTimeout(function(){
       p.classList.add('roto');
       setTimeout(function(){ t.textContent=frase+'enta…'; p.classList.add('fin'); f.classList.add('vis'); }, 520);
     }, 260);
   }
   setTimeout(escribir, 1400);
+})();
+
+
+// ── TRÁILER: cuando termina de verse, aparecen sus fotogramas
+function mostrarFotogramas(){
+  var t=document.getElementById('trailerFotogramas');
+  if(!t || t.classList.contains('vis')) return;
+  t.hidden=false; t.classList.add('vis');
+  track('trailer_completo',{video_title:'Trailer oficial'});
+}
+function vigilarTrailer(iframe){
+  function crear(){
+    var reloj=null;
+    var pl=new YT.Player(iframe,{events:{onStateChange:function(e){
+      if(e.data===YT.PlayerState.ENDED){ mostrarFotogramas(); clearInterval(reloj); }
+      else if(e.data===YT.PlayerState.PLAYING && !reloj){
+        reloj=setInterval(function(){
+          try{ var d=pl.getDuration(), c=pl.getCurrentTime(); if(d && c>=d-2){ mostrarFotogramas(); clearInterval(reloj); } }catch(_){}
+        },500);
+      }
+    }}});
+  }
+  if(window.YT && YT.Player){ crear(); return; }
+  var prev=window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady=function(){ if(prev) prev(); crear(); };
+  if(!document.getElementById('ytApi')){ var sc=document.createElement('script'); sc.id='ytApi'; sc.src='https://www.youtube.com/iframe_api'; document.head.appendChild(sc); }
+}
+
+// ── HUINCHA MÍRAME · ESCÚCHAME · SIÉNTEME: parte desde "Mírame" cuando aparece en pantalla
+(function(){
+  var h=document.getElementById('huincha-mes'); if(!h) return;
+  if(!('IntersectionObserver' in window)){ h.classList.add('corre'); return; }
+  var o=new IntersectionObserver(function(en){ en.forEach(function(e){ if(e.isIntersecting){ setTimeout(function(){ h.classList.add('corre'); },700); o.disconnect(); } }); },{threshold:.6});
+  o.observe(h);
 })();
 
 // ── SCROLL REVEAL — habla lines
@@ -1850,7 +1903,8 @@ document.querySelectorAll('.yt').forEach(function(el){
   el.innerHTML = '<span class="yt-play" aria-hidden="true">▶</span>';
   el.setAttribute('role','button'); el.setAttribute('aria-label','Reproducir: '+(el.dataset.title||'video'));
   el.addEventListener('click', function(){
-    el.innerHTML = '<iframe src="https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0&color=white&modestbranding=1" title="'+(el.dataset.title||'')+'" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+    el.innerHTML = '<iframe src="https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0&color=white&modestbranding=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'" title="'+(el.dataset.title||'')+'" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+    if(el.closest('#trailer-fracasa')) vigilarTrailer(el.querySelector('iframe'));
     el.style.cursor='default';
     track('video_play', {video_title: el.dataset.title||id, video_id: id});
   }, {once:true});
