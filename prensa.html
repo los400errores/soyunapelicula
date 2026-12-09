@@ -72,7 +72,6 @@ footer { padding:1.8rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; di
 .foot-links a { font-size:.66rem; letter-spacing:.28em; text-transform:uppercase; text-decoration:none; opacity:.7; }
 .foot-links a:hover { opacity:1; color:var(--cyan); }
 
-
 /* Pestañas al pie, medio escondidas */
 .tabs.pie { position:static; align-items:flex-start; justify-content:center; background:#050505;
   border-bottom:none; border-top:1px solid #1a1a1a; padding:0 clamp(.6rem,2.5vw,1.6rem) .2rem; opacity:.55; transition:opacity .2s; }
@@ -111,7 +110,6 @@ footer { padding:1.8rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; di
   .tab .l { display:none; } .tab .s { display:inline; }
 }
 
-
 .prensa { padding:clamp(3.5rem,9vw,6rem) 0 clamp(3rem,7vw,5rem); }
 .prensa .eyebrow { color:var(--frambuesa); }
 .prensa h1 { font-family:var(--display); font-weight:400; font-size:clamp(4.5rem,16vw,12rem); line-height:.84; margin:1rem 0 .8rem; }
@@ -148,6 +146,82 @@ footer { padding:1.8rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; di
   .datos { grid-template-columns:repeat(2,1fr); }
 }
 
+/* revisión dic: arriba tráiler + acciones */
+.pk-top { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:1.5rem 2.5rem; align-items:end; margin-top:clamp(2.2rem,5vw,3.2rem); }
+.pk-acc { display:flex; flex-direction:column; align-items:flex-start; gap:1rem; }
+.pk-btn { display:inline-block; font-family:var(--display); font-weight:400; font-size:clamp(1.4rem,2.6vw,2rem); letter-spacing:.05em; background:var(--amarillo); color:var(--negro); padding:.55rem 1.1rem; box-shadow:6px 6px 0 var(--frambuesa); text-decoration:none; white-space:nowrap; transition:transform .15s; }
+.pk-btn:hover { transform:translate(-2px,-2px); }
+.pk-btn.sec { background:transparent; color:var(--amarillo); border:1px solid var(--amarillo); box-shadow:none; font-size:clamp(1.1rem,2vw,1.5rem); }
+.pk-nota { font-family:var(--mono); font-size:.68rem; letter-spacing:.2em; text-transform:uppercase; opacity:.65; }
+.pk-nota a { color:inherit; }
+@media(max-width:760px){ .pk-top { grid-template-columns:1fr; } }
+.angulos { list-style:none; counter-reset:a; }
+.angulos li { counter-increment:a; display:grid; grid-template-columns:2.2rem 1fr; gap:.4rem; font-family:var(--display); font-size:clamp(1.25rem,2.4vw,1.8rem); line-height:1.12; letter-spacing:.02em; padding:.9rem 0; border-bottom:1px solid #1a1a1a; }
+.angulos li::before { content:counter(a); font-family:var(--mono); font-size:.72rem; color:var(--amarillo); padding-top:.45rem; }
+.angulos li:last-child { border-bottom:none; }
+.angulos small { display:block; font-family:var(--serif); font-size:clamp(.92rem,1.4vw,1.02rem); letter-spacing:0; line-height:1.55; opacity:.7; margin-top:.35rem; }
+.fotos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; }
+.fotos a { display:block; position:relative; overflow:hidden; border:1px solid #1f1f1f; }
+.fotos a:first-child { grid-column:span 2; }
+.fotos img { width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; display:block; transition:transform .3s; }
+.fotos a:hover img { transform:scale(1.03); }
+.fotos a::after { content:'HD ↓'; position:absolute; right:.6rem; bottom:.5rem; font-family:var(--mono); font-size:.62rem; letter-spacing:.2em; background:rgba(0,0,0,.7); color:var(--amarillo); padding:.25rem .45rem; opacity:0; transition:opacity .2s; }
+.fotos a:hover::after { opacity:1; }
+.fotos-nota { font-family:var(--mono) !important; font-size:.68rem !important; letter-spacing:.18em; text-transform:uppercase; opacity:.6; margin-top:1rem; }
+.fotos-nota a { color:var(--amarillo); }
+.cita blockquote { font-family:var(--display); font-size:clamp(1.6rem,3.4vw,2.6rem); line-height:1.05; letter-spacing:.02em; }
+.cita figcaption { font-family:var(--mono); font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; opacity:.7; margin-top:1rem; }
+.cita figcaption b { color:var(--amarillo); font-weight:400; }
+.en p { font-family:var(--serif); }
+.en .logline { margin-bottom:1.2rem; }
+.datos .ancho b { font-size:clamp(1.5rem,2.7vw,2.4rem); overflow-wrap:anywhere; }
+.musica-link { color:var(--amarillo) !important; }
+
+/* revista: press kit para hojear */
+.revista { margin-top:clamp(2.2rem,5vw,3.2rem); padding-bottom:clamp(2.5rem,6vw,4rem); display:flex; flex-direction:column; align-items:flex-start; gap:1rem; }
+.rv { position:relative; width:100%; aspect-ratio:16/9; perspective:2400px; background:#050505; border:1px solid #1f1f1f; outline:none; user-select:none; -webkit-user-select:none; }
+.rv-hoja { position:absolute; inset:0; transform-style:preserve-3d; }
+.rv-hoja img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:block; -webkit-user-drag:none; pointer-events:none; }
+.rv-arriba { transform-origin:left center; backface-visibility:hidden; box-shadow:0 0 0 rgba(0,0,0,0); background:#000; }
+.rv-arriba.pasa { transition:transform .55s cubic-bezier(.45,.05,.3,1), filter .55s; transform:rotateY(-105deg); filter:brightness(.55); }
+.rv-arriba.vuelve-ini { transform:rotateY(-105deg); filter:brightness(.55); }
+.rv-arriba.vuelve { transition:transform .55s cubic-bezier(.45,.05,.3,1), filter .55s; transform:rotateY(0); filter:none; }
+.rv-zona { position:absolute; top:0; bottom:0; width:30%; background:none; border:none; cursor:pointer; color:var(--amarillo); font-size:2.6rem; display:flex; align-items:center; padding:0 1rem; opacity:0; transition:opacity .2s; }
+.rv-ant { left:0; justify-content:flex-start; } .rv-sig { right:0; justify-content:flex-end; }
+.rv-zona span { background:rgba(0,0,0,.6); width:2.8rem; height:2.8rem; display:flex; align-items:center; justify-content:center; line-height:1; }
+.rv:hover .rv-zona:not([disabled]), .rv-zona:focus-visible { opacity:1; }
+.rv-zona[disabled] { cursor:default; }
+@media(hover:none){ .rv-zona:not([disabled]) { opacity:.85; } .rv-zona span { width:2.2rem; height:2.2rem; font-size:1.8rem; } }
+.rv-barra { width:100%; display:flex; align-items:center; gap:1rem; font-family:var(--mono); font-size:.68rem; letter-spacing:.2em; text-transform:uppercase; }
+.rv-cont { color:var(--amarillo); min-width:5.5em; }
+.rv-puntos { flex:1; display:flex; gap:4px; }
+.rv-puntos i { flex:1; height:3px; background:#2a2a2a; cursor:pointer; }
+.rv-puntos i.on { background:var(--amarillo); }
+.rv-full { background:none; border:none; color:var(--blanco); opacity:.65; font:inherit; letter-spacing:inherit; text-transform:inherit; cursor:pointer; }
+.rv-full:hover { opacity:1; }
+.rv:fullscreen { border:none; background:#000; }
+.rv-hint { display:none; opacity:.55; }
+@media(max-width:620px){ .rv-full { display:none; } .rv-hint { display:inline; } }
+.revista .pk-btn { margin-top:.8rem; }
+.pk-desc a { font-family:var(--mono); font-size:.78rem; letter-spacing:.18em; text-transform:uppercase; color:var(--amarillo); }
+
+/* ══════════════ PIE ÚNICO: pestañas de colores + enlaces */
+.pie4 { background:#000; padding:0 clamp(.8rem,3vw,2.4rem) 1.2rem; border-top:3px solid #1f1f1f; }
+.pie4-puertas { display:grid; grid-template-columns:repeat(4,1fr); gap:.4rem; }
+.pie4-p { display:flex; flex-direction:column; gap:.3rem; padding:.75rem 1.05rem .8rem; border-radius:0 0 10px 10px; text-decoration:none; text-align:left; border:none; cursor:pointer; font:inherit; transition:filter .15s; }
+.pie4-p:hover, .pie4-p:focus-visible { filter:brightness(1.08); outline:none; }
+.pie4-p b { font-family:'Bebas Neue',sans-serif; font-weight:400; font-size:clamp(1.05rem,1.45vw,1.35rem); letter-spacing:.03em; line-height:1; text-transform:uppercase; }
+.pie4-p span { font-family:'Share Tech Mono',monospace; font-size:.58rem; letter-spacing:.14em; text-transform:uppercase; }
+.pie4-p[aria-current="page"] { box-shadow:inset 0 -4px 0 rgba(0,0,0,.35); }
+.pie4-col { background:#fff; } .pie4-col .b1 { color:#2B2DFF; white-space:nowrap; } .pie4-col .b2 { color:#FF0033; } .pie4-col span { color:#000; opacity:.6; }
+.pie4-cine { background:#2B2DFF; } .pie4-cine b, .pie4-cine span { color:#FFEC00; }
+.pie4-mal { background:#E8A23A; } .pie4-mal b, .pie4-mal span { color:#000; }
+.pie4-mon { background:#00FF41; } .pie4-mon b, .pie4-mon span { color:#000; }
+.pie4-p span.b1, .pie4-p span.b2 { font-family:inherit; font-size:inherit; letter-spacing:inherit; opacity:1; text-transform:inherit; }
+.pie4-links { display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem 1.6rem; margin-top:1.1rem; font-family:'Share Tech Mono',monospace; font-size:.68rem; letter-spacing:.22em; text-transform:uppercase; }
+.pie4-links a { color:#F5F0E8; opacity:.6; text-decoration:none; }
+.pie4-links a:hover, .pie4-links a[aria-current="page"] { opacity:1; color:#FFEC00; }
+@media(max-width:760px){ .pie4-puertas { grid-template-columns:1fr 1fr; gap:.3rem; } .pie4-p { padding:.65rem .8rem .7rem; } .pie4-p b { font-size:1.05rem; } }
 </style>
 </head>
 <body>
@@ -162,22 +236,41 @@ footer { padding:1.8rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; di
     <p class="tagline">Una película que fracasa.</p>
     <p class="pk-meta">77 min · Chile · 2026 · NTA Films</p>
 
-    <a class="pk-pdf" href="los400errores-presskit.pdf" target="_blank" rel="noopener" data-tab="presskit-pdf">
-      <img src="presskit-portada.jpg" alt="Portada del press kit de Los 400 Errores" width="1200" height="675" loading="lazy">
-      <span class="pk-pdf-txt"><b>&#9654;&#xFE0E; Descargar press kit</b><span>PDF · 11 páginas · 5,5 MB</span></span>
-    </a>
+    <section class="revista" aria-label="Press kit">
+      <div class="rv" id="rv" tabindex="0">
+        <div class="rv-hoja" id="rvHoja">
+          <img class="rv-abajo" id="rvAbajo" alt="" src="pk-02.jpg">
+          <img class="rv-arriba" id="rvArriba" alt="Press kit, página 1" src="pk-01.jpg">
+        </div>
+        <button class="rv-zona rv-ant" id="rvAnt" aria-label="Página anterior"><span>‹</span></button>
+        <button class="rv-zona rv-sig" id="rvSig" aria-label="Página siguiente"><span>›</span></button>
+      </div>
+      <div class="rv-barra">
+        <span class="rv-cont" id="rvCont">01 / 11</span>
+        <span class="rv-puntos" id="rvPuntos"></span>
+        <button class="rv-full" id="rvFull" type="button">Pantalla completa ⤢</button><span class="rv-hint">Desliza para hojear</span>
+      </div>
+      <a class="pk-btn" href="mailto:samuel@notenemosarquero.com?subject=Solicitud%20de%20enlace%20de%20visionado%20%C2%B7%20Los%20400%20Errores&body=Medio%3A%0ANombre%3A%0AFecha%20estimada%20de%20publicaci%C3%B3n%3A%0A" data-tab="prensa-visionado">Pedir enlace de visionado</a>
+      <span class="pk-nota"><a href="mailto:samuel@notenemosarquero.com?subject=Prensa%20%C2%B7%20Los%20400%20Errores" data-tab="prensa-mail">samuel@notenemosarquero.com</a></span>
+    </section>
 
     <section class="bloque">
       <h2>Titular</h2>
       <div>
         <p class="logline">Una película que fracasó al tercer día de rodaje y once años después se estrena reivindicando otra forma de hacer cine.</p>
+        <p class="pk-desc"><a href="comunicado-los400errores.docx" target="_blank" rel="noopener" data-tab="comunicado-pdf">Descargar comunicado de prensa (Word) ↓</a></p>
       </div>
     </section>
 
     <section class="bloque">
-      <h2>Logline</h2>
+      <h2>Tráiler</h2>
+      <div class="video-shell"><div class="yt" data-id="MhTWtXtWu2k" data-title="Trailer oficial"></div></div>
+    </section>
+
+    <section class="bloque">
+      <h2>Storyline</h2>
       <div>
-        <p class="logline">¿De qué se trata la película? De un joven que intenta, intenta, intenta…</p>
+        <p class="logline">¿De qué se trata la película? De un joven que intenta, intenta, intenta, intenta, intenta, intenta, intenta, intenta, intenta, intenta, intenta, intenta, intenta, intenta, intenta, intenta, intenta, intenta, intenta…</p>
       </div>
     </section>
 
@@ -188,11 +281,6 @@ footer { padding:1.8rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; di
         <p>Sin embargo, la obra está naciendo: solo hay que perseguirla y atraparla. Durante once años, el director sigue trabajando sobre sus errores. Entrevista a los actores que participaron de su fracaso, se filma a sí mismo mientras rehace escenas, juega con la cámara, piensa el cine, experimenta en internet y llega a la música y al videoclip. Injertos de un mutante. La película existe, pero llena de heridas.</p>
         <p>Franco persigue un maletín. Su director, una película. La película, existir. <strong>¿Qué hay dentro de una película que fracasa?</strong></p>
       </div>
-    </section>
-
-    <section class="bloque">
-      <h2>Tráiler</h2>
-      <div class="video-shell"><div class="yt" data-id="MhTWtXtWu2k" data-title="Trailer oficial"></div></div>
     </section>
 
     <section class="bloque">
@@ -216,31 +304,10 @@ footer { padding:1.8rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; di
     </section>
 
     <section class="bloque">
-      <h2>Cómo se hizo</h2>
-      <dl class="ficha linea">
-        <dt>2013</dt><dd>Se empieza a escribir <em>Franco, El Mudo y el maletín</em>.</dd>
-        <dt>2015</dt><dd>Fracasa al tercer día. Las cámaras siguen prendidas.</dd>
-        <dt>2016–2017</dt><dd>Entrevistas, documental, mockumentary, transficción. Nada resulta. Solo: transpirar.</dd>
-        <dt>2018–2019</dt><dd>Textos impresos, Instagram y primeras rimas.</dd>
-        <dt>2020–2021</dt><dd>Canciones, videoclips y el EP <em>Me paro al frente</em>.</dd>
-        <dt>2023</dt><dd>Último día de rodaje.</dd>
-        <dt>2024–2025</dt><dd>El EP <em>Delirios</em>. La película dice: yo soy la película.</dd>
-        <dt>2026</dt><dd>Fin del montaje. Estreno digital en Chile, en diciembre.</dd>
-        <dt>2027</dt><dd>Por vernos…</dd>
-      </dl>
-    </section>
-
-    <section class="bloque">
-      <h2>En cifras</h2>
-      <div class="datos">
-        <div><b>13</b><span>Años · 2013–2026</span></div>
-        <div><b>$300 mil</b><span>Presupuesto del rodaje</span></div>
-        <div><b>77:06</b><span>Minutos</span></div>
-        <div><b>245 GB</b><span>6 partes en ProRes</span></div>
-        <div class="ancho"><b>574.974.028.800</b><span>Píxeles</span></div>
-        <div class="ancho"><b>444.096.000</b><span>Muestras de sonido</span></div>
-        <div class="ancho"><b>277.283</b><span>Fotogramas</span></div>
-        <div class="ancho"><b>149 h 39 min</b><span>De render</span></div>
+      <h2>Fotogramas</h2>
+      <div>
+        <div class="fotos"><a href="fotograma-01-hd.jpg" target="_blank" rel="noopener" data-tab="fotograma-1"><img src="fotograma-01.jpg" alt="Fotograma 1 de Los 400 Errores" width="1400" height="788" loading="lazy"></a><a href="fotograma-02-hd.jpg" target="_blank" rel="noopener" data-tab="fotograma-2"><img src="fotograma-02.jpg" alt="Fotograma 2 de Los 400 Errores" width="1400" height="788" loading="lazy"></a><a href="fotograma-03-hd.jpg" target="_blank" rel="noopener" data-tab="fotograma-3"><img src="fotograma-03.jpg" alt="Fotograma 3 de Los 400 Errores" width="1400" height="788" loading="lazy"></a><a href="fotograma-04-hd.jpg" target="_blank" rel="noopener" data-tab="fotograma-4"><img src="fotograma-04.jpg" alt="Fotograma 4 de Los 400 Errores" width="1400" height="788" loading="lazy"></a><a href="fotograma-05-hd.jpg" target="_blank" rel="noopener" data-tab="fotograma-5"><img src="fotograma-05.jpg" alt="Fotograma 5 de Los 400 Errores" width="1400" height="788" loading="lazy"></a></div>
+        <p class="fotos-nota">Toca una imagen para descargarla en alta · Más material en la <a href="https://drive.google.com/drive/folders/1U4il-dkdEY0iwKEkSEvZwtht9w2R3oQX?usp=sharing" target="_blank" rel="noopener" data-tab="carpeta-prensa">carpeta de prensa ↗</a></p>
       </div>
     </section>
 
@@ -250,36 +317,15 @@ footer { padding:1.8rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; di
         <dt>Título</dt><dd>Los 400 Errores</dd>
         <dt>País · Año</dt><dd>Chile · 2026</dd>
         <dt>Duración</dt><dd>77 minutos</dd>
-        <dt>Género</dt><dd>Ficción, documental, videoclip</dd>
+        <dt>Género</dt><dd>Híbrido: ficción, documental y videoclip</dd>
         <dt>Formato</dt><dd>1080p · color · estéreo</dd>
-        <dt>Idioma</dt><dd>Español, con subtítulos en español</dd>
+        <dt>Idioma</dt><dd>Español · subtítulos en español e inglés</dd>
         <dt>Guion · Dirección · Montaje</dt><dd>Samuel Astorga Artigas</dd>
         <dt>Música</dt><dd>Los 400 Errores</dd>
         <dt>Producción</dt><dd>NTA Films</dd>
         <dt>Rodaje</dt><dd>2015–2023 · presupuesto inicial: 300 mil pesos</dd>
         <dt>Estreno digital</dt><dd>Diciembre de 2026 · exclusivo en Chile</dd>
         <dt>Ver en</dt><dd><a href="./" style="color:var(--amarillo)">los400errores.com</a> · desde $2.990</dd>
-      </dl>
-    </section>
-
-    <section class="bloque">
-      <h2>Elenco</h2>
-      <dl class="ficha elenco">
-        <dt>Samuel Astorga</dt><dd>Franco · 2015–2026</dd>
-        <dt>Óscar Knust</dt><dd>El Mudo · ficción original 2015</dd>
-        <dt>Matías Pérez Weber</dt><dd>Koch · ficción original 2015</dd>
-        <dt>Ignacio Vassallo</dt><dd>Vecino, amigo y antagonista · ficción 2015 · documental</dd>
-        <dt>Natalia Neumann</dt><dd>Psicóloga · asistente de dirección · ficción 2015 · documental</dd>
-        <dt>Sebastián Sepúlveda · Camilo Leiva</dt><dd>Los mimos · ficción 2015 · documental (Sebastián)</dd>
-        <dt>Diego Ortiz · Darío Ortiz</dt><dd>Los chorizos · ficción 2015 · documental</dd>
-        <dt>Maximiliano Rubio · Daniel Campusano</dt><dd>Los mormones · cámara (Daniel) · ficción 2015 · documental (Maximiliano)</dd>
-        <dt>Sofía Astorga · Florencia Astorga</dt><dd>Mujer X · persona específica · documental</dd>
-        <dt>Camilo Zavala</dt><dd>Hombre con gafas · ficción 2015 · documental</dd>
-        <dt>Giovanni Cecchetto</dt><dd>Amigo del director</dd>
-        <dt>Adrián Gárate</dt><dd>Asistente de producción · ficción original 2015</dd>
-        <dt>Fernando Gaitán</dt><dd>Cámara en videoclips · asistente de montaje · 2021–2022</dd>
-        <dt>Jorge Lobos</dt><dd>Producción musical · EP <em>Me paro al frente</em> · 2021</dd>
-        <dt>Cristóbal Aedo</dt><dd>Producción musical · EP <em>Delirios</em> · 2025</dd>
       </dl>
     </section>
 
@@ -292,14 +338,6 @@ footer { padding:1.8rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; di
     </section>
 
     <section class="bloque">
-      <h2>La música</h2>
-      <div>
-        <p>La música es la película convertida en personaje. Dos EP, <em>Me paro al frente</em> (2021) y <em>Delirios</em> (2025–2026), y ocho videoclips, dentro y fuera de la película.</p>
-        <p><a href="musica" style="color:var(--verde)" data-tab="musica">Escuchar →</a></p>
-      </div>
-    </section>
-
-    <section class="bloque">
       <h2>Samuel Astorga Artigas</h2>
       <div>
         <p>Cineasta y músico chileno. <em>Los 400 Errores</em>, 2013–2027. Realizador del proyecto <em>Quiénes Somos</em>, 2016–2027. Productor y filmmaker en NTA Films, 2018–2027.</p>
@@ -307,13 +345,21 @@ footer { padding:1.8rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; di
       </div>
     </section>
 
+    <section class="bloque en" lang="en">
+      <h2>In English</h2>
+      <div>
+        <p class="logline"><em>The 400 Errors</em><br>What is the film about? A young man who tries, tries, tries, tries, tries, tries…</p>
+        <p>On the third day of shooting his first feature, a young director realizes the film has failed: he can’t act, his crew are friends, and the budget is 300,000 Chilean pesos (about US$300). Instead of quitting, he keeps filming for eleven years. He interviews his cast about the failure, reshoots scenes, turns to music and music videos, until the failed film becomes a film about cinema itself.</p>
+        <p>A hybrid of fiction, documentary and music video, told by the film in the first person: <strong>“I am the film.”</strong></p>
+        <p class="firma">77 min · Chile · 2026 · Spanish with English subtitles · Festivals 2027 · Screener on request: <a href="mailto:samuel@notenemosarquero.com?subject=Screener%20request%20%C2%B7%20Los%20400%20Errores" style="color:var(--amarillo)">samuel@notenemosarquero.com</a></p>
+      </div>
+    </section>
+
     <section class="bloque contacto">
       <h2>Contacto y material</h2>
       <div>
         <p><a href="https://drive.google.com/drive/folders/1U4il-dkdEY0iwKEkSEvZwtht9w2R3oQX?usp=sharing" target="_blank" rel="noopener" data-tab="carpeta-prensa">Carpeta de prensa: fotos, tráiler y material ↗</a></p>
-        <p>Enlace de visionado para prensa, a pedido.</p>
         <p><a href="mailto:samuel@notenemosarquero.com?subject=Prensa%20%C2%B7%20Los%20400%20Errores" data-tab="prensa-mail">samuel@notenemosarquero.com</a></p>
-        <p><a href="los400errores-presskit.pdf" target="_blank" rel="noopener" data-tab="presskit-pdf">Press kit en PDF ↓</a></p>
         <p class="firma">Instagram · TikTok · YouTube: @los400errores</p>
       </div>
     </section>
@@ -321,12 +367,18 @@ footer { padding:1.8rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; di
 </main>
 
 <!-- ══════ PESTAÑAS (al pie) -->
-<nav class="tabs pie" aria-label="Secciones de Los 400 Errores">
-  <a class="tab" href="./" style="--c:#FFEC00" data-tab="pelicula"><span class="dot"></span><span class="l">La película</span><span class="s">Película</span></a>
-  <a class="tab" href="coleccion" style="--c:#FF0033" data-tab="coleccion"><span class="dot"></span><span class="l">Colección</span><span class="s">Colección</span></a>
-  <a class="tab" href="cine" style="--c:#00C8FF" data-tab="cine"><span class="dot"></span><span class="l">¿Qué es el cine?</span><span class="s">¿Cine?</span></a>
-  <a class="tab" href="musica" style="--c:#00FF41" data-tab="musica"><span class="dot"></span><span class="l">Música</span><span class="s">Música</span></a>
-  <a class="tab" href="prensa" style="--c:#C93F63" aria-current="page" data-tab="prensa"><span class="dot"></span><span class="l">Press kit</span><span class="s">Prensa</span></a>
+<nav class="pie4" aria-label="Secciones de Los 400 Errores">
+  <div class="pie4-puertas">
+    <a class="pie4-p pie4-col" href="coleccion" data-tab="pie-coleccion"><b><span class="b1">Cualquier video es&nbsp;una</span> <span class="b2">película</span></b><span>Envía tu película</span></a>
+    <a class="pie4-p pie4-cine" href="cine" data-tab="pie-cine"><b>¿Qué es el cine?</b><span>Reflexionemos juntos</span></a>
+    <a class="pie4-p pie4-mal" href="./#maletin" data-tab="pie-maletin"><b>Abre el maletín</b><span>Adivina la clave · gana 48 horas</span></a>
+    <a class="pie4-p pie4-mon" href="montaje" data-tab="pie-montaje"><b>Sala de montaje</b><span>Primero mírame, luego cortemos</span></a>
+  </div>
+  <div class="pie4-links">
+    <a href="./" data-tab="pie-pelicula">La película</a>
+    <a href="musica" data-tab="pie-musica">Música</a>
+    <a href="prensa" aria-current="page" data-tab="pie-prensa">Press kit</a>
+  </div>
 </nav>
 <footer>
   <span class="foot-logo">LOS 400 ERRORES — NTA FILMS</span>
@@ -336,7 +388,6 @@ footer { padding:1.8rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; di
     <li><a href="https://www.youtube.com/@los400errores" target="_blank" rel="noopener">YOUTUBE</a></li>
   </ul>
 </footer>
-
 
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -365,5 +416,49 @@ document.querySelectorAll('.yt').forEach(function(el){
 });
 </script>
 
+<script>
+/* Revista: el press kit se hojea aquí, no se descarga */
+(function(){
+  var N=11, n=1, ocupado=false, rv=document.getElementById('rv'); if(!rv) return;
+  var arriba=document.getElementById('rvArriba'), abajo=document.getElementById('rvAbajo'),
+      ant=document.getElementById('rvAnt'), sig=document.getElementById('rvSig'),
+      cont=document.getElementById('rvCont'), puntos=document.getElementById('rvPuntos');
+  function src(k){ return 'pk-'+(k<10?'0':'')+k+'.jpg'; }
+  function pre(k){ if(k>=1&&k<=N){ var i=new Image(); i.src=src(k); } }
+  for(var k=1;k<=N;k++){ var d=document.createElement('i'); d.dataset.n=k; puntos.appendChild(d); }
+  function pintar(){
+    cont.textContent=(n<10?'0':'')+n+' / '+N;
+    ant.disabled=(n===1); sig.disabled=(n===N);
+    [].forEach.call(puntos.children,function(d,i){ d.className=(i+1<=n)?'on':''; });
+    arriba.alt='Press kit, página '+n; pre(n+1); pre(n+2);
+    if(window.dataLayer) dataLayer.push({event:'presskit_pagina', valor:n});
+  }
+  function ir(m){
+    if(ocupado||m<1||m>N||m===n) return; ocupado=true;
+    if(m>n){ // pasar hacia adelante: la hoja de arriba gira y deja ver la siguiente
+      abajo.src=src(m);
+      arriba.classList.add('pasa');
+      setTimeout(function(){ arriba.classList.remove('pasa'); arriba.src=src(m); n=m; ocupado=false; pintar(); },560);
+    } else { // volver: la hoja anterior cae encima
+      abajo.src=src(n); arriba.src=src(m);
+      arriba.classList.add('vuelve-ini'); void arriba.offsetWidth;
+      arriba.classList.add('vuelve');
+      setTimeout(function(){ arriba.classList.remove('vuelve','vuelve-ini'); n=m; ocupado=false; pintar(); },560);
+    }
+  }
+  sig.addEventListener('click',function(){ ir(n+1); });
+  ant.addEventListener('click',function(){ ir(n-1); });
+  puntos.addEventListener('click',function(e){ if(e.target.dataset.n) ir(+e.target.dataset.n); });
+  rv.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){ ir(n+1); e.preventDefault(); } if(e.key==='ArrowLeft'){ ir(n-1); e.preventDefault(); } });
+  var x0=null;
+  rv.addEventListener('touchstart',function(e){ x0=e.touches[0].clientX; },{passive:true});
+  rv.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>40) ir(dx<0?n+1:n-1); });
+  rv.addEventListener('contextmenu',function(e){ e.preventDefault(); });
+  document.getElementById('rvFull').addEventListener('click',function(){
+    if(document.fullscreenElement) document.exitFullscreen(); else if(rv.requestFullscreen) rv.requestFullscreen();
+  });
+  pintar();
+})();
+</script>
 </body>
 </html>
