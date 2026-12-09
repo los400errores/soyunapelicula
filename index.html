@@ -33,7 +33,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:image" content="https://www.los400errores.com/og.jpg"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Jost:wght@400&display=swap" rel="stylesheet"/>
 <style>
 :root {
   --negro:    #000000;
@@ -144,7 +144,7 @@ section {
   .hero-title { font-size:min(19vw, 44vh); }
   .hero-side { padding-bottom:.6rem; }
   .hero-side .hero-sub { margin-top:0; gap:.55rem; }
-  .hero-side .hero-sub-line { font-size:clamp(.9rem,1.85vw,2.1rem); letter-spacing:.08em; }
+  
 }
 
 /* glitch */
@@ -164,11 +164,7 @@ section {
   margin-top:3rem; display:flex; flex-direction:column; gap:.5rem;
   opacity:0; animation:fadeup .8s 1s forwards;
 }
-.hero-sub-line {
-  font-family:var(--mono);
-  font-size:clamp(1rem,1.7vw,1.15rem);
-  letter-spacing:.15em; text-transform:uppercase;
-}
+
 
 .scroll-hint {
   position:absolute; bottom:2.5rem; left:clamp(1.5rem,6vw,5rem);
@@ -178,22 +174,12 @@ section {
 @keyframes pulse { 0%,100%{opacity:.2} 50%{opacity:.45} }
 
 /* ══════════════════════════════ BAND */
-.band {
-  overflow:hidden; padding:.6rem 0;
-  border-top:1px solid #111; border-bottom:1px solid #111;
-  position:relative; z-index:1;
-}
-.band-inner {
-  display:flex; gap:3rem; white-space:nowrap; width:max-content;
-}
-.band-inner.fwd { animation:ticker 22s linear infinite; }
-.band span {
-  font-family:var(--display);
-  font-size:clamp(1.8rem,4vw,3rem);
-  text-transform:uppercase; letter-spacing:.03em;
-}
-.band span.bi { color:var(--amarillo); }
-.band span.be { color:var(--frambuesa); }
+
+
+
+
+
+
 
 /* ══════════════════════════════ HABLA */
 #habla {
@@ -270,7 +256,7 @@ section {
 #muestra .cta-muestra-player { margin-bottom:2rem; }
 
 /* ══════════════════════════════ HABLA CTA */
-.habla-cta { margin-top:3rem; }
+
 
 /* ══════════════════════════════ MINI CTA */
 .mini-cta {
@@ -590,42 +576,22 @@ footer {
 
 
 /* Pestañas al pie, medio escondidas */
-.tabs.pie { position:static; align-items:flex-start; justify-content:center; background:#050505;
-  border-bottom:none; border-top:1px solid #1a1a1a; padding:0 clamp(.6rem,2.5vw,1.6rem) .2rem; opacity:.55; transition:opacity .2s; }
-.tabs.pie:hover, .tabs.pie:focus-within { opacity:1; }
-.tabs.pie .tab { border-radius:0 0 9px 9px; border-top:none; border-bottom:1px solid #262626; margin:-1px 0 0; }
-.tabs.pie .tab[aria-current="page"]::after { top:-1px; bottom:auto; }
+
+
+
+
 
 /* ══════════════════════════════ PESTAÑAS (estilo navegador) */
-.tabs {
-  position:absolute; top:0; left:0; right:0; z-index:60;
-  display:flex; align-items:flex-end; gap:3px;
-  padding:.5rem clamp(.6rem,2.5vw,1.6rem) 0;
-  background:rgba(12,12,12,.88); border-bottom:1px solid #262626;
-  overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch;
-}
-.tabs::-webkit-scrollbar { display:none; }
-.tabs.fija { position:sticky; }
-.tab {
-  position:relative; flex:0 0 auto;
-  display:flex; align-items:center; gap:.55rem;
-  font-family:var(--mono); font-size:.68rem; letter-spacing:.14em; text-transform:uppercase;
-  color:rgba(245,240,232,.55); text-decoration:none; white-space:nowrap;
-  padding:.55rem 1.05rem .5rem; border-radius:9px 9px 0 0;
-  background:#181818; border:1px solid #262626; border-bottom:none;
-  margin-bottom:-1px; transition:color .15s, background .15s;
-}
-.tab:hover { color:var(--blanco); background:#202020; }
-.tab .dot { width:7px; height:7px; border-radius:50%; background:var(--c, #888); flex:none; }
-.tab[aria-current="page"] { background:var(--tab-activo, #000); color:var(--tab-texto, #F5F0E8); border-color:#333; }
-.tab[aria-current="page"]::after {
-  content:''; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--tab-activo, #000);
-}
-.tab .s { display:none; }
-@media(max-width:620px){
-  .tab { font-size:.6rem; letter-spacing:.1em; padding:.5rem .75rem .45rem; gap:.4rem; }
-  .tab .l { display:none; } .tab .s { display:inline; }
-}
+
+
+
+
+
+
+
+
+
+
 
 /* HERO pegado a las pestañas (sin franja negra arriba) */
 #hero, .hero-content { min-height:auto; }
@@ -636,70 +602,68 @@ footer {
 /* ══════════════════════════════ COLECCIÓN (galería del archivo) */
 /* Cada película respeta su forma: verticales 9:16, horizontales 16:9.
    /coleccion: filas justificadas (como un muro de fotogramas). Landing: una tira que se desliza. */
-.cv-grid { display:flex; flex-wrap:wrap; gap:1rem; width:100%; max-width:1200px; margin:0 auto; --alto:340px; }
-.cv-item { position:relative; display:block; overflow:hidden; background:#111; text-decoration:none; container-type:inline-size;
-  flex-grow:calc(var(--ar) * 100); flex-basis:calc(var(--ar) * var(--alto)); aspect-ratio:var(--ar); }
-.cv-fin { flex-grow:1000; flex-basis:0; }
-.cv-grid.una-fila { flex-wrap:nowrap; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; padding-bottom:.4rem; --alto:clamp(220px,26vw,340px); }
-.cv-grid.una-fila .cv-item { flex:0 0 auto; height:var(--alto); width:auto; scroll-snap-align:start; }
-@media(max-width:620px){ .cv-grid { --alto:230px; gap:.6rem; } .cv-grid.una-fila { --alto:62vw; } }
+
+
+
+
+
+
 /* Landing: tira en 3:4 (verticales) y 4:3 (horizontales); se recortan los bordes que sobran */
-.cv-grid.una-fila .cv-v { aspect-ratio:3/4; } .cv-grid.una-fila .cv-h { aspect-ratio:4/3; }
-@media(max-width:620px){ .cv-grid.una-fila { --alto:52vw; } }
-.cv-thumb { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .4s; }
-.cv-thumb.recorte { inset:auto; left:50%; top:50%; width:242%; height:auto; min-height:100%; max-width:none; object-fit:cover; transform:translate(-50%,-50%); }
-a.cv-item:hover .cv-thumb:not(.recorte) { transform:scale(1.05); }
-.cv-item.play iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
-.cv-capa { position:absolute; inset:0; z-index:2; pointer-events:none; display:flex; flex-direction:column; align-items:center; justify-content:center;
-  font-family:'Bebas Neue',sans-serif; text-transform:uppercase; text-align:center; padding-bottom:12%; }
-.cv-capa span { display:block; white-space:nowrap; }
-.cv-capa .az { color:#2B2DFF; } .cv-capa .rj { color:#FF0033; }
-.cv-v .cv-capa span { font-size:21cqw; line-height:.86; }
-.cv-h .cv-capa span { font-size:12.5cqw; line-height:.8; }
-.cv-h .cv-capa .rj { letter-spacing:.36em; margin-right:-.36em; margin-top:.1em; }
-.cv-pie { position:absolute; left:0; right:0; bottom:0; z-index:3; background:linear-gradient(transparent,rgba(0,0,0,.82)); padding:1.4rem .7rem .55rem; pointer-events:none; }
-.cv-num { display:block; font-family:var(--mono); font-size:.58rem; letter-spacing:.18em; text-transform:uppercase; color:var(--amarillo); margin-bottom:.25rem; }
-.cv-pie p { font-family:'Bebas Neue',sans-serif; font-size:.95rem; letter-spacing:.07em; color:#fff; line-height:1; }
-.cv-mas { display:block; width:max-content; margin:1.4rem auto 0; font-family:var(--mono); font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:#000; text-decoration:none; border-bottom:1px solid currentColor; padding-bottom:.15rem; }
-.cv-mas:hover { color:var(--azul); }
-.cv-mas[hidden] { display:none; }
+ 
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
 
 /* ══════════════════════════════ DECLARA TU PELÍCULA */
-#declara { background:#fff; color:#000; padding:clamp(2.4rem,6vw,4rem) clamp(16px,5vw,3rem) clamp(3rem,7vw,4.5rem); border-top:1px solid rgba(0,0,0,.08); }
-.dc-wrap { max-width:1120px; margin:0 auto; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:1.5rem clamp(2rem,5vw,4.5rem); align-items:center; }
-.dc-accion .dc-form { margin-top:0; }
-.dc-accion .dc-label:first-child { margin-top:0; }
-.dc-accion .dc-nota { margin-top:1.2rem; }
-@media(max-width:820px){ .dc-wrap { grid-template-columns:1fr; } }
-.dc-eyebrow { font-family:var(--mono); font-size:.7rem; letter-spacing:.26em; text-transform:uppercase; opacity:.45; }
-.dc-head { font-family:'Bebas Neue',sans-serif; font-weight:400; font-size:clamp(3rem,7vw,5.6rem); line-height:.88; text-transform:uppercase; color:var(--azul); margin:.9rem 0 1.4rem; }
-.dc-head span { display:block; } .dc-head .dc-rojo { color:var(--rojo); }
-.dc-sub { font-family:var(--mono); font-size:.88rem; line-height:1.75; opacity:.75; max-width:48ch; }
-.dc-declaro { font-family:'Bebas Neue',sans-serif; font-size:clamp(1.6rem,3vw,2.2rem); letter-spacing:.06em; line-height:1; color:var(--rojo); margin-top:1.1rem; }
-.dc-form { display:flex; flex-direction:column; gap:.55rem; margin-top:2rem; }
-.dc-label { font-family:var(--mono); font-size:.66rem; letter-spacing:.22em; text-transform:uppercase; opacity:.55; margin-top:.6rem; }
-.dc-input { font-family:var(--mono); font-size:1rem; color:#000; background:#f5f4f0; border:1px solid rgba(0,0,0,.18); border-left:3px solid var(--azul); padding:.85rem 1rem; outline:none; width:100%; }
-.dc-input:focus { border-color:var(--azul); }
-.dc-forma { border:none; display:flex; gap:1.4rem; align-items:center; flex-wrap:wrap; font-family:var(--mono); font-size:.85rem; }
-.dc-forma legend { float:left; margin-right:1rem; }
-.dc-forma label { display:flex; gap:.4rem; align-items:center; cursor:pointer; }
-.dc-btn { align-self:flex-start; display:inline-block; margin-top:1rem; font-family:'Bebas Neue',sans-serif; font-size:1.35rem; letter-spacing:.08em; color:#fff; background:var(--azul); border:none; padding:.75rem 2rem; cursor:pointer; text-decoration:none; }
-.dc-btn:hover { background:var(--rojo); }
-.dc-msg { font-family:var(--mono); font-size:.78rem; letter-spacing:.06em; color:var(--rojo); min-height:1.2em; }
-.dc-lista { margin-top:0; padding:1.4rem 1.4rem 1.2rem; border:2px solid var(--azul); }
-.dc-lista .dc-label { margin-top:0; opacity:.7; }
-.dc-url { font-family:var(--mono); font-size:.8rem; word-break:break-all; margin:.6rem 0 .2rem; color:var(--azul); }
-.dc-acciones { display:flex; gap:.7rem; flex-wrap:wrap; align-items:center; }
-.dc-acciones .dc-btn { margin-top:.8rem; }
-.dc-wsp, .dc-otra { margin-top:.8rem; font-family:var(--mono); font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; text-decoration:none; padding:.75rem 1rem; cursor:pointer; }
-.dc-wsp { background:var(--verde); color:#000; border:1px solid var(--verde); }
-.dc-otra { background:none; color:#000; border:1px solid rgba(0,0,0,.3); }
-.dc-otra:hover, .dc-wsp:hover { border-color:var(--rojo); }
-.dc-nueva { border:none; padding-left:0; opacity:.55; margin-right:1.4rem; display:inline-block; }
-.dc-nueva:hover { opacity:1; }
-.dc-opc { opacity:.7; text-transform:none; letter-spacing:.04em; }
-.dc-priv { font-family:var(--mono); font-size:.64rem; line-height:1.6; opacity:.5; margin-top:.1rem; }
-.dc-nota { margin-top:2rem; font-family:var(--mono); font-size:.66rem; line-height:1.7; letter-spacing:.04em; opacity:.45; }
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /* CTA tras el trailer: versión grande */
@@ -728,14 +692,14 @@ a.cv-item:hover .cv-thumb:not(.recorte) { transform:scale(1.05); }
 @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
 
 /* ══════════════════════════════ RESPONSIVE */
-@media(max-width:768px) {
+@media(max-width:768px){
   .hero-eyebrow { letter-spacing:.14em; }
   .manifiesto-columnas { grid-template-columns:1fr; }
   .sinopsis-grid { grid-template-columns:1fr; }
   
   
 }
-@media(prefers-reduced-motion:reduce) {
+@media(prefers-reduced-motion:reduce){
   *,*::before,*::after { animation:none!important; transition:none!important; }
 }
 
@@ -842,10 +806,7 @@ a.cv-item:hover .cv-thumb:not(.recorte) { transform:scale(1.05); }
   font-family:var(--display); font-size:clamp(2.4rem,6vw,4.4rem);
   line-height:.92; text-transform:uppercase; color:var(--verde);
 }
-.mal-code {
-  display:inline-block; margin:1.2rem 0 .6rem; font-family:var(--mono);
-  font-size:1.2rem; letter-spacing:.2em; color:var(--negro); background:var(--amarillo); padding:.5rem 1rem;
-}
+
 .mal-shake { animation:malshake .45s; }
 @keyframes malshake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-10px)} 40%{transform:translateX(9px)} 60%{transform:translateX(-6px)} 80%{transform:translateX(4px)} }
 
@@ -879,17 +840,13 @@ a.cv-item:hover .cv-thumb:not(.recorte) { transform:scale(1.05); }
   .cta-btn-encender { flex-direction:column; align-items:flex-start; gap:.4rem; padding:1rem 1.6rem; }
 }
 /* plataformas al final */
-.plat-label { margin:2.4rem 0 .9rem; font-size:.72rem; letter-spacing:.3em; text-transform:uppercase; color:var(--blanco); opacity:.75; }
-.plat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:.7rem; max-width:560px; }
-.plat-btn {
-  font-family:var(--display); font-size:clamp(1.05rem,2vw,1.35rem); letter-spacing:.06em; text-transform:uppercase;
-  text-align:center; text-decoration:none; padding:.65rem .8rem;
-  color:var(--c); border:2px solid var(--c); transition:background .15s,color .15s;
-}
-.plat-btn:hover { background:var(--c); color:var(--negro); }
-@media(max-width:480px){ .plat-grid { grid-template-columns:1fr; } }
+
+
+
+
+
 /* ══════════════════════════════ DATOS DUROS */
-#datos { border-top:1px solid #1a1a1a; }
+
 .datos-grid {
   display:grid; grid-template-columns:repeat(6,1fr);
   gap:2px; max-width:1200px; width:100%;
@@ -907,7 +864,7 @@ a.cv-item:hover .cv-thumb:not(.recorte) { transform:scale(1.05); }
 .dato-tile:nth-child(3) .dato-num { color:var(--blanco); }
 .dato-tile:nth-child(4) .dato-num { color:var(--ambar); }
 .dato-tile:nth-child(5) .dato-num { color:var(--cyan); }
-.dato-precio .dato-num { color:var(--amarillo); }
+
 @media(max-width:900px){ .datos-grid { grid-template-columns:repeat(3,1fr); } }
 @media(max-width:420px){ .dato-tile { padding:1.3rem .8rem; } .dato-label { font-size:.62rem; letter-spacing:.16em; } }
 
@@ -1052,10 +1009,10 @@ a.cv-item:hover .cv-thumb:not(.recorte) { transform:scale(1.05); }
 #casting { padding-bottom:clamp(2.5rem,5vw,4rem); }
 #casting + #cta { padding-top:clamp(3rem,6vw,5rem); }
 /* ══════════════════════════════ HERO · voz en una línea */
-.hero-voz { white-space:nowrap; }
-.hero-voz span { white-space:nowrap; }
-@media(max-width:899px){ .hero-voz { font-size:min(1rem, 3.15vw) !important; letter-spacing:.06em !important; } }
-@media(min-width:900px){ .hero-side .hero-voz { font-size:clamp(.8rem,1.35vw,1.55rem) !important; letter-spacing:.06em !important; } }
+
+
+
+
 
 
 /* ══════════════════════════════ HERO · video de fondo */
@@ -1126,6 +1083,88 @@ a.cv-item:hover .cv-thumb:not(.recorte) { transform:scale(1.05); }
 
 .dato-num .infinito { display:block; width:1.55em; height:.78em; margin:.08em 0 .06em; }
 
+
+/* ══════════════════════════════ PUERTAS (secciones fuera de la landing) */
+.puertas { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:#1a1a1a; border-top:1px solid #1a1a1a; border-bottom:1px solid #1a1a1a; }
+.puerta { display:flex; flex-direction:column; justify-content:space-between; gap:.6rem; min-height:7.5rem; padding:clamp(1rem,2.2vw,1.5rem) clamp(1rem,2.4vw,1.6rem);
+  background:#000; color:var(--blanco); text-decoration:none; text-align:left; border:none; border-top:3px solid var(--c); cursor:pointer; font:inherit; transition:background .15s; }
+.puerta b { font-family:var(--display); font-weight:400; font-size:clamp(1.35rem,2.2vw,2rem); letter-spacing:.03em; line-height:.95; text-transform:uppercase; color:var(--c); }
+.puerta span { font-family:var(--mono); font-size:.64rem; letter-spacing:.16em; text-transform:uppercase; opacity:.75; }
+.puerta:hover, .puerta:focus-visible { background:#0d0d0d; outline:none; }
+.puerta:hover b::after { content:' →'; }
+.puertas.abajo { margin-top:0; }
+@media(max-width:760px){ .puertas { grid-template-columns:1fr 1fr; } .puerta { min-height:6.6rem; } .puerta b { font-size:1.35rem; } }
+
+/* ══════════════════════════════ BANDAS QUE RECUERDAN LAS SECCIONES DE AFUERA */
+.banda-puerta { display:flex; justify-content:space-between; align-items:center; gap:1rem 2rem; flex-wrap:wrap; text-decoration:none;
+  background:var(--bg); padding:clamp(1.2rem,3vw,2rem) clamp(1.5rem,6vw,5rem); border-top:1px solid #1a1a1a; }
+.banda-puerta .bp-t { font-family:var(--display); font-size:clamp(2rem,5.5vw,4.2rem); line-height:.92; text-transform:uppercase; color:var(--fg); }
+.banda-puerta .bp-2 { color:var(--fg2); }
+.banda-puerta .bp-s { font-family:var(--mono); font-size:.74rem; letter-spacing:.2em; text-transform:uppercase; color:var(--fg); opacity:.8; }
+.banda-puerta:hover .bp-s { opacity:1; text-decoration:underline; }
+
+/* el juego del maletín ya no ocupa la landing: se abre en su ventana */
+#maletin { display:none; }
+
+
+/* ══════════════════════════════ CUÑAS (prueba social) */
+
+.cuna { margin:0; padding:clamp(2.4rem,6vw,4rem) clamp(1.5rem,6vw,5rem); background:#000; border-top:1px solid #1a1a1a; }
+.cuna-tag { display:block; font-family:var(--mono); font-size:.62rem; letter-spacing:.26em; text-transform:uppercase; color:var(--frambuesa); margin-bottom:1rem; }
+.cuna blockquote { margin:0; font-family:var(--display); font-size:clamp(2rem,4.6vw,3.8rem); line-height:.98; text-transform:uppercase; color:var(--blanco); max-width:22ch; }
+.cuna-cuerpo { margin-top:1.1rem; font-family:'Jost',var(--mono),sans-serif; font-size:clamp(.98rem,1.35vw,1.12rem); line-height:1.6; max-width:58ch; opacity:.85; }
+.cuna figcaption { margin-top:1.2rem; display:flex; flex-wrap:wrap; gap:.4rem 1rem; align-items:baseline; font-family:var(--mono); font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; }
+.cuna figcaption b { font-weight:400; color:var(--amarillo); }
+.cuna figcaption span { opacity:.65; }
+.cunas-par { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:#1a1a1a; border-top:1px solid #1a1a1a; }
+.cunas-par .cuna { border-top:none; }
+.cunas-par .cuna blockquote { font-size:clamp(1.6rem,3.2vw,2.6rem); }
+@media(max-width:760px){ .cunas-par { grid-template-columns:1fr; } }
+
+/* ══════════════════════════════ PALANCA: la llave llega al minuto */
+
+.cta-btn-precio.llave-min { opacity:.75; font-size:.7em; }
+
+/* ══════════════════════════════ PUERTAS · colores propios (por defecto) */
+.puertas[data-v="propio"] { background:#000; gap:0; border:none; }
+.puertas[data-v="propio"] .puerta { border-top:none; min-height:8.5rem; justify-content:center; gap:.7rem; transition:filter .15s, transform .15s; }
+.puertas[data-v="propio"] .puerta:hover, .puertas[data-v="propio"] .puerta:focus-visible { filter:brightness(1.08); }
+.puertas[data-v="propio"] .puerta:hover b::after { content:' →'; }
+.puertas[data-v="propio"] .p-col { background:#fff; }
+.puertas[data-v="propio"] .p-col .b1 { color:#2B2DFF; }
+.puertas[data-v="propio"] .p-col .b2 { color:#FF0033; }
+.puertas[data-v="propio"] .p-col > span { color:#000; opacity:.6; }
+.puertas[data-v="propio"] .p-cine { background:#2B2DFF; }
+.puertas[data-v="propio"] .p-cine b, .puertas[data-v="propio"] .p-cine > span { color:#FFEC00; }
+.puertas[data-v="propio"] .p-cine > span { opacity:.85; }
+.puertas[data-v="propio"] .p-mal { background:#E8A23A; }
+.puertas[data-v="propio"] .p-mal b, .puertas[data-v="propio"] .p-mal > span { color:#000; }
+.puertas[data-v="propio"] .p-mon { background:#00FF41; }
+.puertas[data-v="propio"] .p-mon b, .puertas[data-v="propio"] .p-mon > span { color:#000; }
+.puertas[data-v="propio"] .p-mon > span { opacity:.75; }
+.puerta b .b1, .banda-puerta .bp-1 { white-space:nowrap; }
+.puerta b .b1, .puerta b .b2 { color:inherit; font-size:inherit; letter-spacing:inherit; opacity:1; text-transform:inherit; font-family:inherit; }
+
+
+/* ══════════════════════════════ PUERTAS · como pestañas (más delgadas) */
+.puertas[data-v="propio"] { gap:.4rem; padding:0 clamp(.8rem,3vw,2.4rem) .9rem; background:#000; border-top:3px solid #1f1f1f; border-bottom:none; }
+.puertas[data-v="propio"] .puerta { min-height:0; padding:.75rem 1.05rem .8rem; gap:.3rem; border-radius:0 0 10px 10px; justify-content:flex-start; }
+.puertas[data-v="propio"] .puerta b { font-size:clamp(1.05rem,1.45vw,1.35rem); line-height:1; }
+.puertas[data-v="propio"] .puerta > span { font-size:.58rem; letter-spacing:.14em; }
+.puertas.arriba[data-v="propio"] { padding-bottom:clamp(1.2rem,3vw,2rem); }
+@media(max-width:760px){
+  .puertas[data-v="propio"] { gap:.3rem; padding-left:.6rem; padding-right:.6rem; }
+  .puertas[data-v="propio"] .puerta { padding:.65rem .8rem .7rem; }
+  .puertas[data-v="propio"] .puerta b { font-size:1.05rem; }
+}
+
+
+.mal-premio { display:flex; flex-wrap:wrap; gap:.7rem; align-items:center; margin-top:1rem; }
+.mal-premio label { flex-basis:100%; }
+.mal-premio input { flex:1; min-width:200px; font-family:var(--mono); font-size:.95rem; background:#0d0d0d; color:var(--blanco); border:1px solid #E8A23A; padding:.65rem .8rem; outline:none; }
+.mal-msg { flex-basis:100%; font-family:var(--mono); font-size:.74rem; letter-spacing:.08em; color:var(--blanco); min-height:1em; }
+#malBuy { margin-top:1rem; }
+
 /* ══════════════════════════════ HUINCHA DEL MALETÍN */
 .huincha-maletin {
   position:relative; z-index:1;
@@ -1163,10 +1202,7 @@ a.cv-item:hover .cv-thumb:not(.recorte) { transform:scale(1.05); }
 .stack-como strong { font-weight:normal; color:var(--cyan); }
 
 /* ══════════════════════════════ MALETÍN · pronóstico */
-.mal-pronostico {
-  margin-top:1.1rem; max-width:560px; text-align:center;
-  font-size:.74rem; letter-spacing:.2em; text-transform:uppercase; color:var(--ambar);
-}
+
 /* ══════════════════════════════ VENTANA DEL MALETÍN */
 .mal-modal { position:fixed; inset:0; z-index:9600; display:flex; align-items:center; justify-content:center; padding:1rem; }
 .mal-modal[hidden] { display:none !important; }
@@ -1194,8 +1230,31 @@ a.cv-item:hover .cv-thumb:not(.recorte) { transform:scale(1.05); }
 .mal-modal .mal-head { white-space:normal !important; font-size:clamp(2rem,5vw,3.4rem); padding-right:2.2rem; }
 .mal-modal .mal-sub { white-space:normal !important; margin-bottom:1.6rem; }
 .mal-modal .mal-box { margin-left:auto; margin-right:auto; }
-.mal-modal .mal-pronostico, .mal-modal .mal-out { margin-left:auto; margin-right:auto; }
+.mal-modal .mal-out{ margin-left:auto; margin-right:auto; }
 .mal-modal .mal-actions { justify-content:center; }
+
+/* ══════════════════════════════ MALETÍN EN FONDO NARANJO (color de su pestaña) · el maletín café no cambia */
+.mal-modal-caja { background:#E8A23A; border-color:#000; color:#000; }
+.mal-modal .mal-head { color:#000; }
+.mal-modal .mal-head em { color:var(--blanco); }
+.mal-modal .mal-sub { color:#000; opacity:.85; }
+.mal-modal .mal-box::before { border-color:#5b3d24; }
+.mal-modal .mal-left { color:#c9b49a; }
+.mal-modal .mal-out .mal-err { color:#000; }
+.mal-modal .mal-out .mal-err small { color:#000; opacity:.75; }
+.mal-modal .mal-out .mal-err[style] { color:#000 !important; }
+.mal-modal .mal-win { color:#000; }
+.mal-modal .mal-win + .mal-err small { color:#000; opacity:.85; }
+.mal-modal .mal-premio input { background:#fff7e6; color:#000; border:2px solid #000; }
+.mal-modal .mal-premio input::placeholder { color:#000; opacity:.45; }
+.mal-modal .mal-premio .mini-cta-btn, .mal-modal #malBuy .mini-cta-btn { background:#000; color:var(--amarillo); box-shadow:5px 5px 0 var(--blanco); }
+.mal-modal .mal-msg { color:#000; }
+.mal-modal .mal-share { color:#000; border-color:#000; background:transparent; }
+.mal-modal .mal-share:hover { background:#000; color:#E8A23A; }
+.mal-modal .mal-modal-x { color:#000; opacity:.8; }
+.mal-modal .mal-modal-x:hover { color:var(--blanco); }
+.mal-modal .mal-modal-seguir { color:#000; border-color:rgba(0,0,0,.45); }
+.mal-modal .mal-modal-seguir:hover { border-color:#000; background:#000; color:#E8A23A; }
 body.modal-abierto { overflow:hidden; }
 /* mientras el juego está en la ventana, la sección de abajo muestra un aviso mínimo */
 #maletin.vacio { min-height:0; padding-top:1rem; padding-bottom:1rem; }
@@ -1216,7 +1275,7 @@ body.modal-abierto { overflow:hidden; }
 }
 .stack-btn:hover { transform:translate(-2px,-2px); box-shadow:8px 8px 0 var(--verde); }
 #incluye .stack-garantia { margin-top:2rem !important; white-space:normal; font-size:clamp(1.4rem,2.5vw,2.3rem); }
-@media(min-width:900px){ #incluye .stack-garantia { white-space:nowrap; } }
+@media(min-width:900px){ #incluye .stack-garantia { white-space:normal; } }
 @media(max-width:760px){
   .stack-compra { grid-template-columns:1fr; }
   .stack-btn { width:100%; }
@@ -1227,9 +1286,42 @@ body.modal-abierto { overflow:hidden; }
 .stack-compra { grid-template-columns:1fr; gap:1.8rem; }
 @media(min-width:761px){ .stack-btn { justify-self:start; } }
 #incluye .stack-garantia { font-size:clamp(1.5rem,3.1vw,2.95rem); }
+
+/* ══════════════ PIE ÚNICO: pestañas de colores + enlaces */
+.pie4 { background:#000; padding:0 clamp(.8rem,3vw,2.4rem) 1.2rem; border-top:3px solid #1f1f1f; }
+
+
+
+
+
+
+   
+ 
+ 
+ 
+
+.pie4-links { display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem 1.6rem; margin-top:1.1rem; font-family:'Share Tech Mono',monospace; font-size:.68rem; letter-spacing:.22em; text-transform:uppercase; }
+.pie4-links a { color:#F5F0E8; opacity:.6; text-decoration:none; }
+.pie4-links a:hover, .pie4-links a[aria-current="page"] { opacity:1; color:#FFEC00; }
+
+.pie4.solo-links { border-top:none; padding-top:.4rem; }
+
+/* revisión final: cuadro de compra del cierre en columna (no se aprieta en computador) */
+.cta-acciones .cta-btn-encender { flex-direction:column; align-items:flex-start; justify-content:center; gap:.55rem; }
+.cta-acciones .cta-btn-precio { font-size:.72rem; letter-spacing:.18em; line-height:1.5; }
+.cta-acciones .cta-btn-precio.llave-min { font-size:.68rem; }
+
+/* ══════════════ PESTAÑAS DE ARRIBA (como las de abajo) */
+.tabs4 { display:flex; justify-content:flex-end; gap:.3rem; padding:0 clamp(.8rem,3vw,2.4rem); background:#000; border-top:3px solid #1f1f1f; position:relative; z-index:50; }
+.tabs4 a { font-family:'Share Tech Mono',monospace; font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; text-decoration:none; color:#F5F0E8; opacity:.7; background:#141414; border:1px solid #262626; border-top:none; border-radius:0 0 8px 8px; padding:.45rem .9rem .5rem; line-height:1; transition:opacity .15s, color .15s; }
+.tabs4 a:hover, .tabs4 a:focus-visible { opacity:1; color:#FFEC00; outline:none; }
+.tabs4 a[aria-current="page"] { opacity:1; color:#FFEC00; background:#1f1f1f; }
+
+@media(max-width:620px){ .tabs4 a { font-size:.56rem; letter-spacing:.14em; padding:.42rem .65rem .45rem; } }
 </style>
 </head>
 <body>
+<nav class="tabs4" aria-label="Los 400 errores"><a href="musica" data-tab="arriba-musica">Música</a><a href="prensa" data-tab="arriba-prensa">Press kit</a></nav>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5SHN6D3S"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -1268,6 +1360,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <span class="scroll-hint">↓ &nbsp; scroll</span>
 </section>
 
+
+<!-- ══════ PUERTAS: las secciones que viven fuera de la landing -->
+<nav class="puertas arriba" data-v="propio" aria-label="Entrar a Los 400 errores">
+  <a class="puerta p-col" href="coleccion" style="--c:#2B2DFF; --t:#fff" data-tab="puerta-coleccion"><b><span class="b1">Cualquier video es&nbsp;una</span> <span class="b2">película</span></b><span>Envía tu película</span></a>
+  <a class="puerta p-cine" href="cine" style="--c:#00C8FF; --t:#000" data-tab="puerta-cine"><b>¿Qué es el cine?</b><span>Reflexionemos juntos</span></a>
+  <button type="button" class="puerta p-mal" style="--c:#E8A23A; --t:#000" data-tab="puerta-maletin" onclick="if(window.abrirMaletin) window.abrirMaletin('puerta')"><b>Abre el maletín</b><span>Adivina la clave · gana 48 horas</span></button>
+  <a class="puerta p-mon" href="montaje" style="--c:#C93F63; --t:#fff" data-tab="puerta-montaje"><b>Sala de montaje</b><span>Primero mírame, luego cortemos</span></a>
+</nav>
 
 <!-- ══════ HABLA -->
 <section id="habla">
@@ -1318,21 +1418,59 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a data-cta="trailer" href="#entradas" class="mini-cta-btn">&#9654;&#xFE0E; Mírame completa · desde $2.990</a>
 </div>
 
+<!-- ══════ CUÑA 1 · NATALIA -->
+<figure class="cuna" data-cuna="1">
+  <span class="cuna-tag">Me vieron</span>
+  <blockquote>“Me causó una explosión en la cabeza.”</blockquote>
+  <p class="cuna-cuerpo">El guion se terminó de escribir en conjunto de la película. Hay harto tiempo en esta obra.</p>
+  <figcaption><b>Natalia Neumann</b><span>Periodista, psicóloga en la película</span></figcaption>
+</figure>
+
 <!-- ══════ SINOPSIS / EL DIRECTOR HABLA -->
 <section id="sinopsis">
   <div class="sinopsis-grid">
     <div><p class="sinopsis-label">// EL DIRECTOR<br>HABLA.</p></div>
     <div class="sinopsis-text">
-      <p>Escribí un guión original: <strong>"Franco, El Mudo y el maletín"</strong>. Al tercer día de rodaje entendí que no iba a ser capaz de filmarlo como había imaginado.</p>
+      <p>Escribí un guion original: <strong>"Franco, El Mudo y el maletín"</strong>. Al tercer día de rodaje entendí que no iba a ser capaz de filmarlo como había imaginado.</p>
       <p>Éramos un equipo de aficionados. No había dinero. La producción era deficiente. Mi actuación era mala. Mi dirección errática. <strong>Pero nunca abandoné la película.</strong></p>
-      <p>Durante trece años seguí filmando, montando, reescribiendo, probando, mostrándola y fracasando. La volví a editar una y otra vez, hasta encontrar la película que realmente estaba intentando hacer.</p>
-      <p>Los 400 Errores no es una ficción, ni un thriller, ni un documental. Ninguna de las películas que intentó ser. <strong>Tienes que verla para saber qué es.</strong></p>
+      <p>Durante once años seguí filmando, montando, reescribiendo, probando, mostrándola y fracasando. La volví a editar una y otra vez, hasta encontrar la película que realmente estaba intentando hacer.</p>
+      <p>Los 400 errores no es una ficción, ni un thriller, ni un documental. Ninguna de las películas que intentó ser. <strong>Tienes que verla para saber qué es.</strong></p>
       <br>
       <p>"Bienvenidos al infinito": un lugar donde se pueden imaginar películas diferentes.</p>
       <p class="sinopsis-firma">Samuel Astorga Artigas.</p>
     </div>
   </div>
 </section>
+
+<!-- ══════ UNA PELÍCULA QUE FRACASA -->
+<section id="fracasa">
+  <h2 class="video-title" style="color:var(--rojo)">Una película que fracasa</h2>
+  <p class="video-sub">ESCÚCHAME</p>
+  <div class="video-shell">
+    <div class="yt" data-id="omnzXFrNTcQ" data-title="Una película que fracasa"></div>
+  </div>
+</section>
+
+<!-- ══════ MINI CTA -->
+<div class="mini-cta">
+  <span class="mini-cta-txt">Llave al correo en 1 minuto · Sin cuenta, sin app</span>
+  <a data-cta="fracasa" href="#entradas" class="mini-cta-btn">▶ Mírame completa · desde $2.990</a>
+</div>
+
+
+<!-- ══════ HUINCHA MALETÍN (después de FRACASA) -->
+<div class="huincha-maletin">
+  <div class="hero-preg" id="heroPreg">
+    <p class="hero-preg-q">¿Qué hay dentro del maletín?</p>
+    <div class="hero-preg-ops">
+      <button type="button" class="hero-preg-op" data-resp="dinero">Dinero</button>
+      <button type="button" class="hero-preg-op" data-resp="nada">Nada</button>
+      <button type="button" class="hero-preg-op" data-resp="saber">Necesito saberlo</button>
+    </div>
+    <p class="hero-preg-out" id="heroPregOut" aria-live="polite" hidden></p>
+    <a href="#maletin" class="hero-game" id="heroPregGo" data-game="hero" hidden>Probar la clave ↓</a>
+  </div>
+</div>
 
 <!-- ══════ MANIFIESTO -->
 
@@ -1409,8 +1547,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div style="max-width:520px;width:100%;position:relative;">
     <button onclick="document.getElementById('overlay-cine').setAttribute('hidden',''); document.body.style.overflow='';" style="position:fixed;top:1.2rem;right:1.5rem;background:none;border:none;color:rgba(0,0,0,.5);font-family:var(--mono);font-size:.75rem;cursor:pointer;letter-spacing:.1em;z-index:8100;">✕ CERRAR</button>
     <h3 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,6vw,3rem);color:var(--rojo);line-height:.95;margin-bottom:1.5rem;">¿QUÉ ES EL CINE?</h3>
-    <form id="form-cine-overlay" action="https://formspree.io/f/mnpdwgow" method="POST" style="display:flex;flex-direction:column;gap:.9rem;">
-      <input type="hidden" name="_subject" value="Nueva definición de cine · Los 400 Errores">
+    <form id="form-cine-overlay" style="display:flex;flex-direction:column;gap:.9rem;">
       <textarea name="definicion" rows="3" required placeholder="El cine es…"
         style="font-family:var(--serif,Georgia,serif);font-size:1rem;line-height:1.6;color:#111;background:#f7f7f5;border:1px solid rgba(0,0,0,.12);border-left:2px solid #2B2DFF;padding:.8rem 1rem;resize:vertical;outline:none;"></textarea>
       <div style="display:flex;gap:.8rem;flex-wrap:wrap;">
@@ -1427,21 +1564,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </div>
 
-<!-- ══════ UNA PELÍCULA QUE FRACASA -->
-<section id="fracasa">
-  <h2 class="video-title" style="color:var(--rojo)">Una película que fracasa</h2>
-  <p class="video-sub">ESCÚCHAME</p>
-  <div class="video-shell">
-    <div class="yt" data-id="omnzXFrNTcQ" data-title="Una película que fracasa"></div>
-  </div>
-</section>
-
-<!-- ══════ MINI CTA -->
-<div class="mini-cta">
-  <span class="mini-cta-txt">Estreno digital exclusivo · Chile 2026</span>
-  <a data-cta="fracasa" href="#entradas" class="mini-cta-btn">▶ Mírame completa · desde $2.990</a>
-</div>
-
+<!-- ══════ CUÑA 2 · NICOLÁS MASSAI -->
+<figure class="cuna" data-cuna="2">
+  <span class="cuna-tag">Me vieron</span>
+  <blockquote>“Pensé que me iba a quedar dormido y me entretuve todo el rato.”</blockquote>
+  <p class="cuna-cuerpo">Me gustó mucho. Siento que al final sí se cuenta la historia del guion original, solo que de otra manera.</p>
+  <figcaption><b>Nicolás Massai</b><span>Periodista</span></figcaption>
+</figure>
 
 <!-- ══════ CASTING -->
 <section id="casting">
@@ -1465,7 +1594,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="dato-tile"><span class="dato-num">77</span><span class="dato-label">Minutos</span></div>
         <div class="dato-tile"><span class="dato-num" aria-label="Infinitos"><svg class="infinito" viewBox="0 0 100 50" aria-hidden="true"><path d="M50 25 C40 8, 12 8, 12 25 C12 42, 40 42, 50 25 C60 8, 88 8, 88 25 C88 42, 60 42, 50 25 Z" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/></svg></span><span class="dato-label">Cortes</span></div>
         <div class="dato-tile"><span class="dato-num">1</span><span class="dato-label">Maletín</span></div>
-        <div class="dato-tile dato-rodaje"><span class="dato-num"><s>3 días</s><span class="nuevo">10 años</span></span><span class="dato-label">De rodaje</span></div>
+        <div class="dato-tile dato-rodaje"><span class="dato-num"><s>3 días</s><span class="nuevo">8 años</span></span><span class="dato-label">De rodaje</span></div>
       </div>
     </div>
   </div>
@@ -1481,96 +1610,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 
-<!-- ══════ HUINCHA MALETÍN (después de FRACASA) -->
-<div class="huincha-maletin">
-  <div class="hero-preg" id="heroPreg">
-    <p class="hero-preg-q">¿Qué hay dentro del maletín?</p>
-    <div class="hero-preg-ops">
-      <button type="button" class="hero-preg-op" data-resp="dinero">Dinero</button>
-      <button type="button" class="hero-preg-op" data-resp="nada">Nada</button>
-      <button type="button" class="hero-preg-op" data-resp="saber">Necesito saberlo</button>
+<!-- ══════ MIS PRIMEROS MINUTOS -->
+<section id="muestra">
+  <div class="cta-muestra-bloque">
+    <h2 class="video-title" style="color:var(--verde)">Mis primeros minutos</h2>
+    <p class="video-sub">Gratis. Sin registro.</p>
+    <div class="cta-muestra-player">
+      <div class="yt" data-id="7zfgR_DU0xQ" data-title="Primeros minutos"></div>
     </div>
-    <p class="hero-preg-out" id="heroPregOut" aria-live="polite" hidden></p>
-    <a href="#maletin" class="hero-game" id="heroPregGo" data-game="hero" hidden>Probar la clave ↓</a>
   </div>
-</div>
-
-<section id="cualquier-video-gancho" style="background:#fff; color:#000; text-align:center; padding:clamp(4rem,10vw,7rem) clamp(1.5rem,6vw,5rem) clamp(1.2rem,3vw,2rem); position:relative; overflow:hidden;">
-  <p style="font-family:var(--mono); font-size:.72rem; letter-spacing:.22em; opacity:.45; margin-bottom:1.4rem; text-transform:uppercase;">Una idea fuerza de LOS 400 ERRORES</p>
-  <h2 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(3.5rem,14vw,9rem); line-height:.88; letter-spacing:.01em; margin-bottom:2.4rem;">
-    <span style="color:#2B2DFF;">CUALQUIER VIDEO</span><br>
-    <span style="color:#FF0033;">ES UNA PELÍCULA.</span>
-  </h2>
-  <p style="font-family:var(--mono); font-size:.85rem; opacity:.55; max-width:38ch; margin:0 auto 2.4rem; line-height:1.7;"><span id="cvTotal">10</span> personas grabaron algo. Yo lo declaro cine.</p>
-  <div class="cv-botones">
-  <a href="#cualquier-video-galeria" style="font-family:'Bebas Neue',sans-serif; font-size:1.3rem; letter-spacing:.1em; color:#fff; background:#2B2DFF; padding:.7rem 2.2rem; text-decoration:none; display:inline-block;">▶ VER LAS PELÍCULAS</a>
-  <a href="#declara" style="display:inline-block; font-family:'Bebas Neue',sans-serif; font-size:1.3rem; letter-spacing:.1em; color:#FF0033; border:2px solid #FF0033; padding:calc(.7rem - 2px) 2rem; text-decoration:none;">DECLARA LA TUYA</a>
-  </div>
-</section>
-
-<!-- ══ CUALQUIER VIDEO — GALERÍA ══ -->
-<section id="cualquier-video-galeria" style="background:#fff; color:#000; padding:clamp(1rem,2.5vw,1.6rem) clamp(1rem,4vw,3rem) clamp(1.6rem,4vw,2.4rem);">
-  <p style="font-family:var(--mono); font-size:.68rem; letter-spacing:.2em; opacity:.4; text-align:center; margin-bottom:1.5rem; text-transform:uppercase;">COLECCIÓN 2026 – 2027</p>
-  <!-- Las tarjetas se arman solas desde la planilla del archivo; estas 10 son el respaldo si la planilla no responde -->
-  <div class="cv-grid una-fila" id="cvGrid">
-    <a class="cv-item cv-v" style="--ar:.5625" href="pelicula?yt=5n8wKZ6cdDE&amp;f=v&amp;d=Ignacio%20Vassallo&amp;n=10&amp;m=1"><img class="cv-thumb" src="https://i.ytimg.com/vi/5n8wKZ6cdDE/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.classList.add('recorte');this.src='https://i.ytimg.com/vi/5n8wKZ6cdDE/hqdefault.jpg'"><div class="cv-capa" aria-hidden="true"><span class="az">Cualquier</span><span class="az">video</span><span class="az">es una</span><span class="rj">película</span></div><div class="cv-pie"><span class="cv-num">Película N° 10</span><p>Dirigido por Ignacio Vassallo</p></div></a>
-    <a class="cv-item cv-v" style="--ar:.5625" href="pelicula?yt=LVSY5XQkHqA&amp;f=v&amp;d=Oliver%20Jack%20Thompson&amp;n=9&amp;m=1"><img class="cv-thumb" src="https://i.ytimg.com/vi/LVSY5XQkHqA/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.classList.add('recorte');this.src='https://i.ytimg.com/vi/LVSY5XQkHqA/hqdefault.jpg'"><div class="cv-capa" aria-hidden="true"><span class="az">Cualquier</span><span class="az">video</span><span class="az">es una</span><span class="rj">película</span></div><div class="cv-pie"><span class="cv-num">Película N° 9</span><p>Dirigido por Oliver Jack Thompson</p></div></a>
-    <a class="cv-item cv-v" style="--ar:.5625" href="pelicula?yt=R6D56BgccZw&amp;f=v&amp;d=Fernando%20Gait%C3%A1n&amp;n=8&amp;m=1"><img class="cv-thumb" src="https://i.ytimg.com/vi/R6D56BgccZw/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.classList.add('recorte');this.src='https://i.ytimg.com/vi/R6D56BgccZw/hqdefault.jpg'"><div class="cv-capa" aria-hidden="true"><span class="az">Cualquier</span><span class="az">video</span><span class="az">es una</span><span class="rj">película</span></div><div class="cv-pie"><span class="cv-num">Película N° 8</span><p>Dirigido por Fernando Gaitán</p></div></a>
-    <a class="cv-item cv-v" style="--ar:.5625" href="pelicula?yt=ibLZtFa80UQ&amp;f=v&amp;d=Paola%20Vald%C3%A9s&amp;n=7&amp;m=1"><img class="cv-thumb" src="https://i.ytimg.com/vi/ibLZtFa80UQ/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.classList.add('recorte');this.src='https://i.ytimg.com/vi/ibLZtFa80UQ/hqdefault.jpg'"><div class="cv-capa" aria-hidden="true"><span class="az">Cualquier</span><span class="az">video</span><span class="az">es una</span><span class="rj">película</span></div><div class="cv-pie"><span class="cv-num">Película N° 7</span><p>Dirigido por Paola Valdés</p></div></a>
-    <a class="cv-item cv-v" style="--ar:.5625" href="pelicula?yt=1EsdDZFRXeA&amp;f=v&amp;d=Francisco%20Valladares&amp;n=6&amp;m=1"><img class="cv-thumb" src="https://i.ytimg.com/vi/1EsdDZFRXeA/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.classList.add('recorte');this.src='https://i.ytimg.com/vi/1EsdDZFRXeA/hqdefault.jpg'"><div class="cv-capa" aria-hidden="true"><span class="az">Cualquier</span><span class="az">video</span><span class="az">es una</span><span class="rj">película</span></div><div class="cv-pie"><span class="cv-num">Película N° 6</span><p>Dirigido por Francisco Valladares</p></div></a>
-    <a class="cv-item cv-v" style="--ar:.5625" href="pelicula?yt=VM4dmOANSXI&amp;f=v&amp;d=Marcelo%20Vargas&amp;n=5&amp;m=1"><img class="cv-thumb" src="https://i.ytimg.com/vi/VM4dmOANSXI/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.classList.add('recorte');this.src='https://i.ytimg.com/vi/VM4dmOANSXI/hqdefault.jpg'"><div class="cv-capa" aria-hidden="true"><span class="az">Cualquier</span><span class="az">video</span><span class="az">es una</span><span class="rj">película</span></div><div class="cv-pie"><span class="cv-num">Película N° 5</span><p>Dirigido por Marcelo Vargas</p></div></a>
-    <a class="cv-item cv-v" style="--ar:.5625" href="pelicula?yt=jx2AKf1-wRQ&amp;f=v&amp;d=Mar%C3%ADa%20Ignacia%20Pentz&amp;n=4&amp;m=1"><img class="cv-thumb" src="https://i.ytimg.com/vi/jx2AKf1-wRQ/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.classList.add('recorte');this.src='https://i.ytimg.com/vi/jx2AKf1-wRQ/hqdefault.jpg'"><div class="cv-capa" aria-hidden="true"><span class="az">Cualquier</span><span class="az">video</span><span class="az">es una</span><span class="rj">película</span></div><div class="cv-pie"><span class="cv-num">Película N° 4</span><p>Dirigido por María Ignacia Pentz</p></div></a>
-    <a class="cv-item cv-v" style="--ar:.5625" href="pelicula?yt=MOgBSA8qE9g&amp;f=v&amp;d=Camilo%20Alarc%C3%B3n&amp;n=3&amp;m=1"><img class="cv-thumb" src="https://i.ytimg.com/vi/MOgBSA8qE9g/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.classList.add('recorte');this.src='https://i.ytimg.com/vi/MOgBSA8qE9g/hqdefault.jpg'"><div class="cv-capa" aria-hidden="true"><span class="az">Cualquier</span><span class="az">video</span><span class="az">es una</span><span class="rj">película</span></div><div class="cv-pie"><span class="cv-num">Película N° 3</span><p>Dirigido por Camilo Alarcón</p></div></a>
-    <a class="cv-item cv-v" style="--ar:.5625" href="pelicula?yt=HsjgIxNXF_I&amp;f=v&amp;d=Coconejo&amp;n=2&amp;m=1"><img class="cv-thumb" src="https://i.ytimg.com/vi/HsjgIxNXF_I/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.classList.add('recorte');this.src='https://i.ytimg.com/vi/HsjgIxNXF_I/hqdefault.jpg'"><div class="cv-capa" aria-hidden="true"><span class="az">Cualquier</span><span class="az">video</span><span class="az">es una</span><span class="rj">película</span></div><div class="cv-pie"><span class="cv-num">Película N° 2</span><p>Dirigido por Coconejo</p></div></a>
-    <a class="cv-item cv-v" style="--ar:.5625" href="pelicula?yt=J1MHizOAiPE&amp;f=v&amp;d=Camilo%20Zavala&amp;n=1&amp;m=1"><img class="cv-thumb" src="https://i.ytimg.com/vi/J1MHizOAiPE/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.classList.add('recorte');this.src='https://i.ytimg.com/vi/J1MHizOAiPE/hqdefault.jpg'"><div class="cv-capa" aria-hidden="true"><span class="az">Cualquier</span><span class="az">video</span><span class="az">es una</span><span class="rj">película</span></div><div class="cv-pie"><span class="cv-num">Película N° 1</span><p>Dirigido por Camilo Zavala</p></div></a>
-  </div>
-  <a class="cv-mas" id="cvMas" href="coleccion" target="_blank" rel="noopener" data-tab="coleccion-landing">Ver la Colección completa →</a>
-</section>
-
-
-
-
-<!-- ══════ DECLARA TU PELÍCULA (participación libre: cualquier video es una película) -->
-<section id="declara">
-  <div class="dc-wrap">
-   <div class="dc-intro">
-    <p class="dc-eyebrow">Tu turno</p>
-    <h2 class="dc-head"><span>¿Tu video es</span><span class="dc-rojo">una película?</span></h2>
-    <p class="dc-sub">Pega el link de un video tuyo de YouTube o Vimeo.</p>
-    <p class="dc-declaro">Yo lo declaro cine.</p>
-   </div>
-   <div class="dc-accion">
-
-    <form id="dcForm" class="dc-form" novalidate>
-      <label class="dc-label" for="dcLink">Link del video</label>
-      <input id="dcLink" class="dc-input" type="url" inputmode="url" autocomplete="off" placeholder="youtube.com/shorts/…  ·  vimeo.com/…" required>
-      <label class="dc-label" for="dcNombre">Dirigido por</label>
-      <input id="dcNombre" class="dc-input" type="text" maxlength="40" autocomplete="name" placeholder="Tu nombre" required>
-      <fieldset class="dc-forma" id="dcForma" hidden>
-        <legend class="dc-label">Tu video es</legend>
-        <label><input type="radio" name="dcF" value="v" checked> Vertical</label>
-        <label><input type="radio" name="dcF" value="h"> Horizontal</label>
-      </fieldset>
-      <label class="dc-label" for="dcCorreo">Contacto del director <span class="dc-opc">(opcional)</span></label>
-      <input id="dcCorreo" class="dc-input" type="email" inputmode="email" maxlength="120" autocomplete="email" placeholder="tu@correo">
-      <p class="dc-priv">Te aviso cuando tenga público y otras novedades.</p>
-      <button class="dc-btn" type="submit">▶ Declarar película</button>
-      <p class="dc-msg" id="dcMsg" aria-live="polite"></p>
-    </form>
-
-    <div class="dc-lista" id="dcLista" hidden>
-      <p class="dc-label" id="dcTitulo">Tu película está lista</p>
-      <p class="dc-url" id="dcUrl"></p>
-      <div class="dc-acciones">
-        <a class="dc-btn" id="dcVer" href="#" target="_blank" rel="noopener">▶ Ver mi película</a>
-        <a class="dc-wsp" id="dcWsp" href="#" target="_blank" rel="noopener">Compartir por WhatsApp</a>
-        <button type="button" class="dc-otra" id="dcCopiar">Copiar link</button>
-      </div>
-      <a class="dc-otra dc-nueva" href="coleccion" target="_blank" rel="noopener" id="dcColeccion">Ver la Colección →</a>
-      <button type="button" class="dc-otra dc-nueva" id="dcNueva">Declarar otra</button>
-    </div>
-    <p class="dc-nota">Tu película queda en el archivo público de la Colección, con su número y tu nombre. Solo YouTube o Vimeo. El video sigue siendo tuyo y vive en tu cuenta.</p>
-   </div>
+  <div class="stack-precio" style="margin-top:0;">
+    <a data-cta="muestra" href="#entradas" class="mini-cta-btn">▶ Faltan 75 minutos · desde $2.990</a>
   </div>
 </section>
 
@@ -1605,13 +1655,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <p class="stack-maletin">Y una gran interrogante:<br><span>¿Qué hay dentro del maletín?</span></p>
   <div class="stack-compra">
     <ul class="stack-como">
-      <li><strong>Me recibes al instante:</strong> en pantalla y en tu correo.</li>
+      <li><strong>Me recibes al minuto:</strong> tu llave llega al correo. Sin cuenta, sin app.</li>
       <li><strong>Me ves donde quieras:</strong> celular, computador o tu tele (Chromecast o AirPlay).</li>
-      <li><strong>Me quedo contigo:</strong> sin suscripción, sin vencimiento.</li>
+      <li><strong>Tú eliges cuánto me quedo:</strong> una función, 48 horas o para siempre. Sin suscripción.</li>
     </ul>
     <a data-cta="incluye" href="#entradas" class="stack-btn">▶ Mírame completa · desde $2.990</a>
   </div>
-  <p class="errores-cierre stack-garantia">Si encuentras una película igual, <span>te devolvemos tu dinero.</span></p>
+  <p class="errores-cierre stack-garantia">Si encuentras una película igual, <span>te devolvemos tu dinero.</span> Y si por algo no puedes verla, también.</p>
 </section>
 <!-- ══════ HUINCHA ESTOY EN TU BOLSILLO -->
 <section id="bolsillo">
@@ -1638,38 +1688,45 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 
+<!-- ══════ CUÑAS 3 Y 4 · FERNANDO GAITÁN · LA MAMÁ DEL DIRECTOR -->
+<div class="cunas-par">
+<figure class="cuna" data-cuna="3">
+  <span class="cuna-tag">Me vieron</span>
+  <blockquote>“Te cagas de la risa.”</blockquote>
+  <p class="cuna-cuerpo">Tiene puntos muy muy buenos. Te hace reflexionar sobre el ejercicio creativo del cine. La entrada cuesta un poquito, pero luego el juego de cortes que tiene funciona muy muy bien. Es una propuesta muy original, pero también tiene su carne de reflexión y la tremenda posibilidad de fracasar.</p>
+  <figcaption><b>Fernando Gaitán</b><span>Cineasta, cámara en videoclips</span></figcaption>
+</figure>
+<figure class="cuna" data-cuna="4">
+  <span class="cuna-tag">Me vieron</span>
+  <blockquote>“Ese maletín que esconde El Mudo no es otra cosa que el silencio de Dios.”</blockquote>
+  <p class="cuna-cuerpo">Una propuesta distinta. Muy creativa. Una fusión entre ficción, videoclip, poesía y documental. Una película donde el protagonista / director desnuda su alma, su fracaso y anhelo por encontrar la llave que abre el maletín.</p>
+  <figcaption><b>La mamá del director</b><span>Mi única crítica, hasta ahora</span></figcaption>
+</figure>
+</div>
+
+<!-- ══════ BANDA · CUALQUIER VIDEO (la sección vive en /coleccion) -->
+<a class="banda-puerta" href="coleccion" style="--bg:#fff; --fg:#2B2DFF; --fg2:#FF0033" data-tab="banda-coleccion">
+  <span class="bp-t"><span class="bp-1">Cualquier video es&nbsp;una</span> <span class="bp-2">película.</span></span>
+  <span class="bp-s">Declara la tuya →</span>
+</a>
+
 <!-- ══════ JUEGO DEL MALETÍN -->
 <section id="maletin">
   <div class="mal-contenido" id="malContenido">
   <h2 class="mal-head">Abre el maletín <em>y mírame completa.</em></h2>
-  <p class="mal-sub">Adivina la clave. Película gratis. 3 intentos diarios.</p>
+  <p class="mal-sub">Adivina la clave. Gana una función: 48 horas conmigo.</p>
   <div class="mal-box" id="malBox">
     <div class="mal-dials" id="malDials"></div>
     <button class="mal-try" id="malTry" type="button">Probar clave</button>
     <p class="mal-left" id="malLeft"></p>
   </div>
-  <p class="mal-pronostico">Pronóstico: 1 de cada 100 logra abrirlo.</p>
   <div class="mal-out" id="malOut" aria-live="polite"></div>
   <div id="malBuy" hidden>
     <div class="mal-actions">
-      <a data-cta="maletin" href="#entradas" class="mini-cta-btn" style="font-size:1.2rem;padding:.65rem 1.6rem;">▶ Mírame completa · desde $2.990</a>
+      <a data-cta="maletin" href="#entradas" class="mini-cta-btn" style="font-size:1.2rem;padding:.65rem 1.6rem;">&#9654;&#xFE0E; O no esperes: mírame completa · desde $2.990</a>
       <a class="mal-share" id="malShare" href="#" target="_blank" rel="noopener">Comparte y gana otro intento</a>
     </div>
   </div>
-  </div>
-</section>
-
-<!-- ══════ MIS PRIMEROS MINUTOS -->
-<section id="muestra">
-  <div class="cta-muestra-bloque">
-    <h2 class="video-title" style="color:var(--verde)">Mis primeros minutos</h2>
-    <p class="video-sub">Gratis. Sin registro.</p>
-    <div class="cta-muestra-player">
-      <div class="yt" data-id="7zfgR_DU0xQ" data-title="Primeros minutos"></div>
-    </div>
-  </div>
-  <div class="stack-precio" style="margin-top:0;">
-    <a data-cta="muestra" href="#entradas" class="mini-cta-btn">▶ Faltan 75 minutos · desde $2.990</a>
   </div>
 </section>
 
@@ -1703,6 +1760,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
        class="cta-btn-encender">
       <span>▶ Mírame completa</span>
       <span class="cta-btn-precio">Desde $2.990 · Mercado Pago</span>
+      <span class="cta-btn-precio llave-min">Tu llave llega al correo en 1 minuto · Sin cuenta, sin app</span>
     </a>
 
     <div class="cta-garantia">
@@ -1711,15 +1769,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="cg-tecnica">Y si por algo no puedes verla, también.</p>
     </div>
 
-    <p class="plat-label" style="font-size:.72rem;opacity:.6;margin-top:1rem;">Estreno digital exclusivo Chile · 2026</p>
 
   </div>
 
   <div class="cta-nota-final">
-    Acceso permanente · Sin fecha de vencimiento<br>
+    Una función, 48 horas o para siempre · Sin suscripción<br>
     Estreno digital exclusivo Chile · NTA Films · Santiago · 2026
   </div>
 </section>
+
+<!-- ══════ BANDA · SALA DE MONTAJE -->
+<a class="banda-puerta" href="montaje" style="--bg:#000; --fg:var(--blanco); --fg2:var(--frambuesa)" data-tab="banda-montaje">
+  <span class="bp-t"><span>Antes fui 79.</span> <span class="bp-2">¿Seré 75?</span></span>
+  <span class="bp-s">Sala de montaje →</span>
+</a>
+
+<!-- ══════ PUERTAS: las secciones que viven fuera de la landing -->
+<nav class="puertas abajo" data-v="propio" aria-label="Entrar a Los 400 errores">
+  <a class="puerta p-col" href="coleccion" style="--c:#2B2DFF; --t:#fff" data-tab="puerta-coleccion"><b><span class="b1">Cualquier video es&nbsp;una</span> <span class="b2">película</span></b><span>Envía tu película</span></a>
+  <a class="puerta p-cine" href="cine" style="--c:#00C8FF; --t:#000" data-tab="puerta-cine"><b>¿Qué es el cine?</b><span>Reflexionemos juntos</span></a>
+  <button type="button" class="puerta p-mal" style="--c:#E8A23A; --t:#000" data-tab="puerta-maletin" onclick="if(window.abrirMaletin) window.abrirMaletin('puerta')"><b>Abre el maletín</b><span>Adivina la clave · gana 48 horas</span></button>
+  <a class="puerta p-mon" href="montaje" style="--c:#C93F63; --t:#fff" data-tab="puerta-montaje"><b>Sala de montaje</b><span>Primero mírame, luego cortemos</span></a>
+</nav>
 
 <!-- ══════ TICKER PLATAFORMAS -->
 <div class="plat-ticker" aria-hidden="true">
@@ -1742,12 +1813,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- ══════ FOOTER -->
 <!-- ══════ PESTAÑAS (al pie) -->
-<nav class="tabs pie" aria-label="Secciones de Los 400 Errores">
-  <a class="tab" href="./" style="--c:#FFEC00" aria-current="page" data-tab="pelicula"><span class="dot"></span><span class="l">La película</span><span class="s">Película</span></a>
-  <a class="tab" href="coleccion" style="--c:#FF0033" data-tab="coleccion"><span class="dot"></span><span class="l">Colección</span><span class="s">Colección</span></a>
-  <a class="tab" href="cine" style="--c:#00C8FF" data-tab="cine"><span class="dot"></span><span class="l">¿Qué es el cine?</span><span class="s">¿Cine?</span></a>
-  <a class="tab" href="musica" style="--c:#00FF41" data-tab="musica"><span class="dot"></span><span class="l">Música</span><span class="s">Música</span></a>
-  <a class="tab" href="prensa" style="--c:#C93F63" data-tab="prensa"><span class="dot"></span><span class="l">Press kit</span><span class="s">Prensa</span></a>
+<nav class="pie4 solo-links" aria-label="Secciones de Los 400 errores">
+  <div class="pie4-links">
+    <a href="./" aria-current="page" data-tab="pie-pelicula">Los 400 errores</a>
+    <a href="musica" data-tab="pie-musica">Música</a>
+    <a href="prensa" data-tab="pie-prensa">Press kit</a>
+  </div>
 </nav>
 <footer>
   <span class="foot-logo">LOS 400 ERRORES — NTA FILMS</span>
@@ -1875,6 +1946,10 @@ function vigilarTrailer(iframe){
   o.observe(h);
 })();
 
+
+// ── Si llegan con #maletin (desde otra página), se abre el juego
+window.addEventListener('load',function(){ if(location.hash==='#maletin' && window.abrirMaletin) setTimeout(function(){ window.abrirMaletin('enlace'); },400); });
+
 // ── SCROLL REVEAL — habla lines
 const lines = document.querySelectorAll('.habla-line');
 const obs = new IntersectionObserver(entries=>{
@@ -1916,160 +1991,6 @@ document.querySelectorAll('.yt').forEach(function(el){
 // Pega aquí la URL del script publicado (termina en /exec):
 var ARCHIVO_URL = 'https://script.google.com/macros/s/AKfycbyYgiub6Q5bv6QoyGjpGOGgGLQTY_MJxzS-4z8_0dZe0aIw94nh6rszFkssqUeecYC5/exec';
 // ══════════════════════════════════════════════
-function archivoActivo(){ return /^https:\/\/script\.google(usercontent)?\.com\//.test(ARCHIVO_URL); }
-function urlPelicula(q){
-  var u=location.origin+location.pathname.replace(/[^\/]*$/,'')+'pelicula?'+q.toString();
-  return location.protocol==='file:' ? u.replace('pelicula?','pelicula.html?') : u;
-}
-function archivoGuardar(datos){
-  if(!archivoActivo()) return Promise.resolve(0);
-  var ctrl = window.AbortController ? new AbortController() : null;
-  var t = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 8000);
-  return fetch(ARCHIVO_URL, { method:'POST', body:new URLSearchParams(datos), signal: ctrl?ctrl.signal:undefined })
-    .then(function(r){ return r.json(); })
-    .then(function(r){ clearTimeout(t); return (r && r.ok && r.n) ? r.n : 0; })
-    .catch(function(){ clearTimeout(t); return 0; });
-}
-function archivoCargar(fresco){
-  if(!archivoActivo()) return;
-  fetch(ARCHIVO_URL + (fresco ? '?t='+Date.now() : ''))
-    .then(function(r){ return r.json(); })
-    .then(function(r){ if(r && r.ok) pintarColeccion(r.peliculas||[]); })
-    .catch(function(){});
-}
-function pintarColeccion(lista){
-  var grid=document.getElementById('cvGrid'), total=document.getElementById('cvTotal');
-  if(!grid || !lista.length) return;
-  // si la planilla aún no tiene videos cargados, deja las tarjetas que ya están
-  if(!lista.some(function(r){ return r.id; }) && grid.querySelector('a.cv-item')) return;
-  if(total) total.textContent = lista.length;
-  var tira = grid.classList.contains('una-fila');   // landing: una tira; /coleccion: muro completo
-  var orden = tira
-    ? lista.slice().sort(function(a,b){ return (!!b.id - !!a.id) || (b.n - a.n); }).slice(0,12)
-    : lista.slice().sort(function(a,b){ return a.n - b.n; });
-  var VISIBLES = 40, mas=document.getElementById('cvMas');
-  function pintar(){
-    grid.innerHTML='';
-    (tira ? orden : orden.slice(0,VISIBLES)).forEach(function(r){ grid.appendChild(tarjetaPelicula(r)); });
-    if(!tira){ var fin=document.createElement('span'); fin.className='cv-fin'; grid.appendChild(fin); }
-    if(mas && !tira) mas.hidden = orden.length <= VISIBLES;
-  }
-  if(mas && !tira) mas.onclick=function(){ VISIBLES += 40; pintar(); track('coleccion_ver_mas',{}); };
-  pintar();
-}
-// Tarjeta de una película: respeta su orientación (vertical 9:16 u horizontal 16:9)
-function tarjetaPelicula(r){
-  var conVideo = !!r.id, h = r.f === 'h', ar = h ? 16/9 : 9/16;
-  var el = document.createElement(conVideo ? 'a' : 'div');
-  el.className = 'cv-item ' + (h ? 'cv-h' : 'cv-v');
-  el.style.setProperty('--ar', ar.toFixed(4));
-  if(conVideo){
-    var q=new URLSearchParams();
-    if(r.p==='vm'){ q.set('vm',r.id); if(r.h) q.set('h',r.h); } else { q.set('yt',r.id); q.set('f',r.f); }
-    q.set('d',r.d); q.set('n',r.n); if(r.m) q.set('m','1');
-    el.href=urlPelicula(q);
-    var img=document.createElement('img'); img.className='cv-thumb'; img.alt=''; img.loading='lazy';
-    if(r.p==='vm'){ img.src='https://vumbnail.com/'+r.id+'.jpg'; }
-    else if(!h){
-      // Shorts: fotograma vertical completo; si no existe, recorta el horizontal al centro
-      img.src='https://i.ytimg.com/vi/'+r.id+'/oar2.jpg';
-      img.onerror=function(){ img.onerror=null; img.classList.add('recorte'); img.src='https://i.ytimg.com/vi/'+r.id+'/hqdefault.jpg'; };
-    } else {
-      img.src='https://i.ytimg.com/vi/'+r.id+'/hq720.jpg';
-      img.onerror=function(){ img.onerror=null; img.src='https://i.ytimg.com/vi/'+r.id+'/mqdefault.jpg'; };
-    }
-    el.appendChild(img);
-    el.addEventListener('click', function(ev){
-      track('coleccion_abrir',{numero:r.n});
-      // Colección original de YouTube (ya trae sus gráficas): se reproduce aquí mismo
-      if(r.m && r.p!=='vm'){
-        ev.preventDefault(); if(el.classList.contains('play')) return;
-        el.classList.add('play');
-        el.innerHTML='<iframe src="https://www.youtube.com/embed/'+r.id+'?autoplay=1&rel=0&playsinline=1&modestbranding=1" allow="autoplay; fullscreen" allowfullscreen title="Película N° '+r.n+'"></iframe>';
-        track('coleccion_play',{numero:r.n});
-      }
-    });
-  }
-  var capa=document.createElement('div'); capa.className='cv-capa'; capa.setAttribute('aria-hidden','true');
-  capa.innerHTML = h
-    ? '<span class="az">Cualquier video</span><span class="az">es una</span><span class="rj">película</span>'
-    : '<span class="az">Cualquier</span><span class="az">video</span><span class="az">es una</span><span class="rj">película</span>';
-  el.appendChild(capa);
-  var pie=document.createElement('div'); pie.className='cv-pie';
-  var num=document.createElement('span'); num.className='cv-num'; num.textContent = conVideo ? 'Película N° '+r.n : 'Próximamente';
-  var dir=document.createElement('p'); dir.textContent='Dirigido por '+r.d;
-  pie.appendChild(num); pie.appendChild(dir); el.appendChild(pie);
-  return el;
-}
-archivoCargar(false);
-
-// ══════════════════════════════════════════════
-// DECLARA TU PELÍCULA — arma el link /pelicula a partir de un video de YouTube o Vimeo
-// ══════════════════════════════════════════════
-(function(){
-  var form=document.getElementById('dcForm'); if(!form) return;
-  var link=document.getElementById('dcLink'), nom=document.getElementById('dcNombre'), msg=document.getElementById('dcMsg'),
-      formaBox=document.getElementById('dcForma'), lista=document.getElementById('dcLista');
-  function leer(u){
-    u=(u||'').trim(); if(!u) return null;
-    if(!/^https?:\/\//i.test(u)) u='https://'+u;
-    var url; try{ url=new URL(u); }catch(e){ return null; }
-    var host=url.hostname.replace(/^(www\.|m\.|music\.)/,''), partes=url.pathname.split('/').filter(Boolean), id;
-    if(host==='youtu.be') id=partes[0];
-    else if(/(^|\.)youtube(-nocookie)?\.com$/.test(host)){
-      if(partes[0]==='watch') id=url.searchParams.get('v');
-      else if(['shorts','embed','live','v'].indexOf(partes[0])!==-1) id=partes[1];
-      if(id && /^[A-Za-z0-9_-]{11}$/.test(id)) return {yt:id, vertical: partes[0]==='shorts'};
-      return null;
-    }
-    if(id && /^[A-Za-z0-9_-]{11}$/.test(id)) return {yt:id, vertical:false};
-    if(host==='vimeo.com'||host==='player.vimeo.com'){
-      var nums=partes.filter(function(x){ return /^\d{6,12}$/.test(x); });
-      if(!nums.length) return null;
-      var i=partes.indexOf(nums[0]), h=url.searchParams.get('h') || (partes[i+1] && /^[A-Za-z0-9]{6,20}$/.test(partes[i+1]) ? partes[i+1] : '');
-      return {vm:nums[0], h:h};
-    }
-    return null;
-  }
-  link.addEventListener('input', function(){
-    var v=leer(link.value); msg.textContent='';
-    // en YouTube no puedo saber la orientación si no es un Short: se la pregunto
-    formaBox.hidden = !(v && v.yt);
-    if(v && v.yt) formaBox.querySelector('input[value="'+(v.vertical?'v':'h')+'"]').checked=true;
-  });
-  var btn=form.querySelector('button[type=submit]');
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var v=leer(link.value), n=nom.value.trim().replace(/\s+/g,' ').slice(0,40);
-    var correo=(document.getElementById('dcCorreo').value||'').trim();
-    if(correo && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)){ msg.textContent='Revisa tu correo, o déjalo en blanco.'; document.getElementById('dcCorreo').focus(); return; }
-    if(!v){ msg.textContent='Necesito un link de YouTube o Vimeo.'; link.focus(); return; }
-    if(!n){ msg.textContent='Toda película tiene director. Escribe tu nombre.'; nom.focus(); return; }
-    var forma = v.yt ? ((formaBox.querySelector('input:checked')||{}).value==='v'?'v':'h') : 'v';
-    btn.disabled=true; msg.style.color='var(--azul)'; msg.textContent='Declarando tu película…';
-    // guarda la película en el archivo (planilla) y recibe su número; si falla, igual entrega el link
-    archivoGuardar({plataforma: v.yt?'yt':'vm', id: v.yt||v.vm, h: v.h||'', f: forma, d: n, e: correo}).then(function(num){
-      btn.disabled=false; msg.textContent=''; msg.style.color='';
-      var q=new URLSearchParams();
-      if(v.yt){ q.set('yt',v.yt); q.set('f',forma); } else { q.set('vm',v.vm); if(v.h) q.set('h',v.h); }
-      q.set('d',n); if(num) q.set('n',num);
-      var url=urlPelicula(q);
-      document.getElementById('dcTitulo').textContent = num ? 'Tu película N° '+num+' está lista' : 'Tu película está lista';
-      document.getElementById('dcUrl').textContent=url.replace(/^https?:\/\//,'');
-      document.getElementById('dcVer').href=url;
-      document.getElementById('dcWsp').href='https://wa.me/?text='+encodeURIComponent('Mi video es una película. '+url);
-      var copiar=document.getElementById('dcCopiar');
-      copiar.onclick=function(){ if(navigator.clipboard) navigator.clipboard.writeText(url).then(function(){ copiar.textContent='Copiado'; setTimeout(function(){ copiar.textContent='Copiar link'; },2000); }); track('declara_compartir',{via:'copiar'}); };
-      document.getElementById('dcWsp').onclick=function(){ track('declara_compartir',{via:'whatsapp'}); };
-      document.getElementById('dcVer').onclick=function(){ track('declara_ver',{}); };
-      form.hidden=true; lista.hidden=false;
-      track('declara_pelicula',{plataforma: v.yt?'youtube':'vimeo', numero: num||0, con_correo: correo?1:0});
-      if(correo) track('lead_correo',{origen:'declara'});
-      if(num) archivoCargar(true);
-    });
-  });
-  document.getElementById('dcNueva').addEventListener('click', function(){ form.reset(); formaBox.hidden=true; lista.hidden=true; form.hidden=false; link.focus(); });
-})();
 
 // ══════════════════════════════════════════════
 // JUEGO DEL MALETÍN
@@ -2077,69 +1998,121 @@ archivoCargar(false);
 // Al ganar se entrega un código para escribir a soyunapelicula@; el link de la película NUNCA va en la página.
 // ══════════════════════════════════════════════
 (function(){
-  var PROB = 1/100;          // probabilidad de abrirlo en cada intento · OJO: si la cambias, actualiza el texto "Pronóstico: 1 de cada 100" en la sección del maletín
-  var POR_DIA = 3;           // intentos diarios
+  // El sorteo ocurre en el Apps Script (archivo-peliculas.gs): 1 de cada 100, 3 intentos diarios, máximo 3 ganadores por día.
+  var POR_DIA = 3;
   var ERRORES = ['MI DIRECCIÓN ES ERRÁTICA','MI ACTUACIÓN ES MALA','ESTOY HECHA CON NADA','NO TENGO TRES ACTOS',
     'ROMPO LA CUARTA PARED','NO TENGO HÉROE NI VIAJE','ESCUPO A LA CÁMARA','ME RÍO DE TI',
     'QUERRÁS ADELANTARME','MIRARÁS CUÁNTO ME FALTA','SIN SONIDISTA','NO ME DEJÉ EDITAR',
     'INTENTA, INTENTA, INTENTA','DENTRO DEL PÍXEL HAY ALGO','EL MUDO NO HABLA','EL MALETÍN NO SE DEJA',
     'CASI','LA CLAVE CAMBIÓ','NO ERA ESA','SIGO AQUÍ'];
-  var MAIL = 'soyunapelicula@los400errores.com';
   var box=document.getElementById('malBox'), dialsEl=document.getElementById('malDials'),
       btn=document.getElementById('malTry'), left=document.getElementById('malLeft'),
       out=document.getElementById('malOut'), buy=document.getElementById('malBuy'), share=document.getElementById('malShare');
   if(!box) return;
-  var hoy=new Date().toISOString().slice(0,10), st={d:hoy,used:0,bonus:0,code:null};
-  try{ var g=JSON.parse(localStorage.getItem('maletin400')||'null'); if(g){ st=g; if(st.d!==hoy){ st={d:hoy,used:0,bonus:0,code:st.code||null}; } } }catch(e){}
+  function nav(){ var k='l400_nav'; try{ var v=localStorage.getItem(k); if(v) return v; v=Math.random().toString(36).slice(2)+Date.now().toString(36); localStorage.setItem(k,v); return v; }catch(_){ return 'tmp'+Math.random().toString(36).slice(2); } }
+  var DISP=nav();
+  var hoy=new Date().toISOString().slice(0,10), st={d:hoy,used:0,bonus:0,code:null,entregado:false};
+  try{ var g=JSON.parse(localStorage.getItem('maletin400')||'null'); if(g){ st=g; if(st.d!==hoy){ st={d:hoy,used:0,bonus:0,code:st.code||null,entregado:!!st.entregado}; } } }catch(e){}
   function save(){ try{ localStorage.setItem('maletin400',JSON.stringify(st)); }catch(e){} }
   var vals=[0,0,0];
   vals.forEach(function(v,i){
     var d=document.createElement('div'); d.className='dial';
-    d.innerHTML='<button type="button" aria-label="Subir">▲</button><span class="dial-n">0</span><button type="button" aria-label="Bajar">▼</button>';
+    d.innerHTML='<button type="button" aria-label="Subir">&#9650;&#xFE0E;</button><span class="dial-n">0</span><button type="button" aria-label="Bajar">&#9660;&#xFE0E;</button>';
     var n=d.querySelector('.dial-n'), b=d.querySelectorAll('button');
     b[0].onclick=function(){ vals[i]=(vals[i]+1)%10; n.textContent=vals[i]; };
     b[1].onclick=function(){ vals[i]=(vals[i]+9)%10; n.textContent=vals[i]; };
     dialsEl.appendChild(d);
   });
   function quedan(){ return POR_DIA+st.bonus-st.used; }
+  function sinIntentos(){
+    out.innerHTML='<p class="mal-err" style="color:var(--blanco)">Sigue intentando, intentando, intentando…<small>¡Mañana 3 intentos más!</small></p>';
+    buy.hidden=false;
+  }
   function pintar(){
     if(st.code){ ganaste(false); return; }
     var q=quedan(); btn.disabled=q<=0;
-    left.textContent = q>0 ? (q===1 ? 'Te queda 1 intento hoy' : 'Te quedan '+q+' intentos hoy') : 'Se acabaron tus intentos de hoy';
-    if(q<=0) buy.hidden=false;
+    left.textContent = q>0 ? (q===1 ? 'Te queda 1 intento hoy' : 'Te quedan '+q+' intentos hoy') : '';
+    if(q<=0) sinIntentos();
     share.style.display = st.bonus>0 ? 'none' : '';
   }
+  // ── Imagen para historias de Instagram (1080×1920)
+  function imagenHistoria(){
+    return (document.fonts && document.fonts.load ? document.fonts.load('120px "Bebas Neue"') : Promise.resolve()).then(function(){
+      var c=document.createElement('canvas'); c.width=1080; c.height=1920; var x=c.getContext('2d');
+      x.fillStyle='#000'; x.fillRect(0,0,1080,1920);
+      var cols=['#F5F0E8','#FFEC00','#00C8FF','#00FF41','#C93F63','#FF0033','#2B2DFF'];
+      for(var i=0;i<7;i++){ x.fillStyle=cols[i]; x.fillRect(i*1080/7,0,1080/7+1,28); x.fillRect(i*1080/7,1892,1080/7+1,28); }
+      x.textAlign='left'; x.fillStyle='#E8A23A'; x.font='44px "Share Tech Mono", monospace'; x.fillText('LOS 400 ERRORES', 90, 360);
+      x.font='230px "Bebas Neue", sans-serif'; x.fillStyle='#F5F0E8'; x.fillText('ABRÍ', 84, 640, 912); x.fillText('EL', 84, 860, 912); x.fillStyle='#E8A23A'; x.fillText('MALETÍN', 84, 1080, 912);
+      x.font='110px "Bebas Neue", sans-serif'; x.fillStyle='#FFEC00'; x.fillText('¡ENCONTRÉ UNA PELÍCULA!', 90, 1250, 900);
+      x.font='48px "Share Tech Mono", monospace'; x.fillStyle='#F5F0E8'; x.fillText('¿La buscas tú?', 90, 1440, 900);
+      x.fillStyle='#FFEC00'; x.fillRect(90,1560,900,130); x.fillStyle='#000'; x.font='72px "Bebas Neue", sans-serif'; x.fillText('INTÉNTALO: LOS400ERRORES.COM', 120, 1650, 840);
+      return new Promise(function(r){ c.toBlob(r,'image/png'); });
+    });
+  }
+  function compartirHistoria(){
+    track('maletin_story',{});
+    imagenHistoria().then(function(blob){
+      var file=new File([blob],'abri-el-maletin.png',{type:'image/png'});
+      if(navigator.canShare && navigator.canShare({files:[file]})){
+        navigator.share({files:[file], text:'Abrí el maletín de LOS 400 ERRORES. ¡Encontré una película! ¿La buscas tú? los400errores.com'}).catch(function(){});
+      } else {
+        var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='abri-el-maletin.png'; document.body.appendChild(a); a.click(); a.remove();
+      }
+    });
+  }
   function ganaste(nuevo){
-    btn.disabled=true; left.textContent='';
-    var asunto=encodeURIComponent('Abrí el maletín: '+st.code);
-    out.innerHTML='<p class="mal-win">Abriste el maletín.<br>Adentro había una película.</p>'+
-      '<span class="mal-code">'+st.code+'</span>'+
-      '<p class="mal-err" style="color:var(--blanco)"><small>Escríbeme con este código y te mando mis 77 minutos. Guarda una captura.</small></p>'+
-      '<div class="mal-actions"><a class="mini-cta-btn" style="font-size:1.2rem;padding:.65rem 1.6rem;" href="mailto:'+MAIL+'?subject='+asunto+'">Reclamar mi película</a></div>';
-    buy.hidden=true;
+    btn.disabled=true; left.textContent=''; buy.hidden=true;
+    var wsp='https://wa.me/?text='+encodeURIComponent('Abrí el maletín de LOS 400 ERRORES. ¡Encontré una película! ¿La buscas tú? '+location.origin+'/#maletin');
+    var premio = st.entregado
+      ? '<p class="mal-err" style="color:var(--verde)">Tu llave de 48 horas ya va camino a tu correo.<small>Revisa también la carpeta de spam.</small></p>'
+      : '<form class="mal-premio" id="malPremio"><label class="mal-err" style="display:block;color:var(--blanco)"><small style="margin-top:0">¿A qué correo te mando tu llave?</small></label>'
+        +'<input type="email" id="malCorreo" required placeholder="tu@correo" autocomplete="email">'
+        +'<button type="submit" class="mini-cta-btn" style="font-size:1.15rem;padding:.6rem 1.4rem;">Recibir mi llave</button><p class="mal-msg" id="malMsg"></p></form>';
+    out.innerHTML='<p class="mal-win">Abriste el maletín.<br>Adentro hay una película.</p>'
+      +'<p class="mal-err" style="color:var(--blanco)"><small>Ganaste una función: 48 horas conmigo.</small></p>'
+      + premio
+      +'<div class="mal-actions"><button type="button" class="mal-share" id="malStory">Compartir en historias</button><a class="mal-share" href="'+wsp+'" target="_blank" rel="noopener">WhatsApp</a></div>';
+    document.getElementById('malStory').addEventListener('click',compartirHistoria);
+    var f=document.getElementById('malPremio');
+    if(f) f.addEventListener('submit',function(e){
+      e.preventDefault(); var m=document.getElementById('malMsg'), c=document.getElementById('malCorreo').value.trim();
+      m.textContent='Enviando…';
+      fetch(ARCHIVO_URL,{method:'POST',body:new URLSearchParams({accion:'maletin_premio',codigo:st.code,correo:c})})
+        .then(function(r){ return r.json(); }).then(function(r){
+          if(r.ok || r.error==='usado'){ st.entregado=true; save(); ganaste(false); track('maletin_premio',{}); }
+          else m.textContent = r.error==='correo' ? 'Revisa el correo.' : 'No pude enviarla. Escríbeme a soyunapelicula@los400errores.com con el código '+st.code+'.';
+        }).catch(function(){ m.textContent='Sin conexión. Intenta de nuevo.'; });
+    });
     if(nuevo) track('maletin_win',{code:st.code});
   }
   btn.addEventListener('click',function(){
-    if(quedan()<=0 || st.code) return;
-    st.used++;
+    if(quedan()<=0 || st.code || btn.dataset.ocupado) return;
+    btn.dataset.ocupado='1'; btn.textContent='Probando…';
     var clave=vals.join('');
-    track('maletin_try',{intento:st.used});
-    if(Math.random()<PROB){
-      st.code='MALETIN-'+clave+'-'+Date.now().toString(36).slice(-4).toUpperCase();
-      save(); ganaste(true); return;
-    }
-    save();
-    var n=1+Math.floor(Math.random()*400), e=ERRORES[Math.floor(Math.random()*ERRORES.length)];
-    out.innerHTML='<p class="mal-err">Error '+n+': '+e+'.<small>La clave '+clave+' no abre el maletín.</small></p>';
-    box.classList.remove('mal-shake'); void box.offsetWidth; box.classList.add('mal-shake');
-    if(quedan()<=0) track('maletin_out',{});
-    pintar();
+    fetch(ARCHIVO_URL,{method:'POST',body:new URLSearchParams({accion:'maletin',disp:DISP,clave:clave})})
+      .then(function(r){ return r.json(); })
+      .then(function(r){
+        st.used++;
+        track('maletin_try',{intento:st.used});
+        if(r && r.gano && r.codigo){ st.code=r.codigo; save(); ganaste(true); return; }
+        if(r && typeof r.quedan==='number'){ st.used=Math.max(st.used, POR_DIA+st.bonus-r.quedan); }
+        save();
+        var n=1+Math.floor(Math.random()*400), e=ERRORES[Math.floor(Math.random()*ERRORES.length)];
+        out.innerHTML='<p class="mal-err">Error '+n+': '+e+'.<small>La clave '+clave+' no abre el maletín.</small></p>';
+        box.classList.remove('mal-shake'); void box.offsetWidth; box.classList.add('mal-shake');
+        if(quedan()<=0){ track('maletin_out',{}); setTimeout(sinIntentos,1600); }
+        pintar();
+      })
+      .catch(function(){ out.innerHTML='<p class="mal-err">Error de conexión.<small>El maletín no respondió. Intenta de nuevo.</small></p>'; })
+      .then(function(){ delete btn.dataset.ocupado; btn.textContent='Probar clave'; });
   });
-  var txt='Intenta abrir el maletín de LOS 400 ERRORES y mírala gratis: '+location.href.split('#')[0]+'#maletin';
+  var txt='Intenta abrir el maletín de LOS 400 ERRORES y gana una función de 48 horas: '+location.origin+'/#maletin';
   share.href='https://wa.me/?text='+encodeURIComponent(txt);
   share.addEventListener('click',function(){
     if(st.bonus>0) return;
     st.bonus=1; save(); track('maletin_share',{});
+    fetch(ARCHIVO_URL,{method:'POST',body:new URLSearchParams({accion:'maletin_bonus',disp:DISP})}).catch(function(){});
     setTimeout(function(){ out.innerHTML='<p class="mal-err" style="color:var(--verde)">Ganaste otro intento.<small>Gracias por llevarme a otro bolsillo.</small></p>'; buy.hidden=true; pintar(); },300);
   });
   document.querySelectorAll('[data-game]').forEach(function(a){ a.addEventListener('click',function(){ track('maletin_open',{desde:a.dataset.game}); }); });
@@ -2246,6 +2219,8 @@ document.addEventListener('DOMContentLoaded', function(){
   const cast = document.getElementById('casting');
   if (cast) obs.observe(cast);
   document.querySelectorAll('[data-cta]').forEach(el => { if (!floatCta.contains(el)) obs.observe(el); });
+  // al llegar al pie (pestañas y redes) se esconde para no taparlas
+  document.querySelectorAll('footer, .pie4, .puertas.abajo').forEach(el => obs.observe(el));
 });
 
 // ══════════════════════════════════════════════
@@ -2316,7 +2291,7 @@ document.addEventListener('DOMContentLoaded', function(){
       cOut.hidden = false;
       track('casting_postulo', {respuesta: getR() || 'ninguna'});
       setTimeout(function(){
-        var c = document.getElementById('cta');
+        var c = document.getElementById('muestra') || document.getElementById('cta');
         if(c) c.scrollIntoView({behavior:'smooth'});
       }, 1800);
     });
@@ -2458,13 +2433,14 @@ document.addEventListener('DOMContentLoaded', function(){
   if (!form) return;
   form.addEventListener('submit', function(e){
     e.preventDefault();
-    var data = new FormData(form);
-    fetch(form.action, { method:'POST', body:data, headers:{'Accept':'application/json'} })
+    var data = new URLSearchParams({accion:'cine', definicion:form.definicion.value.trim(), nombre:form.nombre.value.trim(), pais:form.pais.value.trim(), origen:'landing'});
+    fetch(ARCHIVO_URL, { method:'POST', body:data })
       .then(function(r){ return r.json(); })
       .then(function(d){
         if (d.ok) {
+          try{ track('cine_definicion_enviada',{origen:'landing'}); }catch(_){}
           form.reset();
-          if(msg){ msg.textContent = 'Recibida.'; msg.style.opacity='1'; setTimeout(function(){ msg.style.opacity='0'; }, 4000); }
+          if(msg){ msg.innerHTML = 'Recibida. <a href="cine" style="color:#2B2DFF">Ver el archivo →</a>'; msg.style.opacity='1'; setTimeout(function(){ msg.style.opacity='0'; }, 4000); }
         }
       })
       .catch(function(){});

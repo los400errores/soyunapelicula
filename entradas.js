@@ -6,7 +6,7 @@
  * ══════════════════════════════════════════════ */
 (function () {
   var ENTRADAS = [
-    { tipo: 'funcion', nombre: 'Una función',      dura: '2 horas',       precio: 2990, link: 'https://mpago.la/2cPVAzT' },
+    { tipo: 'funcion', nombre: 'Una función',      dura: '2 horas',       precio: 2990, link: 'https://mpago.la/2cPVAzT', nota: 'Precio de estreno' },
     { tipo: '48h',     nombre: '48 horas conmigo', dura: '2 días',        precio: 4990, link: 'https://mpago.la/1c8t72o', destacada: true },
     { tipo: 'siempre', nombre: 'Quedarme contigo', dura: 'Para siempre',  precio: 7990, link: 'https://mpago.la/1xoEBnX' }
   ];
@@ -26,6 +26,7 @@
     '.en-nombre{font-family:"Bebas Neue",sans-serif;font-size:clamp(1.6rem,2.6vw,2.1rem);line-height:1;letter-spacing:.02em}' +
     '.en-dura{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;opacity:.65}' +
     '.en-precio{font-family:"Bebas Neue",sans-serif;font-size:clamp(2.6rem,4.6vw,3.4rem);line-height:1;color:#FFEC00;margin:.4rem 0 .6rem}' +
+    '.en-nota{display:block;font-family:"Share Tech Mono",monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:#C93F63;margin-top:.35rem}' +
     '.en-btn{display:block;text-align:center;font-family:"Bebas Neue",sans-serif;font-size:1.25rem;letter-spacing:.08em;text-decoration:none;background:#F5F0E8;color:#000;padding:.65rem 1rem;margin-top:auto}' +
     '.en-op.dest .en-btn{background:#FFEC00;box-shadow:5px 5px 0 #C93F63}' +
     '.en-btn:hover{background:#00FF41}' +
@@ -50,7 +51,7 @@
           (e.destacada ? '<span class="en-sello">La recomendada</span>' : '') +
           '<span class="en-nombre">' + e.nombre + '</span>' +
           '<span class="en-dura">' + e.dura + '</span>' +
-          '<span class="en-precio">' + precio(e.precio) + '</span>' +
+          '<span class="en-precio">' + precio(e.precio) + (e.nota ? '<small class="en-nota">' + e.nota + '</small>' : '') + '</span>' +
           '<a class="en-btn" href="' + e.link + '" target="_blank" rel="noopener" data-entrada="' + e.tipo + '" data-valor="' + e.precio + '">&#9654;&#xFE0E; Pagar</a>' +
           '</div>';
       }).join('') + '</div>' +

@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Sala de montaje — LOS 400 ERRORES</title>
+<meta name="description" content="Versión 77. Antes fui 79. ¿Seré 75? Propuestas de corte, focus group y decisiones de montaje de Los 400 errores."/>
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=2"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2"/>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5SHN6D3S');</script>
+<!-- End Google Tag Manager -->
+<!-- Meta Pixel Code -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', '642892116116586'); fbq('track', 'PageView');</script>
+<!-- End Meta Pixel Code -->
+<meta property="og:title" content="Sala de montaje — LOS 400 ERRORES"/>
+<meta property="og:description" content="Versión 77. Antes fui 79. ¿Seré 75? Propuestas de corte, focus group y decisiones de montaje de Los 400 errores."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://www.los400errores.com/montaje"/>
+<meta property="og:image" content="https://www.los400errores.com/og.jpg"/>
+<meta property="og:locale" content="es_CL"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Jost:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --negro:#000000; --amarillo:#FFEC00; --frambuesa:#C93F63; --verde:#00FF41;
+  --azul:#2B2DFF; --cyan:#00C8FF; --blanco:#F5F0E8; --rojo:#FF0033;
+  --display:'Bebas Neue', sans-serif; --mono:'Share Tech Mono', monospace;
+  --serif:Georgia, 'Times New Roman', serif;
+}
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { background:var(--negro); color:var(--blanco); font-family:var(--mono); overflow-x:hidden; }
+a { color:inherit; }
+.eyebrow { font-family:var(--mono); font-size:.72rem; letter-spacing:.28em; text-transform:uppercase; }
+.wrap { max-width:1100px; margin:0 auto; padding:0 clamp(1.2rem,5vw,3rem); }
+.btn-compra {
+  display:inline-block; font-family:var(--display); font-size:clamp(1.2rem,2.6vw,1.6rem);
+  letter-spacing:.06em; text-transform:uppercase; text-decoration:none;
+  background:var(--amarillo); color:var(--negro); padding:.8rem 1.9rem;
+  box-shadow:6px 6px 0 var(--frambuesa); transition:transform .15s, box-shadow .15s;
+}
+.btn-compra:hover { transform:translate(-2px,-2px); box-shadow:8px 8px 0 var(--verde); }
+.garantia { margin-top:1.1rem; font-family:var(--mono); font-size:.72rem; letter-spacing:.12em; color:var(--amarillo); }
+.volver { display:inline-block; margin-top:2.2rem; font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; opacity:.6; text-decoration:none; }
+.volver:hover { opacity:1; }
+.cierre { background:var(--negro); color:var(--blanco); padding:clamp(2.2rem,4.5vw,3.2rem) 0 clamp(4rem,10vw,7rem); }
+.cierre h2 { font-family:var(--display); font-weight:400; font-size:clamp(2.4rem,6vw,5.4rem); line-height:.9; text-transform:uppercase; margin:.8rem 0 2rem; }
+/* video liviano */
+.video-shell { width:100%; aspect-ratio:16/9; background:#050505; border:1px solid #1a1a1a; position:relative; overflow:hidden; }
+.yt { position:relative; width:100%; height:100%; cursor:pointer; background:#050505 center/cover no-repeat; }
+.yt::before { content:''; position:absolute; inset:0; background:rgba(0,0,0,.35); transition:background .2s; }
+.yt:hover::before { background:rgba(0,0,0,.15); }
+.yt-play { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) skewX(-4deg); width:84px; height:84px;
+  border:3px solid var(--amarillo); background:rgba(0,0,0,.55); display:flex; align-items:center; justify-content:center;
+  font-size:1.8rem; color:var(--amarillo); }
+.yt:hover .yt-play { border-color:var(--verde); color:var(--verde); }
+.yt-pronto { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-family:var(--display); font-size:clamp(1.6rem,4vw,3rem); color:var(--verde); letter-spacing:.05em; }
+.yt iframe { position:absolute; inset:0; width:100%; height:100%; border:none; }
+/* footer */
+footer { padding:1.8rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; background:var(--negro); }
+.foot-logo { font-family:var(--display); font-size:1.1rem; letter-spacing:.08em; opacity:.45; }
+.foot-links { display:flex; gap:1.8rem; list-style:none; flex-wrap:wrap; }
+.foot-links a { font-size:.66rem; letter-spacing:.28em; text-transform:uppercase; text-decoration:none; opacity:.7; }
+.foot-links a:hover { opacity:1; color:var(--cyan); }
+
+
+/* Pestañas al pie, medio escondidas */
+
+
+
+
+
+/* ══════════════════════════════ PESTAÑAS (estilo navegador) */
+
+
+
+
+
+
+
+
+
+
+
+
+.musica { padding:clamp(3.2rem,8vw,5.5rem) 0 0; }
+.musica .eyebrow { color:var(--verde); }
+.musica h1 { font-family:var(--display); font-weight:400; font-size:clamp(4rem,14vw,10rem); line-height:.84; text-transform:uppercase; margin:1rem 0 1.6rem; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* reproductor de pistas, sin salir de la página */
+
+
+
+
+
+
+
+
+
+
+
+
+
+[hidden] { display:none !important; }
+/* ══════════════ SALA DE MONTAJE */
+.montaje { padding:clamp(3.2rem,8vw,5.5rem) 0 0; }
+.montaje .eyebrow { color:var(--frambuesa); }
+.montaje h1 { font-family:var(--display); font-weight:400; font-size:clamp(4.5rem,15vw,11rem); line-height:.84; text-transform:uppercase; margin:1rem 0 .6rem; }
+.m-sub { font-family:var(--display); font-size:clamp(1.8rem,4.5vw,3.4rem); letter-spacing:.02em; line-height:1; }
+.m-sub em { font-style:normal; color:var(--amarillo); }
+.m-bloque { margin-top:clamp(3rem,7vw,4.6rem); }
+.m-tit { font-size:.74rem; letter-spacing:.3em; text-transform:uppercase; color:var(--cyan); border-bottom:1px solid #222; padding-bottom:.7rem; margin-bottom:1.3rem; display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+.m-tit span { color:var(--blanco); opacity:.5; }
+.m-lista { list-style:none; font-size:clamp(.86rem,1.4vw,1rem); line-height:1.6; }
+.m-lista li { padding:.45rem 0; border-bottom:1px solid #151515; }
+.m-lista li::before { content:'— '; color:var(--frambuesa); }
+.m-datos { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:#1a1a1a; border:1px solid #1a1a1a; }
+.m-dato { background:#000; padding:clamp(1.1rem,2.6vw,1.8rem); }
+.m-dato b { display:block; font-family:var(--display); font-weight:400; font-size:clamp(2.6rem,6vw,4.4rem); line-height:1; }
+.m-dato span { display:block; margin-top:.5rem; font-size:.66rem; letter-spacing:.2em; text-transform:uppercase; opacity:.75; }
+
+
+.m-tira { display:flex; height:clamp(26px,4vw,38px); background:#0a0a0a; border:1px solid #1c1c1c; }
+.m-tira i { flex:1; display:block; }
+.m-eje { grid-column:2; display:flex; justify-content:space-between; font-size:.62rem; letter-spacing:.1em; opacity:.55; }
+.m-vacio { font-size:.8rem; opacity:.55; letter-spacing:.06em; }
+
+
+
+
+
+
+.m-mas { margin-top:1rem; background:none; border:1px solid #333; color:var(--blanco); font-family:var(--mono); font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; padding:.6rem 1rem; cursor:pointer; }
+.m-proponer { margin-top:1.6rem; border:1px solid #222; padding:clamp(1.2rem,3vw,2rem); }
+.m-proponer h3 { font-family:var(--display); font-weight:400; font-size:clamp(1.8rem,4vw,2.6rem); line-height:1; margin-bottom:1rem; }
+.m-form { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; }
+.m-form label { display:flex; flex-direction:column; gap:.35rem; font-size:.64rem; letter-spacing:.2em; text-transform:uppercase; opacity:.9; }
+.m-form label.ancho { grid-column:1 / -1; }
+.m-form input, .m-form textarea { font-family:var(--mono); font-size:.95rem; background:#0d0d0d; color:var(--blanco); border:1px solid #333; padding:.65rem .75rem; outline:none; }
+.m-form input:focus, .m-form textarea:focus { border-color:var(--amarillo); }
+.m-form textarea { min-height:6rem; resize:vertical; }
+.m-form .btn-compra { grid-column:1 / -1; justify-self:start; border:none; cursor:pointer; }
+.m-msg { margin-top:.9rem; font-size:.8rem; letter-spacing:.06em; color:var(--verde); min-height:1.2em; }
+.m-frags { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+.m-frag { border:1px dashed #333; padding:1rem; display:flex; flex-direction:column; gap:.7rem; }
+.m-frag .video-shell { aspect-ratio:16/9; }
+.m-frag .ph { aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; background:#070707; font-size:.66rem; letter-spacing:.24em; text-transform:uppercase; opacity:.5; }
+.m-frag h4 { font-family:var(--display); font-weight:400; font-size:1.5rem; letter-spacing:.04em; line-height:1; }
+.m-frag .t { font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; opacity:.6; }
+.m-frag button { align-self:flex-start; background:none; border:1px solid var(--verde); color:var(--verde); font-family:var(--mono); font-size:.68rem; letter-spacing:.2em; text-transform:uppercase; padding:.5rem .8rem; cursor:pointer; }
+.m-frag button:disabled { border-color:#333; color:#666; cursor:default; }
+@media(max-width:760px){ .m-datos { grid-template-columns:1fr; } .m-frags { grid-template-columns:repeat(2,1fr); gap:.6rem; } .m-frag { padding:.6rem; } .m-frag h4 { font-size:1.15rem; } .m-form { grid-template-columns:1fr; }    .m-eje { grid-column:1; } }
+
+/* ══════════════ PIE ÚNICO: pestañas de colores + enlaces */
+.pie4 { background:#000; padding:0 clamp(.8rem,3vw,2.4rem) 1.2rem; border-top:3px solid #1f1f1f; }
+.pie4-puertas { display:grid; grid-template-columns:repeat(4,1fr); gap:.4rem; }
+.pie4-p { display:flex; flex-direction:column; gap:.3rem; padding:.75rem 1.05rem .8rem; border-radius:0 0 10px 10px; text-decoration:none; text-align:left; border:none; cursor:pointer; font:inherit; transition:filter .15s; }
+.pie4-p:hover, .pie4-p:focus-visible { filter:brightness(1.08); outline:none; }
+.pie4-p b { font-family:'Bebas Neue',sans-serif; font-weight:400; font-size:clamp(1.05rem,1.45vw,1.35rem); letter-spacing:.03em; line-height:1; text-transform:uppercase; }
+.pie4-p span { font-family:'Share Tech Mono',monospace; font-size:.58rem; letter-spacing:.14em; text-transform:uppercase; }
+.pie4-p[aria-current="page"] { box-shadow:inset 0 -4px 0 rgba(0,0,0,.35); }
+.pie4-col { background:#fff; } .pie4-col .b1 { color:#2B2DFF; white-space:nowrap; } .pie4-col .b2 { color:#FF0033; } .pie4-col span { color:#000; opacity:.6; }
+.pie4-cine { background:#2B2DFF; } .pie4-cine b, .pie4-cine span { color:#FFEC00; }
+.pie4-mal { background:#E8A23A; } .pie4-mal b, .pie4-mal span { color:#000; }
+.pie4-mon { background:#00FF41; } .pie4-mon b, .pie4-mon span { color:#000; }
+.pie4-p span.b1, .pie4-p span.b2 { font-family:inherit; font-size:inherit; letter-spacing:inherit; opacity:1; text-transform:inherit; }
+.pie4-links { display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem 1.6rem; margin-top:1.1rem; font-family:'Share Tech Mono',monospace; font-size:.68rem; letter-spacing:.22em; text-transform:uppercase; }
+.pie4-links a { color:#F5F0E8; opacity:.6; text-decoration:none; }
+.pie4-links a:hover, .pie4-links a[aria-current="page"] { opacity:1; color:#FFEC00; }
+@media(max-width:760px){ .pie4-puertas { grid-template-columns:1fr 1fr; gap:.3rem; } .pie4-p { padding:.65rem .8rem .7rem; } .pie4-p b { font-size:1.05rem; } }
+
+/* ══════════════ SALA DE MONTAJE · verde neón y negro (color de su pestaña) */
+.montaje { background:#00FF41; color:#000; padding-bottom:clamp(3rem,7vw,5rem); }
+.montaje .eyebrow { color:#000; opacity:.6; }
+.m-sub em { color:#000; background:#F5F0E8; padding:0 .15em; }
+
+
+.m-cta { display:inline-block; margin-top:1.6rem; font-family:var(--display); font-size:clamp(1.3rem,2.8vw,1.8rem); letter-spacing:.06em; text-transform:uppercase; text-decoration:none; background:#000; color:#00FF41; padding:.75rem 1.8rem; box-shadow:6px 6px 0 #F5F0E8; }
+.m-cta:hover { transform:translate(-2px,-2px); box-shadow:8px 8px 0 #F5F0E8; }
+.m-tit { color:#000; border-bottom-color:rgba(0,0,0,.25); }
+.m-tit span { color:#000; opacity:.55; }
+.m-lista li { border-bottom-color:rgba(0,0,0,.12); }
+.m-lista li::before { color:#000; opacity:.5; }
+.m-datos { background:rgba(0,0,0,.25); border-color:rgba(0,0,0,.25); }
+.m-dato { background:#00FF41; }
+.m-dato b { color:#000; }
+.m-dato:nth-child(3) b { color:#F5F0E8; -webkit-text-stroke:1px #000; }
+
+
+ 
+
+
+.m-tira { background:rgba(0,0,0,.08); border-color:rgba(0,0,0,.2); }
+.m-eje { color:#000; opacity:.6; }
+
+
+
+
+.m-vacio { color:#000; }
+.m-vacio-grande { background:#00FF41; padding:1.4rem 1.2rem; font-family:var(--display); font-size:clamp(1.8rem,4vw,2.8rem); line-height:.95; text-transform:uppercase; opacity:1 !important; letter-spacing:.02em; }
+.m-vacio-grande span { color:#F5F0E8; -webkit-text-stroke:1px #000; }
+.m-mas { color:#000; border-color:#000; }
+.m-proponer { border-color:rgba(0,0,0,.3); }
+.m-form input, .m-form textarea { background:#F5F0E8; color:#000; border-color:#000; }
+.m-form input:focus, .m-form textarea:focus { border-color:#000; box-shadow:0 0 0 2px #000; }
+.m-form .btn-compra, .m-proponer .btn-compra { background:#000; color:#00FF41; box-shadow:5px 5px 0 #F5F0E8; }
+.m-msg { color:#000 !important; }
+
+.m-frag-vacio { grid-column:1 / -1; border:2px dashed #000; padding:clamp(1.4rem,4vw,2.2rem); display:flex; flex-direction:column; gap:.5rem; }
+.m-frag-vacio b { font-family:var(--display); font-weight:400; font-size:clamp(1.8rem,4vw,2.8rem); line-height:1; text-transform:uppercase; }
+.m-frag-vacio span { font-size:.8rem; letter-spacing:.08em; opacity:.75; }
+.m-frag { border-color:#000; }
+.m-frag button { border-color:#000; color:#000; }
+.cierre.verde { background:#00FF41; color:#000; border-top:2px solid #000; }
+.cierre.verde .eyebrow { color:#000; opacity:.6; }
+.cierre.verde .btn-compra { background:#000; color:#00FF41; box-shadow:6px 6px 0 #F5F0E8; }
+.cierre.verde .garantia { color:#000; opacity:.75; }
+.m-precio { margin-top:1rem; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; opacity:.7; }
+
+.montaje h1 { font-size:clamp(3.8rem,12vw,9rem); }
+.m-sub { margin-top:.2rem; }
+.m-cta { margin-top:1.8rem; }
+.m-mapa-t { margin-top:2.2rem; font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; margin-bottom:.7rem; }
+#tCortes { display:flex; height:clamp(34px,5vw,48px); background:rgba(0,0,0,.06); border:1px solid rgba(0,0,0,.25); cursor:pointer; }
+#tCortes i { flex:1; display:block; }
+#tCortes i:hover { outline:1px solid #000; }
+.m-eje { display:flex; justify-content:space-between; font-size:.62rem; letter-spacing:.1em; margin-top:.4rem; opacity:.6; }
+.m-mapa-n { margin-top:.7rem; font-size:.7rem; letter-spacing:.06em; opacity:.6; }
+.m-foro { display:flex; flex-direction:column; gap:1rem; }
+.m-hilo { border:1px solid rgba(0,0,0,.35); padding:1rem 1.1rem; }
+.m-hilo header { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; flex-wrap:wrap; border-bottom:1px solid rgba(0,0,0,.2); padding-bottom:.6rem; margin-bottom:.6rem; }
+.m-hilo h4 { font-family:var(--display); font-weight:400; font-size:clamp(1.7rem,3.4vw,2.4rem); line-height:1; letter-spacing:.03em; }
+.m-hilo .cuenta { font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; opacity:.75; }
+.m-hilo .cuenta b { font-weight:400; font-size:1.1em; }
+.m-hilo ul { list-style:none; display:flex; flex-direction:column; gap:.7rem; }
+.m-hilo li { display:grid; grid-template-columns:5.2rem 1fr; gap:.2rem .8rem; }
+.m-hilo li .lado { font-size:.62rem; letter-spacing:.18em; text-transform:uppercase; padding-top:.2rem; }
+.m-hilo li.cort .lado { color:#000; } .m-hilo li.mant .lado { color:#F5F0E8; text-shadow:0 0 1px #000; }
+.m-hilo li p { font-family:'Jost',sans-serif; font-size:.98rem; line-height:1.5; }
+.m-hilo li p b { font-weight:500; }
+.m-hilo li .n { grid-column:2; font-size:.6rem; letter-spacing:.16em; text-transform:uppercase; opacity:.55; }
+.m-defender { margin-top:.9rem; background:none; border:1px solid #000; color:#000; font-family:var(--mono); font-size:.66rem; letter-spacing:.18em; text-transform:uppercase; padding:.5rem .8rem; cursor:pointer; }
+.m-defender:hover { background:#000; color:#00FF41; }
+.m-lados { grid-column:1 / -1; display:flex; gap:1.4rem; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; }
+.m-lados label { flex-direction:row !important; align-items:center; gap:.4rem !important; opacity:1 !important; }
+#mFiltro a { color:#000; }
+@media(max-width:760px){ .m-hilo li { grid-template-columns:1fr; } .m-hilo li .n { grid-column:1; } }
+
+/* ajustes: sin blanco con borde; el acento fuerte es azul */
+.m-sub em { background:none; padding:0; }
+.m-dato:nth-child(3) b { color:#2B2DFF; -webkit-text-stroke:0; }
+.m-vacio-grande span { color:#2B2DFF; -webkit-text-stroke:0; }
+.m-hilo li.mant .lado { color:#2B2DFF; text-shadow:none; }
+.m-tramo { grid-column:1 / -1; display:grid; grid-template-columns:1fr 1fr; gap:.8rem; }
+.m-mas-tramo { grid-column:1 / -1; justify-self:start; background:none; border:none; color:#000; font-family:var(--mono); font-size:.7rem; letter-spacing:.18em; text-transform:uppercase; cursor:pointer; padding:0; text-decoration:underline; }
+
+.m-spoiler { border:2px solid #000; padding:clamp(1.2rem,3vw,1.8rem); display:flex; flex-wrap:wrap; gap:1rem 2rem; align-items:center; justify-content:space-between; }
+.m-spoiler p { font-size:.9rem; letter-spacing:.04em; }
+.m-spoiler b { font-family:var(--display); font-weight:400; font-size:1.6rem; letter-spacing:.04em; text-transform:uppercase; margin-right:.4rem; }
+.m-spoiler button { font-family:var(--display); font-size:1.2rem; letter-spacing:.06em; text-transform:uppercase; background:#000; color:#00FF41; border:none; padding:.6rem 1.3rem; cursor:pointer; }
+.m-nota { font-size:.7rem; letter-spacing:.06em; line-height:1.6; opacity:.7; margin:.6rem 0 1rem; }
+
+/* ══════════════ PESTAÑAS DE ARRIBA (como las de abajo) */
+.tabs4 { display:flex; justify-content:flex-end; gap:.3rem; padding:0 clamp(.8rem,3vw,2.4rem); background:#000; border-top:3px solid #1f1f1f; position:relative; z-index:50; }
+.tabs4 a { font-family:'Share Tech Mono',monospace; font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; text-decoration:none; color:#F5F0E8; opacity:.7; background:#141414; border:1px solid #262626; border-top:none; border-radius:0 0 8px 8px; padding:.45rem .9rem .5rem; line-height:1; transition:opacity .15s, color .15s; }
+.tabs4 a:hover, .tabs4 a:focus-visible { opacity:1; color:#FFEC00; outline:none; }
+.tabs4 a[aria-current="page"] { opacity:1; color:#FFEC00; background:#1f1f1f; }
+.tabs4 a.t-home { margin-right:auto; }
+@media(max-width:620px){ .tabs4 a { font-size:.56rem; letter-spacing:.14em; padding:.42rem .65rem .45rem; } }
+</style>
+</head>
+<body>
+<nav class="tabs4" aria-label="Los 400 errores"><a href="./" data-tab="arriba-home" class="t-home">Los 400 errores</a><a href="musica" data-tab="arriba-musica">Música</a><a href="prensa" data-tab="arriba-prensa">Press kit</a></nav>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5SHN6D3S" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=642892116116586&ev=PageView&noscript=1"/></noscript>
+
+<main class="montaje">
+  <div class="wrap">
+    <p class="eyebrow">Los 400 errores · Sala de montaje</p>
+    <h1>Versión 77 min</h1>
+    <p class="m-sub">Antes 79. ¿Seré 75 min?</p>
+    <a class="m-cta" data-cta="montaje-arriba" href="#entradas">&#9654;&#xFE0E; Primero mírame, luego cortemos</a>
+
+    <section class="m-bloque">
+      <p class="m-tit">Decisiones de montaje</p>
+      <ul class="m-lista">
+        <li>Analizando eliminar 2 minutos.</li>
+        <li>1 año de discusión grupal.</li>
+        <li>El director pondera cantidad y calidad de los argumentos.</li>
+      </ul>
+    </section>
+
+    <section class="m-bloque">
+      <p class="m-tit">Focus group <span id="mAct"></span></p>
+      <div class="m-datos">
+        <div class="m-dato"><b id="mPropuestas">—</b><span>Propuestas de corte</span></div>
+        <div class="m-dato"><b id="mMinutos">—</b><span>Minutos en discusión</span></div>
+        <div class="m-dato"><b id="mNoSacar">—</b><span>No sacaría ni un minuto</span></div>
+      </div>
+
+      <p class="m-mapa-t">Dónde me quieren cortar</p>
+      <div class="m-tira" id="tCortes" role="img" aria-label="Mapa de los 77 minutos con las zonas más propuestas para cortar"></div>
+      <div class="m-eje"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span><span>70</span><span>77 min</span></div>
+      <p class="m-mapa-n">Mientras más oscuro, más gente propone cortar ahí. Toca una zona para ver su discusión.</p>
+    </section>
+
+    <section class="m-bloque">
+      <p class="m-tit">Discusión por minuto <span id="mFiltro"></span></p>
+      <div class="m-spoiler" id="mSpoiler">
+        <p><b>Alerta de spoiler.</b> Aquí se discuten escenas de la película.</p>
+        <button type="button" id="mVerForo">Ver la discusión</button>
+      </div>
+      <div class="m-foro" id="mForo" hidden><p class="m-vacio-grande">Todavía nadie me corta. <span>Sé el primero.</span></p></div>
+      <button class="m-mas" id="mMas" type="button" hidden>Ver más minutos</button>
+
+      <div class="m-proponer" id="mProponer">
+        <h3 id="mFormTit">Propón un corte.</h3>
+        <div id="mSinLlave" hidden>
+          <p class="m-vacio">Para cortarme, primero mírame. Se participa con la llave de tu entrada.</p>
+          <p class="m-nota">La discusión es pública. Tu llave sirve para participar durante todo el año de discusión, aunque tu entrada ya haya vencido.</p>
+          <form class="m-form" id="mLlaveForm" style="margin-top:1rem">
+            <label>Tu llave<input id="mLlave" maxlength="7" placeholder="ABC-123" autocomplete="off"></label>
+            <button class="btn-compra" type="submit" style="align-self:end">Usar llave</button>
+          </form>
+          <p style="margin-top:1.2rem"><a class="btn-compra" data-cta="montaje" href="#entradas">&#9654;&#xFE0E; Primero mírame, luego cortemos</a></p>
+        </div>
+        <p class="m-nota" id="mNotaLlave" hidden>Participas con tu llave. Sirve todo el año de discusión, aunque tu entrada ya haya vencido.</p>
+        <form class="m-form" id="mForm" hidden>
+          <input type="hidden" name="lado" value="eliminar">
+          <div class="m-tramo"><label>Desde (mm:ss)<input name="desde" inputmode="numeric" placeholder="14:56"></label>
+          <label>Hasta (mm:ss)<input name="hasta" inputmode="numeric" placeholder="15:26"></label></div>
+          <div class="m-tramo" hidden><label>Desde (mm:ss)<input name="desde2" inputmode="numeric"></label><label>Hasta (mm:ss)<input name="hasta2" inputmode="numeric"></label></div>
+          <div class="m-tramo" hidden><label>Desde (mm:ss)<input name="desde3" inputmode="numeric"></label><label>Hasta (mm:ss)<input name="hasta3" inputmode="numeric"></label></div>
+          <button type="button" class="m-mas-tramo" id="mMasTramo">+ Agregar otro momento (hasta 3)</button>
+          <label class="ancho">O describe la escena<input name="escena" maxlength="200" placeholder="Ej: cuando Franco corre por el puente"></label>
+          <label class="ancho">Tu argumento<textarea name="arg" maxlength="600" placeholder="Los argumentos pesan."></textarea></label>
+          <label class="ancho">Tu nombre (opcional, si no, anónimo)<input name="nombre" maxlength="60"></label>
+          <button class="btn-compra" type="submit" id="mEnviar">Enviar propuesta</button>
+        </form>
+        <p class="m-msg" id="mMsg" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="m-bloque">
+      <p class="m-tit">Fuera de la película <span>Versión 79 min</span></p>
+      <div class="m-frags" id="mFrags"></div>
+    </section>
+  </div>
+</main>
+
+<section class="cierre verde">
+  <div class="wrap">
+    <h2>Soy la versión 77 min.</h2>
+    <a class="btn-compra" data-cta="montaje" href="#entradas">&#9654;&#xFE0E; Primero mírame, luego cortemos</a>
+    <p class="m-precio">Desde $2.990</p>
+    <p class="garantia">Si encuentras una película igual, te devolvemos tu dinero. Y si por algo no puedes verla, también.</p>
+    <a class="volver" href="./">← Volver a la película</a>
+  </div>
+</section>
+
+
+<!-- ══════ PESTAÑAS (al pie) -->
+<nav class="pie4" aria-label="Secciones de Los 400 errores">
+  <div class="pie4-puertas">
+    <a class="pie4-p pie4-col" href="coleccion" data-tab="pie-coleccion"><b><span class="b1">Cualquier video es&nbsp;una</span> <span class="b2">película</span></b><span>Envía tu película</span></a>
+    <a class="pie4-p pie4-cine" href="cine" data-tab="pie-cine"><b>¿Qué es el cine?</b><span>Reflexionemos juntos</span></a>
+    <a class="pie4-p pie4-mal" href="./#maletin" data-tab="pie-maletin"><b>Abre el maletín</b><span>Adivina la clave · gana 48 horas</span></a>
+    <a class="pie4-p pie4-mon" href="montaje" aria-current="page" data-tab="pie-montaje"><b>Sala de montaje</b><span>Primero mírame, luego cortemos</span></a>
+  </div>
+  <div class="pie4-links">
+    <a href="./" data-tab="pie-pelicula">Los 400 errores</a>
+    <a href="musica" data-tab="pie-musica">Música</a>
+    <a href="prensa" data-tab="pie-prensa">Press kit</a>
+  </div>
+</nav>
+<footer>
+  <span class="foot-logo">LOS 400 ERRORES — NTA FILMS</span>
+  <ul class="foot-links">
+    <li><a href="https://www.instagram.com/los400errores/" target="_blank" rel="noopener">INSTAGRAM</a></li>
+    <li><a href="https://www.tiktok.com/@los400errores" target="_blank" rel="noopener">TIKTOK</a></li>
+    <li><a href="https://www.youtube.com/@los400errores" target="_blank" rel="noopener">YOUTUBE</a></li>
+  </ul>
+</footer>
+
+
+<script>
+window.dataLayer = window.dataLayer || [];
+function track(ev, params){ window.dataLayer.push(Object.assign({event:ev}, params||{})); }
+// clics en botones de compra y pestañas
+document.addEventListener('click', function(e){
+  var a = e.target.closest('[data-cta]');
+  if (a) { track('cta_click', {cta_ubicacion: a.dataset.cta}); try{ fbq('track','InitiateCheckout'); }catch(_){} }
+  var t = e.target.closest('[data-tab]');
+  if (t) track('tab_click', {tab: t.dataset.tab});
+});
+// videos livianos: miniatura y YouTube solo al hacer clic
+document.querySelectorAll('.yt').forEach(function(el){
+  var id = el.dataset.id;
+  if (!/^[A-Za-z0-9_-]{11}$/.test(id) || /^[A-Z_]+$/.test(id)) {
+    el.style.cursor='default'; el.innerHTML='<span class="yt-pronto">PRÓXIMAMENTE</span>'; return;
+  }
+  el.style.backgroundImage = "url('https://i.ytimg.com/vi/"+id+"/hqdefault.jpg')";
+  el.innerHTML = '<span class="yt-play" aria-hidden="true">▶</span>';
+  el.setAttribute('role','button'); el.setAttribute('aria-label','Reproducir: '+(el.dataset.title||'video'));
+  el.addEventListener('click', function(){
+    el.innerHTML = '<iframe src="https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0&color=white&modestbranding=1" title="'+(el.dataset.title||'')+'" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+    el.style.cursor='default';
+    track('video_play', {video_title: el.dataset.title||id, video_id: id});
+  }, {once:true});
+});
+
+// ══════════════ SALA DE MONTAJE
+var ARCHIVO_URL = 'https://script.google.com/macros/s/AKfycbyYgiub6Q5bv6QoyGjpGOGgGLQTY_MJxzS-4z8_0dZe0aIw94nh6rszFkssqUeecYC5/exec';
+// Fragmentos del último corte (79 min). Cuando estén en YouTube, pega el ID y los tiempos.
+var FRAGMENTOS = [
+  { id:'f1', yt:'', titulo:'Fragmento 01', tiempo:'' },
+  { id:'f2', yt:'', titulo:'Fragmento 02', tiempo:'' },
+  { id:'f3', yt:'', titulo:'Fragmento 03', tiempo:'' },
+  { id:'f4', yt:'', titulo:'Fragmento 04', tiempo:'' },
+  { id:'f5', yt:'', titulo:'Fragmento 05', tiempo:'' },
+  { id:'f6', yt:'', titulo:'Fragmento 06', tiempo:'' }
+];
+var $=function(id){ return document.getElementById(id); };
+function mmss(s){ s=Math.max(0,Math.round(Number(s)||0)); var m=Math.floor(s/60), x=s%60; return m+':'+(x<10?'0':'')+x; }
+function aSeg(v){ var p=String(v||'').trim().split(':'); if(p.length!==2) return ''; var m=parseInt(p[0],10), x=parseInt(p[1],10); return (isNaN(m)||isNaN(x)||x>59)?'':m*60+x; }
+function esc(t){ return String(t||'').replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+var llave=''; try{ llave=localStorage.getItem('l400_llave')||''; }catch(_){}
+var votos={};
+
+var resumen=null, filtroMin=null, grupos=[], gVis=8;
+function tira(el, arr){
+  var max=Math.max.apply(null, arr.concat([1]));
+  el.innerHTML=arr.map(function(v,i){
+    var a=v? (0.15+0.85*v/max) : 0, m=Math.floor(i*30/60);
+    return '<i data-min="'+m+'" style="background:rgba(0,0,0,'+a.toFixed(2)+')" title="Minuto '+m+(v?' · '+v+' propuestas':'')+'"></i>';
+  }).join('');
+}
+function agrupar(lista){
+  // Junta las propuestas cuyos tramos se tocan o se superponen (±30 s): cada grupo es una zona en discusión.
+  var con=[], sin={ key:'esc', min:null, desde:null, hasta:null, items:[], cortar:0, mantener:0 };
+  lista.forEach(function(p){
+    var tiene=(p.desde!==''&&p.desde!==null&&p.desde!==undefined);
+    if(!tiene){ sin.items.push(p); if(p.lado==='mantener') sin.mantener++; else sin.cortar++; return; }
+    con.push(Object.assign({}, p, { hasta:(p.hasta===''||p.hasta===null||p.hasta<p.desde)?p.desde:p.hasta }));
+  });
+  con.sort(function(a,b){ return a.desde-b.desde; });
+  var g=[];
+  con.forEach(function(p){
+    var u=g[g.length-1];
+    if(u && p.desde<=u.hasta+30){ u.items.push(p); u.hasta=Math.max(u.hasta,p.hasta); }
+    else { u={ desde:p.desde, hasta:p.hasta, items:[p], cortar:0, mantener:0 }; g.push(u); }
+    if(p.lado==='mantener') u.mantener++; else u.cortar++;
+  });
+  g.forEach(function(x){ x.min=Math.floor(x.desde/60); x.key='z'+x.desde; });
+  if(sin.items.length) g.push(sin);
+  return g.sort(function(a,b){ return (b.cortar+b.mantener)-(a.cortar+a.mantener); });
+}
+function pintarForo(){
+  var box=$('mForo'), lista=grupos.filter(function(g){ return filtroMin===null || (g.desde!==null && g.desde<=filtroMin*60+59 && g.hasta>=filtroMin*60); });
+  $('mFiltro').innerHTML = filtroMin===null ? '' : 'Minuto '+filtroMin+' · <a href="#" id="mQuitar">ver todos</a>';
+  if($('mQuitar')) $('mQuitar').onclick=function(e){ e.preventDefault(); filtroMin=null; pintarForo(); };
+  if(!lista.length){
+    box.innerHTML = filtroMin===null ? '<p class="m-vacio-grande">Todavía nadie me corta. <span>Sé el primero.</span></p>' : '<p class="m-vacio">Nadie ha discutido este minuto todavía.</p>';
+    $('mMas').hidden=true; return;
+  }
+  box.innerHTML=lista.slice(0,gVis).map(function(g){
+    var tit = g.min===null ? 'Escenas descritas' : mmss(g.desde)+(g.hasta>g.desde?' → '+mmss(g.hasta):'');
+    var items=g.items.slice(0,12).map(function(p){
+      var r=(p.desde!==''&&p.desde!==null)? mmss(p.desde)+(p.hasta&&p.hasta!==p.desde?'–'+mmss(p.hasta):'') : '';
+      return '<li class="'+(p.lado==='mantener'?'mant':'cort')+'"><span class="lado">'+(p.lado==='mantener'?'Mantener':'Cortar')+'</span>'
+        +'<p>'+(p.escena?'<b>'+esc(p.escena)+'</b>':'')+(p.arg?(p.escena?'<br>':'')+esc(p.arg):(p.escena?'':'Sin argumento.'))+'</p>'
+        +'<span class="n">'+esc(p.nombre)+(r?' · '+r:'')+'</span></li>';
+    }).join('');
+    return '<article class="m-hilo"><header><h4>'+tit+'</h4><span class="cuenta"><b>'+g.cortar+'</b> cortar · <b>'+g.mantener+'</b> mantener</span></header>'
+      +'<ul>'+items+'</ul>'
+      +(g.min!==null?'<button type="button" class="m-defender" data-d="'+g.desde+'" data-h="'+g.hasta+'">Argumentar en este minuto</button>':'')+'</article>';
+  }).join('');
+  $('mMas').hidden = $('mForo').hidden || lista.length<=gVis;
+  box.querySelectorAll('.m-defender').forEach(function(bt){ bt.onclick=function(){ abrirForm(+bt.dataset.d, +bt.dataset.h); }; });
+}
+$('mMas').addEventListener('click',function(){ gVis+=8; pintarForo(); });
+$('tCortes').addEventListener('click',function(e){ var i=e.target.closest('i'); if(!i) return; filtroMin=+i.dataset.min; abrirForo(); pintarForo(); $('mForo').scrollIntoView({behavior:'smooth',block:'start'}); });
+function abrirForm(d,h){
+  var f=$('mForm'); f.desde.value=mmss(d); f.hasta.value=mmss(h||d);
+  $('mFormTit').innerHTML='Minuto '+Math.floor(d/60)+': ¿cortar o mantener?';
+  if(!$('mLado')){
+    f.insertAdjacentHTML('afterbegin','<div class="m-lados ancho" id="mLado"><label><input type="radio" name="ladoR" value="eliminar" checked> Cortar</label><label><input type="radio" name="ladoR" value="mantener"> Mantener</label></div>');
+  }
+  $('mProponer').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function pintarFragmentos(){
+  if(!FRAGMENTOS.some(function(f){ return /^[A-Za-z0-9_-]{11}$/.test(f.yt); })){
+    $('mFrags').innerHTML='<div class="m-frag-vacio"><b>Lo que me sacaron.</b><span>Próximamente aquí, para que decidas si vuelve.</span></div>';
+    return;
+  }
+  $('mFrags').innerHTML=FRAGMENTOS.map(function(f){
+    var listo=/^[A-Za-z0-9_-]{11}$/.test(f.yt);
+    return '<div class="m-frag">'+(listo?'<div class="video-shell"><div class="yt" data-id="'+f.yt+'" data-title="'+esc(f.titulo)+'"></div></div>':'<div class="ph">Próximamente</div>')
+      +'<h4>'+esc(f.titulo)+'</h4><span class="t">'+(f.tiempo?esc(f.tiempo)+' · ':'')+'Votos para que vuelva: <b data-v="'+f.id+'">'+(votos[f.id]||0)+'</b></span>'
+      +'<button type="button" data-volver="'+f.id+'"'+(listo?'':' disabled')+'>Que vuelva</button></div>';
+  }).join('');
+  activarYt();
+  document.querySelectorAll('[data-volver]').forEach(function(b){
+    b.addEventListener('click',function(){
+      if(!llave){ $('mSinLlave').hidden=false; $('mProponer').scrollIntoView({behavior:'smooth'}); return; }
+      enviar({tipo:'volver', escena:b.dataset.volver});
+      b.disabled=true; b.textContent='Anotado';
+      var n=document.querySelector('[data-v="'+b.dataset.volver+'"]'); if(n) n.textContent=(+n.textContent||0)+1;
+      track('montaje_volver',{fragmento:b.dataset.volver});
+    });
+  });
+}
+function activarYt(){
+  document.querySelectorAll('#mFrags .yt').forEach(function(el){
+    var id=el.dataset.id;
+    el.style.backgroundImage="url('https://i.ytimg.com/vi/"+id+"/hqdefault.jpg')";
+    el.innerHTML='<span class="yt-play" aria-hidden="true">&#9654;&#xFE0E;</span>';
+    el.addEventListener('click',function(){ el.innerHTML='<iframe src="https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0&color=white&modestbranding=1" allow="autoplay; fullscreen" allowfullscreen></iframe>'; track('video_play',{video_title:el.dataset.title, origen:'montaje'}); },{once:true});
+  });
+}
+function enviar(d){
+  return fetch(ARCHIVO_URL,{method:'POST',body:new URLSearchParams(Object.assign({accion:'montaje', llave:llave, version:77}, d))}).then(function(r){ return r.json(); });
+}
+function cargar(){
+  fetch(ARCHIVO_URL+'?vista=montaje').then(function(r){ return r.json(); }).then(function(r){
+    if(!r.ok) throw 0;
+    resumen=r; $('mPropuestas').textContent=r.totalPropuestas; $('mNoSacar').textContent=r.noSacar;
+    var mins={}; r.cortes.forEach(function(v,i){ if(v) mins[Math.floor(i*30/60)]=1; }); $('mMinutos').textContent=Object.keys(mins).length;
+    tira($('tCortes'), r.cortes);
+    grupos=agrupar(r.propuestas||[]); pintarForo();
+    votos=r.volver||{}; pintarFragmentos();
+    $('mAct').textContent='Actualizado '+new Date().toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'});
+  }).catch(function(){
+    $('mAct').textContent='Sin conexión con la sala';
+    tira($('tCortes'), new Array(155).fill(0));
+    pintarFragmentos();
+  });
+}
+function puertaPropuesta(){ $('mSinLlave').hidden=!!llave; $('mForm').hidden=!llave; $('mNotaLlave').hidden=!llave; if(llave) abrirForo(); }
+function abrirForo(){ $('mSpoiler').hidden=true; $('mForo').hidden=false; if(grupos.length) $('mMas').hidden = grupos.length<=gVis; }
+$('mVerForo').addEventListener('click',function(){ abrirForo(); track('montaje_ver_foro',{}); });
+$('mLlave').addEventListener('input',function(){ var v=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6); this.value=v.length>3?v.slice(0,3)+'-'+v.slice(3):v; });
+$('mLlaveForm').addEventListener('submit',function(e){
+  e.preventDefault(); var v=$('mLlave').value.trim().toUpperCase();
+  if(!/^[A-Z0-9]{3}-[A-Z0-9]{3}$/.test(v)){ $('mMsg').style.color='var(--rojo)'; $('mMsg').textContent='La llave tiene 6 caracteres, como ABC-123.'; return; }
+  llave=v; try{ localStorage.setItem('l400_llave',v); }catch(_){}
+  $('mMsg').textContent=''; puertaPropuesta();
+});
+$('mForm').addEventListener('submit',function(e){
+  e.preventDefault(); var f=e.target, d1=aSeg(f.desde.value), d2=aSeg(f.hasta.value), escena=f.escena.value.trim();
+  if(d1===''&&!escena){ $('mMsg').style.color='var(--rojo)'; $('mMsg').textContent='Indica los minutos (mm:ss) o describe la escena.'; return; }
+  [2,3].forEach(function(k){ var a=aSeg(f['desde'+k].value), b=aSeg(f['hasta'+k].value); if(a!==''){ var ld=(f.querySelector('input[name=ladoR]:checked')||{}).value||'eliminar'; enviar({tipo:'propuesta', resp:ld, desde:a, hasta:b===''?a:b, escena:escena, arg:f.arg.value.trim(), nombre:f.nombre.value.trim()}); } });
+  $('mMsg').style.color='var(--amarillo)'; $('mMsg').textContent='Enviando…';
+  var lado=(f.querySelector('input[name=ladoR]:checked')||{}).value||'eliminar';
+  enviar({tipo:'propuesta', resp:lado, desde:d1, hasta:d2===''?d1:d2, escena:escena, arg:f.arg.value.trim(), nombre:f.nombre.value.trim()})
+    .then(function(r){
+      if(!r.ok){ $('mMsg').style.color='var(--rojo)'; $('mMsg').textContent='Esa llave no abre la sala de montaje. Revísala.'; llave=''; try{ localStorage.removeItem('l400_llave'); }catch(_){} puertaPropuesta(); return; }
+      $('mMsg').textContent='Anotado. Aparece en la discusión en unos minutos.'; f.reset(); document.querySelectorAll('#mForm .m-tramo').forEach(function(t,i){ if(i>0) t.hidden=true; }); $('mMasTramo').hidden=false;
+      track('montaje_propuesta',{origen:'pagina'});
+    }).catch(function(){ $('mMsg').style.color='var(--rojo)'; $('mMsg').textContent='No pude conectarme. Intenta de nuevo.'; });
+});
+$('mMasTramo').addEventListener('click',function(){ var h=document.querySelectorAll('#mForm .m-tramo[hidden]'); if(h.length) h[0].hidden=false; if(h.length<=1) this.hidden=true; });
+puertaPropuesta(); cargar();
+</script>
+
+<script src="entradas.js"></script>
+</body>
+</html>

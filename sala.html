@@ -36,7 +36,7 @@ a { color:inherit; }
 .puerta h1 span { display:block; color:var(--amarillo); }
 .puerta p { font-size:.85rem; line-height:1.7; opacity:.75; }
 .llave-form { display:flex; gap:.6rem; justify-content:center; flex-wrap:wrap; margin-top:1.8rem; }
-.llave-form input { font-family:var(--display); font-size:2rem; letter-spacing:.2em; text-align:center; text-transform:uppercase; width:min(100%,15rem);
+.llave-form input { font-family:var(--display); font-size:clamp(1.4rem,5vw,2rem); letter-spacing:.2em; text-align:center; text-transform:uppercase; width:min(100%,19rem);
   background:#0d0d0d; color:var(--blanco); border:2px solid #333; padding:.45rem .8rem; outline:none; }
 .llave-form input:focus { border-color:var(--amarillo); }
 .btn { font-family:var(--display); font-size:1.4rem; letter-spacing:.08em; background:var(--amarillo); color:#000; border:none; padding:.65rem 1.8rem; cursor:pointer; box-shadow:5px 5px 0 var(--frambuesa); text-decoration:none; display:inline-block; }
@@ -58,6 +58,47 @@ a { color:inherit; }
 footer { padding:1.4rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; font-size:.66rem; letter-spacing:.24em; text-transform:uppercase; }
 footer span { font-family:var(--display); font-size:1.05rem; letter-spacing:.08em; opacity:.45; }
 footer a { text-decoration:none; opacity:.7; }
+
+/* ══════════════ MONTAJE: la película pregunta qué cortarle */
+.corte { position:fixed; inset:0; z-index:50; background:rgba(0,0,0,.96); display:flex; align-items:center; justify-content:center; padding:5vh 6vw; overflow:auto; }
+.corte-caja { width:100%; max-width:640px; }
+.corte-tag { font-size:.82rem; letter-spacing:.26em; text-transform:uppercase; color:#FF4F7B; }
+.corte h2 { font-family:var(--display); font-weight:400; font-size:clamp(2.4rem,7vw,4.4rem); line-height:.92; text-transform:uppercase; margin:.6rem 0 1.6rem; }
+.corte h2 em { font-style:normal; color:var(--amarillo); }
+.corte-ops { display:flex; flex-direction:column; gap:.7rem; }
+.corte-op { display:flex; gap:.9rem; align-items:baseline; text-align:left; font-family:var(--display); font-size:clamp(1.3rem,3.4vw,1.8rem); letter-spacing:.04em; text-transform:uppercase; background:none; color:var(--blanco); border:1px solid #333; padding:.75rem 1rem; cursor:pointer; }
+.corte-op b { font-weight:400; color:var(--amarillo); min-width:1.2em; }
+.corte-op:hover, .corte-op:focus-visible { border-color:var(--amarillo); outline:none; }
+.corte-op.chico { font-family:var(--mono); font-size:.74rem; letter-spacing:.18em; border:none; padding:.4rem 1rem; opacity:.6; }
+.corte-form { display:grid; grid-template-columns:1fr 1fr; gap:.7rem; margin-top:.4rem; }
+.corte-form label { display:flex; flex-direction:column; gap:.35rem; font-size:.66rem; letter-spacing:.2em; text-transform:uppercase; opacity:.85; }
+.corte-form label.ancho { grid-column:1 / -1; }
+.corte-form input, .corte-form textarea { font-family:var(--mono); font-size:.95rem; background:#0d0d0d; color:var(--blanco); border:1px solid #333; padding:.6rem .7rem; outline:none; }
+.corte-form input:focus, .corte-form textarea:focus { border-color:var(--amarillo); }
+.corte-form textarea { min-height:5.5rem; resize:vertical; }
+.corte-form .btn { grid-column:1 / -1; justify-self:start; margin-top:.4rem; }
+.corte .btn.verde { background:#00FF41; color:#000; box-shadow:5px 5px 0 #F5F0E8; }
+.corte-tramos { grid-column:1 / -1; display:flex; flex-direction:column; gap:.7rem; }
+.corte-tramo { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:.7rem; }
+.corte-form input, .corte-form textarea { width:100%; min-width:0; }
+.corte-form label { min-width:0; }
+.corte-mas { grid-column:1 / -1; justify-self:start; padding-left:0 !important; }
+.corte-anotado { font-family:var(--display); font-size:clamp(3rem,10vw,6rem); color:var(--verde); text-align:center; letter-spacing:.04em; }
+
+.te-miro { margin-top:.5rem; text-align:center; font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; opacity:.4; }
+@media(max-width:560px){ .corte-form { grid-template-columns:1fr; } }
+
+
+.corte-acciones { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:.4rem 1.6rem; }
+.corte-barra { display:none; }
+.corte.mini { inset:auto 0 0 0; padding:0; background:#000; border-top:2px solid #00FF41; align-items:stretch; overflow:visible; }
+.corte.mini .corte-caja { max-width:none; }
+.corte.mini .corte-caja > *:not(.corte-barra) { display:none !important; }
+.corte.mini .corte-barra { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1rem; padding:.8rem 1rem; }
+.cb-t { font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:#00FF41; flex:1 1 100%; }
+.cb-b { font-family:var(--display); font-size:1.15rem; letter-spacing:.06em; text-transform:uppercase; background:#00FF41; color:#000; border:none; padding:.5rem 1rem; cursor:pointer; }
+.cb-v { background:none; color:#F5F0E8; border:1px solid #F5F0E8; }
+.cb-m { font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:#00FF41; }
 [hidden] { display:none !important; }
 </style>
 </head>
@@ -69,9 +110,9 @@ footer a { text-decoration:none; opacity:.7; }
 
   <section class="puerta" id="puerta">
     <h1>Bienvenido<span>a la sala.</span></h1>
-    <p>Escribe la llave que te llegó al correo.</p>
+    <p>Escribe la llave que te llegó al correo, o tu clave de invitado.</p>
     <form class="llave-form" id="llaveForm" autocomplete="off">
-      <input id="llave" maxlength="7" placeholder="ABC-123" aria-label="Tu llave" spellcheck="false">
+      <input id="llave" maxlength="24" placeholder="ABC-123" aria-label="Tu llave" spellcheck="false">
       <button class="btn" id="entrar" type="submit">▶ Entrar</button>
     </form>
     <p class="msg" id="msg" aria-live="polite"></p>
@@ -88,6 +129,7 @@ footer a { text-decoration:none; opacity:.7; }
     <div class="marco" id="marco"></div>
     <div class="ficha"><span class="entrada" id="entrada"></span><span class="reloj" id="reloj"></span></div>
     <p class="consejo">Pantalla grande. Volumen alto. Luz apagada.</p>
+    <p class="te-miro">Mientras me miras, anoto pausas y saltos. Es para mi <a href="montaje">sala de montaje</a>.</p>
   </section>
 </main>
 
@@ -129,10 +171,12 @@ function abrir(llave){
         if (r.error === 'vencida') $('comprar').hidden = false;
         track('sala_error', {error: r.error}); return;
       }
+      if (r.llave) llave = r.llave;
+      window.salaInvitado = (r.tipo === 'cortesia');   // con clave de invitado, la planilla entrega una llave propia a este navegador
       try { localStorage.setItem('l400_llave', llave); } catch(_) {}
       $('puerta').hidden = true; $('pantalla').hidden = false;
       $('marco').innerHTML = '<iframe src="https://player.vimeo.com/video/' + r.video + '?h=' + r.h + '&title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="LOS 400 ERRORES"></iframe>';
-      $('entrada').textContent = r.entrada;
+      $('entrada').textContent = r.tipo === 'cortesia' ? 'Invitado · tu llave: ' + llave : r.entrada;
       if (r.vence) {
         var tick = function(){
           var falta = r.vence - Date.now();
@@ -142,18 +186,20 @@ function abrir(llave){
         var t = setInterval(tick, 1000); tick();
       } else { $('reloj').textContent = 'Para siempre'; }
       track('sala_abierta', {tipo: r.tipo});
+      iniciarMontaje(llave);
     })
     .catch(function(){ $('entrar').disabled = false; $('msg').style.color = 'var(--rojo)'; $('msg').textContent = 'No pude conectarme. Revisa tu internet e intenta de nuevo.'; });
 }
 $('llaveForm').addEventListener('submit', function(e){
   e.preventDefault();
   var v = $('llave').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
-  if (v.length !== 6) { $('msg').style.color = 'var(--rojo)'; $('msg').textContent = 'La llave tiene 6 caracteres, como ABC-123.'; return; }
-  abrir(v.slice(0,3) + '-' + v.slice(3));
+  if (v.length === 6) return abrir(v.slice(0,3) + '-' + v.slice(3));
+  if (v.length >= 8) return abrir(v);   // clave de invitado: la revisa la planilla
+  $('msg').style.color = 'var(--rojo)'; $('msg').textContent = 'La llave tiene 6 caracteres, como ABC-123.';
 });
 $('llave').addEventListener('input', function(){
-  var v = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0,6);
-  this.value = v.length > 3 ? v.slice(0,3) + '-' + v.slice(3) : v;
+  var v = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  this.value = (v.length > 3 && v.length <= 6 && /[0-9]/.test(v)) ? v.slice(0,3) + '-' + v.slice(3) : v;
 });
 $('perdi').addEventListener('click', function(){ $('recForm').hidden = false; $('recCorreo').focus(); });
 $('recForm').addEventListener('submit', function(e){
@@ -168,11 +214,172 @@ $('recForm').addEventListener('submit', function(e){
   var q = new URLSearchParams(location.search).get('llave'), guardada = null;
   try { guardada = localStorage.getItem('l400_llave'); } catch(_) {}
   var llave = (q || guardada || '').toUpperCase();
+  if (q && /^[A-Z0-9]{8,24}$/.test(llave)) { abrir(llave); return; }   // ?llave=clave de invitado
   if (/^[A-Z0-9]{3}-?[A-Z0-9]{3}$/.test(llave)) {
     llave = llave.replace('-', ''); llave = llave.slice(0,3) + '-' + llave.slice(3);
     $('llave').value = llave; abrir(llave);
   }
 })();
+
+// ══════════════════════════════════════════════
+// MONTAJE: si pausas, si adelantas o cuando termino, te pregunto qué cortarme
+// ══════════════════════════════════════════════
+var M = { inicio:240, esperaPausa:60000, saltoMin:60, saltosMax:2, version:77, anterior:79 };
+var mFinalPendiente=false, mPlayer=null, mLlave='', mT=0, mAbierto=false, mPausaHecha=false, mSaltos=0, mFin=false, mPausaTimer=null, mEnviados=0, mBitacora=false;
+function mmss(s){ s=Math.max(0,Math.round(s)); var m=Math.floor(s/60), x=s%60; return m+':'+(x<10?'0':'')+x; }
+function aSeg(v){ var p=String(v||'').trim().split(':'); if(p.length!==2) return ''; var m=parseInt(p[0],10), x=parseInt(p[1],10); return (isNaN(m)||isNaN(x)||x>59)?'':m*60+x; }
+function registrar(d){
+  if(mEnviados++>80) return;
+  var b=new URLSearchParams(Object.assign({accion:'montaje', llave:mLlave, version:M.version}, d));
+  try{ fetch(ARCHIVO_URL,{method:'POST',body:b,keepalive:true}).catch(function(){}); }catch(_){}
+  track('montaje_'+(d.tipo||''), {respuesta:d.resp||''});
+}
+function pedirBitacora(){
+  if(mBitacora) return; mBitacora=true;
+  var b=new URLSearchParams({accion:'bitacora', llave:mLlave, version:M.version});
+  if(navigator.sendBeacon){ navigator.sendBeacon(ARCHIVO_URL,b); } else { fetch(ARCHIVO_URL,{method:'POST',body:b,keepalive:true}).catch(function(){}); }
+}
+function iniciarMontaje(llave){
+  mLlave=llave;
+  function crear(){
+    var ifr=$('marco').querySelector('iframe'); if(!ifr||!window.Vimeo) return;
+    mPlayer=new Vimeo.Player(ifr);
+    mPlayer.on('timeupdate',function(d){
+      var t=d.seconds;
+      if(!mAbierto && t-mT>=M.saltoMin && mT>=M.inicio) salto(mT,t);
+      mT=t;
+    });
+    mPlayer.on('pause',function(d){
+      if(mAbierto||mFin) return;
+      var t=d.seconds; clearTimeout(mPausaTimer);
+      mPausaTimer=setTimeout(function(){
+        if(mAbierto||mFin) return;
+        registrar({tipo:'pausa', desde:Math.round(t), hasta:Math.round(t)});
+        if(!mPausaHecha && t>=M.inicio){ mPausaHecha=true; preguntaPausa(t); }
+      }, M.esperaPausa);
+    });
+    mPlayer.on('play',function(){ clearTimeout(mPausaTimer); });
+    mPlayer.on('ended',function(){ mFin=true; clearTimeout(mPausaTimer); registrar({tipo:'fin', desde:Math.round(mT), hasta:Math.round(mT)}); var mini=document.querySelector('.corte.mini'); if(mini){ mini.classList.remove('mini'); mFinalPendiente=true; return; } preguntaFinal(); });
+  }
+  if(window.Vimeo) return crear();
+  var sc=document.createElement('script'); sc.src='https://player.vimeo.com/api/player.js'; sc.onload=crear; document.head.appendChild(sc);
+}
+function salto(desde,hasta){
+  registrar({tipo:'salto', desde:Math.round(desde), hasta:Math.round(hasta)});
+  if(mSaltos>=M.saltosMax) return;
+  mSaltos++;
+  if(mPlayer) mPlayer.pause();
+  abrirCorte({
+    tag:'Salto', titulo:'Me saltaste del <em>'+mmss(desde)+'</em> al <em>'+mmss(hasta)+'</em>. ¿Eliminarías esa escena?',
+    ops:[
+      {l:'A', t:'Sí, eliminarla', f:function(){ registrar({tipo:'propuesta', resp:'eliminar', desde:Math.round(desde), hasta:Math.round(hasta)}); anotado(function(){ seguir(); }); }},
+      {l:'B', t:'Retroceder y retomar', f:function(){ registrar({tipo:'salto', resp:'retroceder', desde:Math.round(desde), hasta:Math.round(hasta)}); cerrarCorte(); if(mPlayer){ mT=desde; mPlayer.setCurrentTime(desde).then(function(){ mPlayer.play(); }); } }},
+      {l:'C', t:'Solo seguir', f:function(){ cerrarCorte(); seguir(); }}
+    ]
+  });
+}
+function preguntaPausa(t){
+  var desde=Math.max(0,t-60);
+  abrirCorte({
+    tag:'Pausa', titulo:'¿Me quieres <em>cortar</em>?',
+    ops:[
+      {l:'A', t:'Eliminar el minuto '+Math.floor(desde/60), f:function(){ registrar({tipo:'propuesta', resp:'eliminar', desde:Math.round(desde), hasta:Math.round(t)}); anotado(function(){ seguir(); }); }},
+      {l:'B', t:'Proponer qué eliminar', f:function(){ formulario(desde,t,function(){ seguir(); }); }},
+      {l:'C', t:'Seguir viendo', f:function(){ cerrarCorte(); seguir(); }}
+    ]
+  });
+}
+function preguntaFinal(){
+  abrirCorte({
+    tag:'Fin', titulo:'Último corte: <em>'+M.anterior+' min.</em><br>Corte actual: <em>'+M.version+' min.</em><br>¿Me sacarías otros 2 minutos?',
+    ops:[
+      {l:'A', t:'No sacaría ni un minuto', f:function(){ registrar({tipo:'final', resp:'no_sacar'}); anotado(function(){ pedirBitacora(); salaMontaje(); }); }},
+      {l:'B', t:'Propongo eliminar estas escenas o minutos', f:function(){ formulario('','',function(){ pedirBitacora(); salaMontaje(); }, 'final'); }}
+    ]
+  });
+  setTimeout(pedirBitacora, 180000);
+}
+function seguir(){ if(mFinalPendiente){ mFinalPendiente=false; preguntaFinal(); return; } if(mPlayer) mPlayer.play().catch(function(){}); }
+function abrirCorte(o){
+  mAbierto=true;
+  if(mPlayer){ mPlayer.getFullscreen().then(function(f){ if(f) mPlayer.exitFullscreen(); }).catch(function(){}); }
+  cerrarCorte(true);
+  var d=document.createElement('div'); d.className='corte'; d.id='corte'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true');
+  var h='<div class="corte-caja"><p class="corte-tag">Los 400 errores · '+o.tag+'</p><h2>'+o.titulo+'</h2><div class="corte-ops" id="corteOps">';
+  o.ops.forEach(function(op,i){ h+='<button type="button" class="corte-op'+(op.chico?' chico':'')+'" data-i="'+i+'">'+(op.l?'<b>'+op.l+'.</b>':'')+'<span>'+op.t+'</span></button>'; });
+  d.innerHTML=h+'</div></div>'; document.body.appendChild(d);
+  d.querySelectorAll('.corte-op').forEach(function(b){ b.addEventListener('click',function(){ o.ops[+b.dataset.i].f(); }); });
+  var pri=d.querySelector('.corte-op'); if(pri) pri.focus();
+}
+function cerrarCorte(solo){ var c=$('corte'); if(c) c.remove(); if(!solo) mAbierto=false; }
+function anotado(luego){
+  var c=$('corte'); if(c) c.querySelector('.corte-caja').innerHTML='<p class="corte-anotado">Anotado.</p>';
+  setTimeout(function(){ cerrarCorte(); if(luego) luego(); }, 1300);
+}
+function formulario(desde,hasta,luego,tipo){
+  var c=$('corte'); if(!c) return;
+  function tramo(i,d,h){ return '<div class="corte-tramo" data-i="'+i+'"><label>Desde (mm:ss)<input name="desde'+i+'" inputmode="numeric" placeholder="'+(i===1?'14:56':'')+'" value="'+(d!==''&&d!==undefined?mmss(d):'')+'"></label>'
+    +'<label>Hasta (mm:ss)<input name="hasta'+i+'" inputmode="numeric" placeholder="'+(i===1?'15:26':'')+'" value="'+(h!==''&&h!==undefined?mmss(h):'')+'"></label></div>'; }
+  var largo=(tipo==='final');
+  c.querySelector('.corte-caja').innerHTML='<p class="corte-tag">Propuesta de corte</p><h2>¿Qué me <em>eliminarías</em>?</h2>'
+   +'<form class="corte-form" id="corteForm"><div class="corte-tramos" id="corteTramos">'+tramo(1,desde,hasta)+'</div>'
+   +(largo ? '<div class="corte-acciones"><button type="button" class="corte-op chico corte-mas" id="corteMas">+ Agregar otro momento</button>'
+     +'<button type="button" class="corte-op chico corte-mas" id="corteRevisar">◂ Revisar en la película</button></div>' : '')
+   +'<label class="ancho">'+(largo?'O describe la escena':'¿Qué escena? (opcional)')+'<input name="escena" maxlength="200" placeholder="Ej: cuando Franco corre por el puente"></label>'
+   +'<label class="ancho">¿Por qué? (opcional)'+(largo?'<textarea name="arg" maxlength="600"></textarea>':'<input name="arg" maxlength="300">')+'</label>'
+   +(largo ? '<label class="ancho">Tu nombre (opcional, si no, anónimo)<input name="nombre" maxlength="60"></label>' : '')
+   +'<button class="btn verde" type="submit">Enviar propuesta</button></form>'
+   +'<button type="button" class="corte-op chico" id="corteVolver">'+(largo?'Mejor no':'Seguir viendo')+'</button>';
+  var n=1;
+  if(largo) $('corteMas').addEventListener('click',function(){ if(n>=3) return; n++; $('corteTramos').insertAdjacentHTML('beforeend',tramo(n,'','')); if(n>=3) this.hidden=true; });
+  $('corteVolver').addEventListener('click',function(){ cerrarCorte(); if(luego) luego(); });
+  // Minimizar: deja la propuesta abierta en una barra abajo, para mover la línea de tiempo y marcar el minuto exacto
+  var caja=c.querySelector('.corte-caja');
+  if(largo){
+  caja.insertAdjacentHTML('beforeend','<div class="corte-barra"><span class="cb-t">Propuesta de corte en curso</span>'
+    +'<button type="button" class="cb-b" id="corteMarcar">Marcar este minuto</button>'
+    +'<button type="button" class="cb-b cb-v" id="corteVolverForm">Volver a la propuesta ▴</button><span class="cb-m" id="corteMarcado"></span></div>');
+  $('corteRevisar').addEventListener('click',function(){
+    c.classList.add('mini');
+    if(mPlayer){ mPlayer.getFullscreen().then(function(fs){ if(fs) mPlayer.exitFullscreen(); }).catch(function(){}); }
+  });
+  $('corteVolverForm').addEventListener('click',function(){ if(mPlayer) mPlayer.pause(); c.classList.remove('mini'); });
+  $('corteMarcar').addEventListener('click',function(){
+    if(!mPlayer) return;
+    mPlayer.getCurrentTime().then(function(t){
+      var f=$('corteForm'), puesto=false;
+      for(var i=1;i<=n && !puesto;i++){
+        var d=f['desde'+i], h=f['hasta'+i];
+        if(!d.value){ d.value=mmss(t); puesto='desde '+i; }
+        else if(!h.value){ h.value=mmss(t); puesto='hasta '+i; }
+      }
+      if(!puesto && n<3){ $('corteMas').click(); f['desde'+n].value=mmss(t); puesto='desde '+n; }
+      $('corteMarcado').textContent = puesto ? 'Marcado '+mmss(t) : 'Ya marcaste 3 momentos';
+    });
+  });
+  }
+  $('corteForm').addEventListener('submit',function(e){
+    e.preventDefault(); var f=e.target, esc=f.escena.value.trim(), arg=f.arg.value.trim(), nom=f.nombre?f.nombre.value.trim():'', tramos=[];
+    for(var i=1;i<=n;i++){ var d1=aSeg(f['desde'+i].value), d2=aSeg(f['hasta'+i].value); if(d1!=='') tramos.push([d1, d2===''?d1:d2]); }
+    if(!tramos.length && !esc){ f.desde1.focus(); return; }
+    var t=tipo==='final'?'final':'propuesta';
+    if(!tramos.length) registrar({tipo:t, resp:'eliminar', desde:'', hasta:'', escena:esc, arg:arg, nombre:nom});
+    tramos.forEach(function(x,k){ registrar({tipo:t, resp:'eliminar', desde:x[0], hasta:x[1], escena:esc, arg:arg, nombre:nom}); });
+    anotado(luego);
+  });
+  if(largo) c.querySelector('input').focus(); // a mitad de película no abro el teclado: el minuto ya viene puesto
+}
+function salaMontaje(){
+  mAbierto=true;
+  var d=document.createElement('div'); d.className='corte'; d.id='corte';
+  d.innerHTML='<div class="corte-caja"><p class="corte-tag">Los 400 errores · Versión '+M.version+' min</p><h2>Antes <em>'+M.anterior+' min</em>.<br>¿Seré <em>75 min</em>?</h2>'
+   +(window.salaInvitado ? '' : '<p style="font-size:.85rem;line-height:1.7;opacity:.8">Te llega al correo la bitácora de esta función.</p>')
+   +'<a class="btn verde" href="montaje" style="margin-top:1.4rem">Ir a la sala de montaje</a><br>'
+   +'<button type="button" class="corte-op chico" id="corteCerrar" style="margin-top:1rem">Cerrar</button></div>';
+  document.body.appendChild(d);
+  $('corteCerrar').addEventListener('click',function(){ cerrarCorte(); });
+}
+window.addEventListener('pagehide',function(){ if(mFin) pedirBitacora(); });
 </script>
 </body>
 </html>

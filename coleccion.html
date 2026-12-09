@@ -51,6 +51,22 @@ a { color:inherit; }
 .col-total b { font-weight:400; color:var(--rojo); }
 .col-grid { padding:0 clamp(16px,4vw,3rem) clamp(2.6rem,6vw,4rem); }
 .col-grid .cv-mas { background:none; cursor:pointer; border:none; border-bottom:1px solid currentColor; }
+
+.col-ultima { margin-top:.6rem; font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; opacity:.65; }
+.col-ultima b { font-weight:400; color:var(--azul); }
+.col-pasos { list-style:none; display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem 1.6rem; margin:1.8rem auto 0; max-width:900px; font-size:clamp(.82rem,1.3vw,.95rem); letter-spacing:.04em; }
+.col-pasos b { font-weight:400; color:var(--rojo); text-transform:uppercase; letter-spacing:.12em; }
+.col-envia { display:inline-block; margin-top:1.6rem; font-family:var(--display); font-size:clamp(1.3rem,2.8vw,1.8rem); letter-spacing:.06em; text-transform:uppercase; text-decoration:none;
+  background:var(--azul); color:#fff; padding:.75rem 1.8rem; box-shadow:6px 6px 0 var(--rojo); }
+.col-envia:hover { transform:translate(-2px,-2px); box-shadow:8px 8px 0 var(--rojo); }
+.col-ejemplo { display:flex; flex-direction:column; align-items:center; gap:.5rem; margin:1.8rem auto 0; width:min(320px,80%); text-decoration:none; color:inherit; }
+.col-ejemplo img { width:100%; height:auto; border:1px solid rgba(0,0,0,.12); display:block; }
+.col-ejemplo span { font-size:.68rem; letter-spacing:.2em; text-transform:uppercase; opacity:.7; }
+.dc-puente { margin-top:1.4rem; padding-top:1.2rem; border-top:1px solid rgba(0,0,0,.12); }
+.dc-puente p { font-family:var(--display); font-size:clamp(1.5rem,3vw,2.1rem); line-height:.95; text-transform:uppercase; }
+.dc-puente p span { color:var(--rojo); }
+.dc-puente .btn-compra { margin-top:1rem; font-size:1.2rem; }
+.dc-ig { margin-top:.9rem; font-size:.74rem; letter-spacing:.06em; opacity:.75; }
 .puente { text-align:center; padding:clamp(3rem,7vw,5rem) 16px; border-top:1px solid rgba(0,0,0,.08); }
 .puente h2 { font-family:var(--display); font-weight:400; text-transform:uppercase; line-height:.92; font-size:clamp(2.4rem,5.6vw,5rem); margin:0 auto clamp(1.8rem,4vw,2.4rem); max-width:1100px; }
 .puente h2 span { display:block; } .puente h2 .az { color:var(--azul); } .puente h2 .rj { color:var(--rojo); }
@@ -101,7 +117,7 @@ a.cv-item:hover .cv-thumb:not(.recorte) { transform:scale(1.05); }
 .dc-accion .dc-label:first-child { margin-top:0; }
 .dc-accion .dc-nota { margin-top:1.2rem; }
 @media(max-width:820px){ .dc-wrap { grid-template-columns:1fr; } }
-.dc-eyebrow { font-family:var(--mono); font-size:.7rem; letter-spacing:.26em; text-transform:uppercase; opacity:.45; }
+
 .dc-head { font-family:'Bebas Neue',sans-serif; font-weight:400; font-size:clamp(3rem,7vw,5.6rem); line-height:.88; text-transform:uppercase; color:var(--azul); margin:.9rem 0 1.4rem; }
 .dc-head span { display:block; } .dc-head .dc-rojo { color:var(--rojo); }
 .dc-sub { font-family:var(--mono); font-size:.88rem; line-height:1.75; opacity:.75; max-width:48ch; }
@@ -132,55 +148,70 @@ a.cv-item:hover .cv-thumb:not(.recorte) { transform:scale(1.05); }
 .dc-nota { margin-top:2rem; font-family:var(--mono); font-size:.66rem; line-height:1.7; letter-spacing:.04em; opacity:.45; }
 
 /* Pestañas al pie, medio escondidas */
-.tabs.pie { position:static; align-items:flex-start; justify-content:center; background:#050505;
-  border-bottom:none; border-top:1px solid #1a1a1a; padding:0 clamp(.6rem,2.5vw,1.6rem) .2rem; opacity:.55; transition:opacity .2s; }
-.tabs.pie:hover, .tabs.pie:focus-within { opacity:1; }
-.tabs.pie .tab { border-radius:0 0 9px 9px; border-top:none; border-bottom:1px solid #262626; margin:-1px 0 0; }
-.tabs.pie .tab[aria-current="page"]::after { top:-1px; bottom:auto; }
+
+
+
+
 
 /* ══════════════════════════════ PESTAÑAS (estilo navegador) */
-.tabs {
-  position:absolute; top:0; left:0; right:0; z-index:60;
-  display:flex; align-items:flex-end; gap:3px;
-  padding:.5rem clamp(.6rem,2.5vw,1.6rem) 0;
-  background:rgba(12,12,12,.88); border-bottom:1px solid #262626;
-  overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch;
-}
-.tabs::-webkit-scrollbar { display:none; }
-.tabs.fija { position:sticky; }
-.tab {
-  position:relative; flex:0 0 auto;
-  display:flex; align-items:center; gap:.55rem;
-  font-family:var(--mono); font-size:.68rem; letter-spacing:.14em; text-transform:uppercase;
-  color:rgba(245,240,232,.55); text-decoration:none; white-space:nowrap;
-  padding:.55rem 1.05rem .5rem; border-radius:9px 9px 0 0;
-  background:#181818; border:1px solid #262626; border-bottom:none;
-  margin-bottom:-1px; transition:color .15s, background .15s;
-}
-.tab:hover { color:var(--blanco); background:#202020; }
-.tab .dot { width:7px; height:7px; border-radius:50%; background:var(--c, #888); flex:none; }
-.tab[aria-current="page"] { background:var(--tab-activo, #000); color:var(--tab-texto, #F5F0E8); border-color:#333; }
-.tab[aria-current="page"]::after {
-  content:''; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--tab-activo, #000);
-}
-.tab .s { display:none; }
-@media(max-width:620px){
-  .tab { font-size:.6rem; letter-spacing:.1em; padding:.5rem .75rem .45rem; gap:.4rem; }
-  .tab .l { display:none; } .tab .s { display:inline; }
-}
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+/* ══════════════ PIE ÚNICO: pestañas de colores + enlaces */
+.pie4 { background:#000; padding:0 clamp(.8rem,3vw,2.4rem) 1.2rem; border-top:3px solid #1f1f1f; }
+.pie4-puertas { display:grid; grid-template-columns:repeat(4,1fr); gap:.4rem; }
+.pie4-p { display:flex; flex-direction:column; gap:.3rem; padding:.75rem 1.05rem .8rem; border-radius:0 0 10px 10px; text-decoration:none; text-align:left; border:none; cursor:pointer; font:inherit; transition:filter .15s; }
+.pie4-p:hover, .pie4-p:focus-visible { filter:brightness(1.08); outline:none; }
+.pie4-p b { font-family:'Bebas Neue',sans-serif; font-weight:400; font-size:clamp(1.05rem,1.45vw,1.35rem); letter-spacing:.03em; line-height:1; text-transform:uppercase; }
+.pie4-p span { font-family:'Share Tech Mono',monospace; font-size:.58rem; letter-spacing:.14em; text-transform:uppercase; }
+.pie4-p[aria-current="page"] { box-shadow:inset 0 -4px 0 rgba(0,0,0,.35); }
+.pie4-col { background:#fff; } .pie4-col .b1 { color:#2B2DFF; white-space:nowrap; } .pie4-col .b2 { color:#FF0033; } .pie4-col span { color:#000; opacity:.6; }
+.pie4-cine { background:#2B2DFF; } .pie4-cine b, .pie4-cine span { color:#FFEC00; }
+.pie4-mal { background:#E8A23A; } .pie4-mal b, .pie4-mal span { color:#000; }
+.pie4-mon { background:#00FF41; } .pie4-mon b, .pie4-mon span { color:#000; }
+.pie4-p span.b1, .pie4-p span.b2 { font-family:inherit; font-size:inherit; letter-spacing:inherit; opacity:1; text-transform:inherit; }
+.pie4-links { display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem 1.6rem; margin-top:1.1rem; font-family:'Share Tech Mono',monospace; font-size:.68rem; letter-spacing:.22em; text-transform:uppercase; }
+.pie4-links a { color:#F5F0E8; opacity:.6; text-decoration:none; }
+.pie4-links a:hover, .pie4-links a[aria-current="page"] { opacity:1; color:#FFEC00; }
+@media(max-width:760px){ .pie4-puertas { grid-template-columns:1fr 1fr; gap:.3rem; } .pie4-p { padding:.65rem .8rem .7rem; } .pie4-p b { font-size:1.05rem; } }
+
+/* ══════════════ PESTAÑAS DE ARRIBA (como las de abajo) */
+.tabs4 { display:flex; justify-content:flex-end; gap:.3rem; padding:0 clamp(.8rem,3vw,2.4rem); background:#000; border-top:3px solid #1f1f1f; position:relative; z-index:50; }
+.tabs4 a { font-family:'Share Tech Mono',monospace; font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; text-decoration:none; color:#F5F0E8; opacity:.7; background:#141414; border:1px solid #262626; border-top:none; border-radius:0 0 8px 8px; padding:.45rem .9rem .5rem; line-height:1; transition:opacity .15s, color .15s; }
+.tabs4 a:hover, .tabs4 a:focus-visible { opacity:1; color:#FFEC00; outline:none; }
+.tabs4 a[aria-current="page"] { opacity:1; color:#FFEC00; background:#1f1f1f; }
+.tabs4 a.t-home { margin-right:auto; }
+@media(max-width:620px){ .tabs4 a { font-size:.56rem; letter-spacing:.14em; padding:.42rem .65rem .45rem; } }
 </style>
 </head>
 <body>
+<nav class="tabs4" aria-label="Los 400 errores"><a href="./" data-tab="arriba-home" class="t-home">Los 400 errores</a><a href="musica" data-tab="arriba-musica">Música</a><a href="prensa" data-tab="arriba-prensa">Press kit</a></nav>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5SHN6D3S" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=642892116116586&ev=PageView&noscript=1"/></noscript>
 
 <header class="col-head">
   <a class="col-presenta" href="./"><b>LOS 400 ERRORES</b> · Colección 2026 – 2027</a>
-  <h1><span class="az">Cualquier video</span><span class="az">es una</span><span class="rj">película.</span></h1>
+  <h1><span class="az">Cualquier video</span><span class="az">es una</span><span class="rj">película</span></h1>
   <p class="col-total"><b id="cvTotal">10</b> personas grabaron algo. Yo lo declaro cine.</p>
+  <p class="col-ultima" id="cvUltima" hidden></p>
+  <ol class="col-pasos">
+    <li><b>1. Graba</b> cualquier cosa.</li>
+    <li><b>2. Pega</b> el link.</li>
+    <li><b>3. Te devuelvo</b> tu película: con número, apertura y créditos con tu nombre.</li>
+  </ol>
+  <a class="col-envia" href="#declara" data-tab="coleccion-envia">&#9654;&#xFE0E; Envía tu película</a>
+  <a class="col-ejemplo" id="cvEjemplo" href="#cvGrid" hidden><img src="og-cualquier-video.png" alt="Así se ve una película de la Colección" loading="lazy"><span>Así se ve tu película →</span></a>
 </header>
 
 <section class="col-grid">
@@ -192,7 +223,6 @@ a.cv-item:hover .cv-thumb:not(.recorte) { transform:scale(1.05); }
 <section id="declara">
   <div class="dc-wrap">
    <div class="dc-intro">
-    <p class="dc-eyebrow">Tu turno</p>
     <h2 class="dc-head"><span>¿Tu video es</span><span class="dc-rojo">una película?</span></h2>
     <p class="dc-sub">Pega el link de un video tuyo de YouTube o Vimeo.</p>
     <p class="dc-declaro">Yo lo declaro cine.</p>
@@ -212,7 +242,7 @@ a.cv-item:hover .cv-thumb:not(.recorte) { transform:scale(1.05); }
       <label class="dc-label" for="dcCorreo">Contacto del director <span class="dc-opc">(opcional)</span></label>
       <input id="dcCorreo" class="dc-input" type="email" inputmode="email" maxlength="120" autocomplete="email" placeholder="tu@correo">
       <p class="dc-priv">Te aviso cuando tenga público y otras novedades.</p>
-      <button class="dc-btn" type="submit">▶ Declarar película</button>
+      <button class="dc-btn" type="submit">&#9654;&#xFE0E; Declarar película</button>
       <p class="dc-msg" id="dcMsg" aria-live="polite"></p>
     </form>
 
@@ -220,11 +250,16 @@ a.cv-item:hover .cv-thumb:not(.recorte) { transform:scale(1.05); }
       <p class="dc-label" id="dcTitulo">Tu película está lista</p>
       <p class="dc-url" id="dcUrl"></p>
       <div class="dc-acciones">
-        <a class="dc-btn" id="dcVer" href="#" target="_blank" rel="noopener">▶ Ver mi película</a>
+        <a class="dc-btn" id="dcVer" href="#" target="_blank" rel="noopener">&#9654;&#xFE0E; Ver mi película</a>
         <a class="dc-wsp" id="dcWsp" href="#" target="_blank" rel="noopener">Compartir por WhatsApp</a>
         <button type="button" class="dc-otra" id="dcCopiar">Copiar link</button>
       </div>
       <a class="dc-otra dc-nueva" href="#cvGrid" id="dcColeccion">Ver la Colección ↑</a>
+      <p class="dc-ig">Súbela también a Instagram y etiqueta a @los400errores.</p>
+      <div class="dc-puente">
+        <p>Tu película ya está en la Colección.<br><span>Yo duro 77 minutos.</span></p>
+        <a class="btn-compra" data-cta="coleccion-declarada" href="#entradas">&#9654;&#xFE0E; Mírame completa · desde $2.990</a>
+      </div>
       <button type="button" class="dc-otra dc-nueva" id="dcNueva">Declarar otra</button>
     </div>
     <p class="dc-nota">Tu película queda en el archivo público de la Colección, con su número y tu nombre. Solo YouTube o Vimeo. El video sigue siendo tuyo y vive en tu cuenta.</p>
@@ -235,8 +270,8 @@ a.cv-item:hover .cv-thumb:not(.recorte) { transform:scale(1.05); }
 
 <section class="puente">
   <h2><span class="az">Yo también fui un video cualquiera.</span><span class="rj">13 años después, soy una película.</span></h2>
-  <a class="btn-compra" data-cta="coleccion" href="#entradas">▶ Mírame completa · desde $2.990</a>
-  <p class="garantia">Si encuentras una película igual, <strong>te devolvemos tu dinero.</strong></p>
+  <a class="btn-compra" data-cta="coleccion" href="#entradas">&#9654;&#xFE0E; Mírame completa · desde $2.990</a>
+  <p class="garantia">Si encuentras una película igual, <strong>te devolvemos tu dinero.</strong> Y si por algo no puedes verla, también.</p>
 </section>
 
 <footer>
@@ -247,12 +282,18 @@ a.cv-item:hover .cv-thumb:not(.recorte) { transform:scale(1.05); }
     <li><a href="https://www.youtube.com/@los400errores" target="_blank" rel="noopener">YOUTUBE</a></li>
   </ul>
 </footer>
-<nav class="tabs pie" aria-label="Secciones de Los 400 Errores">
-  <a class="tab" href="./" style="--c:#FFEC00" data-tab="pelicula"><span class="dot"></span><span class="l">La película</span><span class="s">Película</span></a>
-  <a class="tab" href="coleccion" style="--c:#FF0033" aria-current="page" data-tab="coleccion"><span class="dot"></span><span class="l">Colección</span><span class="s">Colección</span></a>
-  <a class="tab" href="cine" style="--c:#00C8FF" data-tab="cine"><span class="dot"></span><span class="l">¿Qué es el cine?</span><span class="s">¿Cine?</span></a>
-  <a class="tab" href="musica" style="--c:#00FF41" data-tab="musica"><span class="dot"></span><span class="l">Música</span><span class="s">Música</span></a>
-  <a class="tab" href="prensa" style="--c:#C93F63" data-tab="prensa"><span class="dot"></span><span class="l">Press kit</span><span class="s">Prensa</span></a>
+<nav class="pie4" aria-label="Secciones de Los 400 errores">
+  <div class="pie4-puertas">
+    <a class="pie4-p pie4-col" href="coleccion" aria-current="page" data-tab="pie-coleccion"><b><span class="b1">Cualquier video es&nbsp;una</span> <span class="b2">película</span></b><span>Envía tu película</span></a>
+    <a class="pie4-p pie4-cine" href="cine" data-tab="pie-cine"><b>¿Qué es el cine?</b><span>Reflexionemos juntos</span></a>
+    <a class="pie4-p pie4-mal" href="./#maletin" data-tab="pie-maletin"><b>Abre el maletín</b><span>Adivina la clave · gana 48 horas</span></a>
+    <a class="pie4-p pie4-mon" href="montaje" data-tab="pie-montaje"><b>Sala de montaje</b><span>Primero mírame, luego cortemos</span></a>
+  </div>
+  <div class="pie4-links">
+    <a href="./" data-tab="pie-pelicula">Los 400 errores</a>
+    <a href="musica" data-tab="pie-musica">Música</a>
+    <a href="prensa" data-tab="pie-prensa">Press kit</a>
+  </div>
 </nav>
 
 <script>
@@ -294,6 +335,12 @@ function pintarColeccion(lista){
   // si la planilla aún no tiene videos cargados, deja las tarjetas que ya están
   if(!lista.some(function(r){ return r.id; }) && grid.querySelector('a.cv-item')) return;
   if(total) total.textContent = lista.length;
+  var conId=lista.filter(function(r){ return r.id; }).sort(function(a,b){ return b.n-a.n; });
+  var ult=document.getElementById('cvUltima'), ej=document.getElementById('cvEjemplo');
+  if(conId.length && ult){ ult.innerHTML='Última: <b>Película N° '+conId[0].n+'</b> · Dirigido por '+String(conId[0].d||'').replace(/[<>&]/g,''); ult.hidden=false; }
+  if(conId.length && ej){ var tq=new URLSearchParams(); var r0=conId[0];
+    if(r0.p==='vm'){ tq.set('vm',r0.id); if(r0.h) tq.set('h',r0.h); } else { tq.set('yt',r0.id); tq.set('f',r0.f); }
+    tq.set('d',r0.d); tq.set('n',r0.n); ej.href=urlPelicula(tq); ej.hidden=false; }
   var tira = grid.classList.contains('una-fila');   // landing: una tira; /coleccion: muro completo
   var orden = tira
     ? lista.slice().sort(function(a,b){ return (!!b.id - !!a.id) || (b.n - a.n); }).slice(0,12)
