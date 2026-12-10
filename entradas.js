@@ -6,10 +6,22 @@
  * ══════════════════════════════════════════════ */
 (function () {
   var ENTRADAS = [
-    { tipo: 'funcion', nombre: 'Una función',      dura: '2 horas',       precio: 2990, link: 'https://mpago.la/2cPVAzT', nota: 'Precio de estreno' },
+    { tipo: 'funcion', nombre: 'Una función',      dura: '2 horas',       precio: 2990, link: 'https://mpago.la/2cPVAzT', nota: 'Precio de estreno · hasta el 31 de enero', hasta: '2027-02-01T00:00:00-03:00' },
     { tipo: '48h',     nombre: '48 horas conmigo', dura: '2 días',        precio: 4990, link: 'https://mpago.la/1c8t72o', destacada: true },
     { tipo: 'siempre', nombre: 'Quedarme contigo', dura: 'Para siempre',  precio: 7990, link: 'https://mpago.la/1xoEBnX' }
   ];
+
+  // Fin del precio de estreno: desde el 1 de febrero la función desaparece sola
+  // y los "desde $2.990" de la web pasan a "desde $4.990". (Desactiva también su link en Mercado Pago.)
+  ENTRADAS = ENTRADAS.filter(function (e) { return !e.hasta || Date.now() < Date.parse(e.hasta); });
+  if (ENTRADAS[0].precio !== 2990) {
+    var precioMin = '$' + String(ENTRADAS[0].precio).replace(/\B(?=(\d{3})+$)/, '.');
+    var cambiar = function () {
+      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
+      while ((n = w.nextNode())) if (n.nodeValue.indexOf('$2.990') > -1) n.nodeValue = n.nodeValue.split('$2.990').join(precioMin);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', cambiar); else cambiar();
+  }
 
   var css = '' +
     '#entradas-ov{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;font-family:"Share Tech Mono",monospace;color:#F5F0E8}' +
@@ -19,7 +31,7 @@
     '.en-cerrar:hover{opacity:1}' +
     '.en-eyebrow{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:#FFEC00}' +
     '.en-titulo{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:clamp(2.4rem,6vw,4rem);line-height:.9;text-transform:uppercase;margin:.6rem 0 1.6rem}' +
-    '.en-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}' +
+    '.en-grid{display:grid;grid-template-columns:repeat(' + ENTRADAS.length + ',1fr);gap:1rem}' +
     '.en-op{position:relative;border:1px solid #333;padding:1.6rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.5rem}' +
     '.en-op.dest{border:2px solid #FFEC00}' +
     '.en-sello{position:absolute;top:-.7rem;left:1rem;background:#FFEC00;color:#000;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;padding:.2rem .6rem}' +
