@@ -1841,7 +1841,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p style="font-family:var(--mono); font-size:.72rem; opacity:.6; color:var(--blanco); white-space:nowrap;">
         Estreno exclusivo Chile · 2026
       </p>
-      <a href="mailto:soyunapelicula@los400errores.com?subject=Avísame%20cuando%20llegue"
+      <a href="mailto:samuel@notenemosarquero.com?subject=Avísame%20cuando%20llegue"
          style="font-family:var(--display); font-size:.9rem; letter-spacing:.1em; color:var(--negro);
          background:var(--amarillo); padding:.38rem 1.1rem; text-decoration:none; display:inline-block; white-space:nowrap;">
         ▶ AVÍSAME
@@ -1994,7 +1994,7 @@ var ARCHIVO_URL = 'https://script.google.com/macros/s/AKfycbyYgiub6Q5bv6QoyGjpGO
 // ══════════════════════════════════════════════
 // JUEGO DEL MALETÍN
 // El maletín no tiene clave real: se abre por azar (PROB).
-// Al ganar se entrega un código para escribir a soyunapelicula@; el link de la película NUNCA va en la página.
+// Al ganar se entrega un código para escribir a samuel@notenemosarquero.com; el link de la película NUNCA va en la página.
 // ══════════════════════════════════════════════
 (function(){
   // El sorteo ocurre en el Apps Script (archivo-peliculas.gs): 1 de cada 100, 3 intentos diarios, máximo 3 ganadores por día.
@@ -2080,7 +2080,7 @@ var ARCHIVO_URL = 'https://script.google.com/macros/s/AKfycbyYgiub6Q5bv6QoyGjpGO
       fetch(ARCHIVO_URL,{method:'POST',body:new URLSearchParams({accion:'maletin_premio',codigo:st.code,correo:c})})
         .then(function(r){ return r.json(); }).then(function(r){
           if(r.ok || r.error==='usado'){ st.entregado=true; save(); ganaste(false); track('maletin_premio',{}); }
-          else m.textContent = r.error==='correo' ? 'Revisa el correo.' : 'No pude enviarla. Escríbeme a soyunapelicula@los400errores.com con el código '+st.code+'.';
+          else m.textContent = r.error==='correo' ? 'Revisa el correo.' : 'No pude enviarla. Escríbeme a samuel@notenemosarquero.com con el código '+st.code+'.';
         }).catch(function(){ m.textContent='Sin conexión. Intenta de nuevo.'; });
     });
     if(nuevo) track('maletin_win',{code:st.code});
@@ -2168,7 +2168,7 @@ BUY.forEach(function(a){
 // ── ESTRENO EXCLUSIVO CHILE
 // Solo CL ve los botones de compra. Resto del mundo: bloque "Avísame" al pie.
 // Si no se puede detectar el país, NO se bloquea a nadie.
-var AVISAME = 'mailto:soyunapelicula@los400errores.com?subject=' + encodeURIComponent('Avísame cuando llegues a mi país');
+var AVISAME = 'mailto:samuel@notenemosarquero.com?subject=' + encodeURIComponent('Avísame cuando llegues a mi país');
 (function geo(){
   function fetchCountry(url, extract) {
     var ctrl = ('AbortController' in window) ? new AbortController() : null;

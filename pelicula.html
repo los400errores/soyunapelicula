@@ -240,12 +240,12 @@ footer { padding:1.8rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; di
 
   <h2><span class="az">Yo también fui un video cualquiera.</span><span class="rj">13 años después, soy una película.</span></h2>
   <a class="btn-compra" data-cta="pelicula" href="#entradas">▶ Mírame completa · desde $2.990</a>
-  <p class="garantia">Si encuentras una película igual, <strong>te devolvemos tu dinero.</strong></p>
+  <p class="garantia">Si encuentras una película igual, <strong>te devolvemos tu dinero.</strong> Y si por algo no puedes verla, también.</p>
   <a class="declara" href="coleccion#declara" data-cta-declara="pelicula">▶ Envía tu película</a>
   <a class="coleccion" href="coleccion">Ver la Colección completa →</a>
 </section>
 
-<a class="reportar" id="reportar" href="mailto:soyunapelicula@los400errores.com?subject=Reportar%20pel%C3%ADcula">¿Esta película no debería estar aquí? Avísame.</a>
+<a class="reportar" id="reportar" href="mailto:samuel@notenemosarquero.com?subject=Reportar%20pel%C3%ADcula">¿Esta película no debería estar aquí? Avísame.</a>
 <nav class="pie4" aria-label="Secciones de Los 400 errores">
   <div class="pie4-puertas">
     <a class="pie4-p pie4-col" href="coleccion" data-tab="pie-coleccion"><b><span class="b1">Cualquier video es&nbsp;una</span> <span class="b2">película</span></b><span>Envía tu película</span></a>
@@ -403,7 +403,7 @@ function compartir(){
     } else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(listo, listo); }
     track('pelicula_compartir',{via:'copiar'});
   });
-  $('reportar').href = 'mailto:soyunapelicula@los400errores.com?subject=' + encodeURIComponent('Reportar película') + '&body=' + encodeURIComponent(url);
+  $('reportar').href = 'mailto:samuel@notenemosarquero.com?subject=' + encodeURIComponent('Reportar película') + '&body=' + encodeURIComponent(url);
 }
 
 document.addEventListener('click', function(e){
@@ -421,7 +421,7 @@ document.addEventListener('click', function(e){
     pantalla.className = 'pantalla ' + forma; $('marco').className = 'marco ' + forma; $('marco').hidden = false; $('ficha').hidden = false;
     
     if (numero) $('firmaN').textContent = 'la película N° ' + numero;
-    $('credito').textContent = [numero ? 'Película N° ' + numero : '', nombre ? 'Dirigida por ' + nombre : '', 'Colección 2026–2027'].filter(Boolean).join(' · ');
+    $('credito').textContent = [numero ? 'Película N° ' + numero : '', nombre ? 'Dirigido por ' + nombre : '', 'Colección 2026–2027'].filter(Boolean).join(' · ');
     if (montada) ap.classList.remove('on');
     pintarNombre(); compartir();
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(pintarNombre);

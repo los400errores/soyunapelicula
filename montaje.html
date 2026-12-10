@@ -599,12 +599,15 @@ $('mForm').addEventListener('submit',function(e){
   e.preventDefault(); var f=e.target, d1=aSeg(f.desde.value), d2=aSeg(f.hasta.value), escena=f.escena.value.trim();
   if(cuentaM()>LIMITE) return;
   if(d1===''&&!escena){ $('mMsg').style.color='var(--rojo)'; $('mMsg').textContent='Indica los minutos (mm:ss) o describe la escena.'; return; }
-  [2,3].forEach(function(k){ var a=aSeg(f['desde'+k].value), b=aSeg(f['hasta'+k].value); if(a!==''){ var ld=(f.querySelector('input[name=ladoR]:checked')||{}).value||'eliminar'; enviar({tipo:'propuesta', resp:ld, desde:a, hasta:b===''?a:b, escena:escena, arg:f.arg.value.trim(), nombre:f.nombre.value.trim()}); } });
+  // los momentos 2 y 3 se envían solo después de que la llave responda bien
+  var extra=[]; [2,3].forEach(function(k){ var a=aSeg(f['desde'+k].value), b=aSeg(f['hasta'+k].value); if(a!=='') extra.push([a, b===''?a:b]); });
+  var argT=f.arg.value.trim(), nomT=f.nombre.value.trim();
   $('mMsg').style.color='var(--amarillo)'; $('mMsg').textContent='Enviando…';
   var lado=(f.querySelector('input[name=ladoR]:checked')||{}).value||'eliminar';
   enviar({tipo:'propuesta', resp:lado, desde:d1, hasta:d2===''?d1:d2, escena:escena, arg:f.arg.value.trim(), nombre:f.nombre.value.trim()})
     .then(function(r){
       if(!r.ok){ $('mMsg').style.color='var(--rojo)'; $('mMsg').textContent='Esa llave no abre la sala de montaje. Revísala.'; llave=''; try{ localStorage.removeItem('l400_llave'); }catch(_){} puertaPropuesta(); return; }
+      extra.forEach(function(x){ enviar({tipo:'propuesta', resp:lado, desde:x[0], hasta:x[1], escena:escena, arg:argT, nombre:nomT}); });
       $('mMsg').textContent='Anotado. Aparece en la discusión en unos minutos.'; f.reset(); document.querySelectorAll('#mForm .m-tramo').forEach(function(t,i){ if(i>0) t.hidden=true; }); $('mMasTramo').hidden=false; cuentaM();
       track('montaje_propuesta',{origen:'pagina'});
     }).catch(function(){ $('mMsg').style.color='var(--rojo)'; $('mMsg').textContent='No pude conectarme. Intenta de nuevo.'; });
