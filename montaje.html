@@ -280,6 +280,9 @@ footer { padding:1.8rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; di
 .m-dato:nth-child(3) b { color:#2B2DFF; -webkit-text-stroke:0; }
 .m-vacio-grande span { color:#2B2DFF; -webkit-text-stroke:0; }
 .m-hilo li.mant .lado { color:#2B2DFF; text-shadow:none; }
+.m-cuenta { grid-column:1 / -1; font-family:var(--mono); font-size:.68rem; letter-spacing:.2em; text-transform:uppercase; margin:0; }
+.m-cuenta.pasa { color:#C8102E; font-weight:700; }
+#mEnviar:disabled { opacity:.35; cursor:not-allowed; }
 .m-tramo { grid-column:1 / -1; display:grid; grid-template-columns:1fr 1fr; gap:.8rem; }
 .m-mas-tramo { grid-column:1 / -1; justify-self:start; background:none; border:none; color:#000; font-family:var(--mono); font-size:.7rem; letter-spacing:.18em; text-transform:uppercase; cursor:pointer; padding:0; text-decoration:underline; }
 
@@ -362,6 +365,7 @@ footer { padding:1.8rem clamp(1.5rem,6vw,5rem); border-top:1px solid #151515; di
           <div class="m-tramo" hidden><label>Desde (mm:ss)<input name="desde2" inputmode="numeric"></label><label>Hasta (mm:ss)<input name="hasta2" inputmode="numeric"></label></div>
           <div class="m-tramo" hidden><label>Desde (mm:ss)<input name="desde3" inputmode="numeric"></label><label>Hasta (mm:ss)<input name="hasta3" inputmode="numeric"></label></div>
           <button type="button" class="m-mas-tramo" id="mMasTramo">+ Agregar otro momento (hasta 3)</button>
+          <p class="m-cuenta" id="mCuenta"></p>
           <label class="ancho">O describe la escena<input name="escena" maxlength="200" placeholder="Ej: cuando Franco corre por el puente"></label>
           <label class="ancho">Tu argumento<textarea name="arg" maxlength="600" placeholder="Los argumentos pesan."></textarea></label>
           <label class="ancho">Tu nombre (opcional, si no, anónimo)<input name="nombre" maxlength="60"></label>
@@ -577,8 +581,23 @@ $('mLlaveForm').addEventListener('submit',function(e){
   llave=v; try{ localStorage.setItem('l400_llave',v); }catch(_){}
   $('mMsg').textContent=''; puertaPropuesta();
 });
+// Máximo 2 minutos en total por propuesta de corte (no aplica al argumento para mantener)
+var LIMITE=120;
+function cuentaM(){
+  var f=$('mForm'), tot=0, lado=(f.querySelector('input[name=ladoR]:checked')||{}).value||'eliminar';
+  [['desde','hasta'],['desde2','hasta2'],['desde3','hasta3']].forEach(function(k){ var a=aSeg(f[k[0]].value), b=aSeg(f[k[1]].value); if(a!==''&&b!==''&&b>a) tot+=b-a; });
+  var el=$('mCuenta'), pasa=tot-LIMITE, cortar=(lado!=='mantener');
+  el.hidden=!cortar;
+  el.textContent = pasa>0 ? 'Te pasaste por '+mmss(pasa)+' · máximo 2:00' : 'Llevas '+mmss(tot)+' de 2:00';
+  el.classList.toggle('pasa', pasa>0);
+  $('mEnviar').disabled = cortar && pasa>0;
+  return cortar ? tot : 0;
+}
+$('mForm').addEventListener('input',cuentaM);
+$('mForm').addEventListener('change',cuentaM);
 $('mForm').addEventListener('submit',function(e){
   e.preventDefault(); var f=e.target, d1=aSeg(f.desde.value), d2=aSeg(f.hasta.value), escena=f.escena.value.trim();
+  if(cuentaM()>LIMITE) return;
   if(d1===''&&!escena){ $('mMsg').style.color='var(--rojo)'; $('mMsg').textContent='Indica los minutos (mm:ss) o describe la escena.'; return; }
   [2,3].forEach(function(k){ var a=aSeg(f['desde'+k].value), b=aSeg(f['hasta'+k].value); if(a!==''){ var ld=(f.querySelector('input[name=ladoR]:checked')||{}).value||'eliminar'; enviar({tipo:'propuesta', resp:ld, desde:a, hasta:b===''?a:b, escena:escena, arg:f.arg.value.trim(), nombre:f.nombre.value.trim()}); } });
   $('mMsg').style.color='var(--amarillo)'; $('mMsg').textContent='Enviando…';
@@ -586,12 +605,12 @@ $('mForm').addEventListener('submit',function(e){
   enviar({tipo:'propuesta', resp:lado, desde:d1, hasta:d2===''?d1:d2, escena:escena, arg:f.arg.value.trim(), nombre:f.nombre.value.trim()})
     .then(function(r){
       if(!r.ok){ $('mMsg').style.color='var(--rojo)'; $('mMsg').textContent='Esa llave no abre la sala de montaje. Revísala.'; llave=''; try{ localStorage.removeItem('l400_llave'); }catch(_){} puertaPropuesta(); return; }
-      $('mMsg').textContent='Anotado. Aparece en la discusión en unos minutos.'; f.reset(); document.querySelectorAll('#mForm .m-tramo').forEach(function(t,i){ if(i>0) t.hidden=true; }); $('mMasTramo').hidden=false;
+      $('mMsg').textContent='Anotado. Aparece en la discusión en unos minutos.'; f.reset(); document.querySelectorAll('#mForm .m-tramo').forEach(function(t,i){ if(i>0) t.hidden=true; }); $('mMasTramo').hidden=false; cuentaM();
       track('montaje_propuesta',{origen:'pagina'});
     }).catch(function(){ $('mMsg').style.color='var(--rojo)'; $('mMsg').textContent='No pude conectarme. Intenta de nuevo.'; });
 });
 $('mMasTramo').addEventListener('click',function(){ var h=document.querySelectorAll('#mForm .m-tramo[hidden]'); if(h.length) h[0].hidden=false; if(h.length<=1) this.hidden=true; });
-puertaPropuesta(); cargar();
+puertaPropuesta(); cargar(); cuentaM();
 </script>
 
 <script src="entradas.js"></script>
