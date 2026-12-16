@@ -299,10 +299,10 @@ function preguntaPausa(t){
 }
 function preguntaFinal(){
   abrirCorte({
-    tag:'Fin', titulo:'Último corte: <em>'+M.anterior+' min.</em><br>Corte actual: <em>'+M.version+' min.</em><br>¿Me sacarías otros 2 minutos?',
+    tag:'Fin', titulo:'Corte anterior: <em>'+M.anterior+' min.</em><br>Corte actual: <em>'+M.version+' min.</em><br>¿Me eliminarías otros 2 minutos?',
     ops:[
-      {l:'A', t:'No sacaría ni un minuto', f:function(){ registrar({tipo:'final', resp:'no_sacar'}); anotado(function(){ pedirBitacora(); salaMontaje(); }); }},
-      {l:'B', t:'Propongo eliminar estas escenas o minutos', f:function(){ formulario('','',function(){ pedirBitacora(); salaMontaje(); }, 'final'); }}
+      {l:'A', t:'No eliminaría ni un minuto', f:function(){ registrar({tipo:'final', resp:'no_sacar'}); anotado(function(){ pedirBitacora(); salaMontaje(); }); }},
+      {l:'B', t:'Propongo eliminar estas escenas / minutos', f:function(){ formulario('','',function(){ pedirBitacora(); salaMontaje(); }, 'final'); }}
     ]
   });
   setTimeout(pedirBitacora, 180000);
