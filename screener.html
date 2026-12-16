@@ -273,14 +273,14 @@ function salto(desde,hasta){
   mSaltos++;
   if(mPlayer) mPlayer.pause();
   abrirCorte({
-    tag:'Salto', titulo:'Me saltaste del <em>'+mmss(desde)+'</em> al <em>'+mmss(hasta)+'</em>. ¿Eliminarías esa escena?',
+    tag:'Salto', titulo:'Me saltaste del <em>'+mmss(desde)+'</em> al <em>'+mmss(hasta)+'</em>. ¿Me eliminarías esa escena?',
     ops:[
       (hasta-desde <= M.limite)
         ? {l:'A', t:'Proponer eliminarla y seguir viendo', f:function(){ registrar({tipo:'propuesta', resp:'eliminar', desde:Math.round(desde), hasta:Math.round(hasta)}); anotado(function(){ seguir(); }); }}
         // salto largo: 1 minuto antes y 1 después del punto donde saltó (la zona que estaba viendo)
         : {l:'A', t:'Proponer qué eliminar de aquí', f:function(){ var c0=Math.max(0,Math.round(desde)-60); formulario(c0, c0+M.limite, function(){ seguir(); }); }},
       {l:'B', t:'Retroceder y retomar', f:function(){ registrar({tipo:'salto', resp:'retroceder', desde:Math.round(desde), hasta:Math.round(hasta)}); cerrarCorte(); if(mPlayer){ mT=desde; mPlayer.setCurrentTime(desde).then(function(){ mPlayer.play(); }); } }},
-      {l:'C', t:'Solo seguir', f:function(){ cerrarCorte(); seguir(); }}
+      {l:'C', t:'Seguir viendo', f:function(){ cerrarCorte(); seguir(); }}
     ],
     fuera:function(){ cerrarCorte(); seguir(); }
   });
@@ -342,7 +342,7 @@ function formulario(desde,hasta,luego,tipo){
    +'<label class="ancho">¿Por qué? (opcional)'+(largo?'<textarea name="arg" maxlength="600"></textarea>':'<input name="arg" maxlength="300">')+'</label>'
    +(largo ? '<label class="ancho">Tu nombre (opcional, si no, anónimo)<input name="nombre" maxlength="60"></label>' : '')
    +'<button class="btn verde" type="submit">Enviar propuesta</button></form>'
-   +'<button type="button" class="corte-op chico" id="corteVolver">'+(largo?'Mejor no':'Seguir viendo')+'</button>';
+   +'<button type="button" class="corte-op chico" id="corteVolver">'+(largo?'No, terminar':'Seguir viendo')+'</button>';
   var n=1;
   // Máximo 2 minutos en total por propuesta: contador en vivo
   function cuenta(){
