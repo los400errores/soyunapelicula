@@ -6,7 +6,7 @@
  * ══════════════════════════════════════════════ */
 (function () {
   var ENTRADAS = [
-    { tipo: 'funcion', nombre: 'Una función',      dura: '2 horas',       precio: 2990, link: 'https://mpago.la/2cPVAzT', nota: 'Precio de estreno · hasta el 31 de enero' },
+    { tipo: 'funcion', nombre: 'Una función',      dura: '2 horas',       precio: 2990, link: 'https://mpago.la/2cPVAzT', nota: 'Precio de estreno · hasta el 31 de diciembre' },
     { tipo: '48h',     nombre: '48 horas conmigo', dura: '2 días',        precio: 4990, link: 'https://mpago.la/1c8t72o', destacada: true },
     { tipo: 'siempre', nombre: 'Quedarme contigo', dura: 'Para siempre',  precio: 7990, link: 'https://mpago.la/1xoEBnX' }
   ];
