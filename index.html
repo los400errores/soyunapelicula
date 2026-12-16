@@ -1963,6 +1963,21 @@ lines.forEach(l=>obs.observe(l));
 // ══════════════════════════════════════════════
 window.dataLayer = window.dataLayer || [];
 function track(ev, params){ window.dataLayer.push(Object.assign({event:ev}, params||{})); }
+
+// ── Profundidad: hasta dónde baja la gente (25/50/75 % y qué secciones alcanza a ver)
+(function(){
+  var hechos={};
+  function prof(){
+    var h=document.documentElement.scrollHeight-innerHeight; if(h<=0) return;
+    var p=scrollY/h*100;
+    [25,50,75].forEach(function(u){ if(p>=u && !hechos[u]){ hechos[u]=1; track('scroll_profundidad',{valor:u}); } });
+  }
+  addEventListener('scroll',prof,{passive:true});
+  var vistas={}, o=new IntersectionObserver(function(en){ en.forEach(function(e){
+    if(e.isIntersecting && !vistas[e.target.id]){ vistas[e.target.id]=1; track('seccion_vista',{tipo:e.target.id}); o.unobserve(e.target); }
+  }); },{threshold:.4});
+  ['habla','trailer-fracasa','sinopsis','fracasa','manifiesto','casting','muestra','incluye','bolsillo','dedicada','cta'].forEach(function(id){ var el=document.getElementById(id); if(el) o.observe(el); });
+})();
 document.addEventListener('click', function(e){ var t=e.target.closest('[data-tab]'); if(t) track('tab_click',{tab:t.dataset.tab}); });
 
 // ── VIDEOS LIVIANOS: muestra la miniatura y carga YouTube solo al hacer clic

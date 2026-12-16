@@ -30,7 +30,9 @@
     '.en-btn{display:block;text-align:center;font-family:"Bebas Neue",sans-serif;font-size:1.25rem;letter-spacing:.08em;text-decoration:none;background:#F5F0E8;color:#000;padding:.65rem 1rem;margin-top:auto}' +
     '.en-op.dest .en-btn{background:#FFEC00;box-shadow:5px 5px 0 #C93F63}' +
     '.en-btn:hover{background:#00FF41}' +
-    '.en-pie{margin-top:1.6rem;font-size:.74rem;line-height:1.8;opacity:.75}' +
+    '.en-conf{list-style:none;margin:0 0 1.3rem;padding:0;display:flex;flex-wrap:wrap;gap:.45rem 1.4rem;font-family:"Share Tech Mono",monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}' +
+    '.en-conf li::before{content:"✓ ";color:#00FF41}' +
+    '.en-pie{margin-top:1rem;font-size:.74rem;line-height:1.8;opacity:.75}' +
     '.en-pie strong{color:#C93F63;font-weight:400}' +
     '@media(max-width:720px){.en-grid{grid-template-columns:1fr}.en-op.dest{order:-1}.en-caja{padding-top:2.8rem}}';
 
@@ -46,6 +48,7 @@
       '<button class="en-cerrar" type="button" aria-label="Cerrar">✕ CERRAR</button>' +
       '<p class="en-eyebrow">LOS 400 ERRORES · 77 minutos</p>' +
       '<h2 class="en-titulo">Elige tu entrada.</h2>' +
+      '<ul class="en-conf"><li>Débito o crédito · Mercado Pago</li><li>Tu llave al correo en 1 minuto</li><li>Celular, computador o TV</li><li>El tiempo corre desde que abres la sala</li></ul>' +
       '<div class="en-grid">' + ENTRADAS.map(function (e) {
         return '<div class="en-op' + (e.destacada ? ' dest' : '') + '">' +
           (e.destacada ? '<span class="en-sello">La recomendada</span>' : '') +
@@ -55,8 +58,7 @@
           '<a class="en-btn" href="' + e.link + '" target="_blank" rel="noopener" data-entrada="' + e.tipo + '" data-valor="' + e.precio + '">&#9654;&#xFE0E; Pagar</a>' +
           '</div>';
       }).join('') + '</div>' +
-      '<p class="en-pie">Pagas en pesos con Mercado Pago: tarjeta de débito, crédito o tu cuenta. Tu llave llega a tu correo al minuto, y con ella entras a la sala. El tiempo corre desde que abres la sala, no desde que pagas.<br>' +
-      'Si encuentras una película igual, <strong>te devolvemos tu dinero.</strong> Y si por algo no puedes verla, también.</p>' +
+      '<p class="en-pie">Si encuentras una película igual, <strong>te devolvemos tu dinero.</strong> Y si por algo no puedes verla, también.</p>' +
       '</div>';
     document.body.appendChild(ov);
     ov.addEventListener('click', function (e) {
