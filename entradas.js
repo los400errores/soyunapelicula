@@ -1,12 +1,11 @@
 /* ══════════════════════════════════════════════
  * LOS 400 ERRORES · ENTRADAS
- * Los botones de compra apuntan a "#entradas": este script abre la ventana con las tres
+ * Los botones de compra apuntan a "#entradas": este script abre la ventana con las dos
  * entradas, cada una con su link de pago de Mercado Pago.
  * Para cambiar precios o links, edita la lista ENTRADAS.
  * ══════════════════════════════════════════════ */
 (function () {
   var ENTRADAS = [
-    { tipo: 'funcion', nombre: 'Una función',      dura: '2 horas',       precio: 2990, link: 'https://mpago.la/2cPVAzT', nota: 'Precio de estreno · hasta el 31 de diciembre' },
     { tipo: '48h',     nombre: '48 horas conmigo', dura: '2 días',        precio: 4990, link: 'https://mpago.la/1c8t72o', destacada: true },
     { tipo: 'siempre', nombre: 'Quedarme contigo', dura: 'Para siempre',  precio: 7990, link: 'https://mpago.la/1xoEBnX' }
   ];
@@ -14,12 +13,12 @@
   var css = '' +
     '#entradas-ov{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;font-family:"Share Tech Mono",monospace;color:#F5F0E8}' +
     '#entradas-ov[hidden]{display:none}' +
-    '.en-caja{width:100%;max-width:980px;background:#000;border:1px solid #2a2a2a;padding:clamp(1.6rem,4vw,2.8rem);position:relative;margin:auto}' +
+    '.en-caja{width:100%;max-width:780px;background:#000;border:1px solid #2a2a2a;padding:clamp(1.6rem,4vw,2.8rem);position:relative;margin:auto}' +
     '.en-cerrar{position:absolute;top:.8rem;right:1rem;background:none;border:none;color:#F5F0E8;opacity:.6;font-family:inherit;font-size:.72rem;letter-spacing:.14em;cursor:pointer}' +
     '.en-cerrar:hover{opacity:1}' +
     '.en-eyebrow{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:#FFEC00}' +
     '.en-titulo{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:clamp(2.4rem,6vw,4rem);line-height:.9;text-transform:uppercase;margin:.6rem 0 1.6rem}' +
-    '.en-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}' +
+    '.en-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}' +
     '.en-op{position:relative;border:1px solid #333;padding:1.6rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.5rem}' +
     '.en-op.dest{border:2px solid #FFEC00}' +
     '.en-sello{position:absolute;top:-.7rem;left:1rem;background:#FFEC00;color:#000;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;padding:.2rem .6rem}' +
